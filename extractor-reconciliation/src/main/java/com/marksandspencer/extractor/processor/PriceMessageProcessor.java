@@ -37,33 +37,33 @@ public class PriceMessageProcessor {
         this.priceUpdateProcessor = priceUpdateProcessor;
     }
 
-    public void processMessage(final ConsumerRecord<?, ?> record) {
+    public void processMessage(final ConsumerRecord<?, ?> priceRecord) {
         try {
-            PriceMessage message = getMessage(record);
+            PriceMessage message = getMessage(priceRecord);
             PriceReconciliationData priceReconciliationData;
             logMessageIdAndIDocNumber(message);
-            priceReconciliationData = generateReconDataFromMessage(message, record.topic(), record.offset());
+            priceReconciliationData = generateReconDataFromMessage(message, priceRecord.topic(), priceRecord.offset());
             priceUpdateProcessor.saveReconciliationData(priceReconciliationData);
 
 
         } catch (Exception exception) {
             logger.warn("Failed to read message from Kafka");
             logger.error("Exception:", exception);
-            throw new KafkaException("Failed to read message from Kafka", exception, ExceptionConstants.KAFKA_READ_ERROR);
+            throw new KafkaException("Failed to read message from Kafka", ExceptionConstants.KAFKA_READ_ERROR);
         } finally {
             MDC.clear();
         }
     }
 
-    public PriceMessage getMessage(final ConsumerRecord<?, ?> record) {
+    public PriceMessage getMessage(final ConsumerRecord<?, ?> priceRecord) {
         PriceMessage message = null;
         MDC.put("transactionId", UUID.randomUUID().toString());
-        MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
-        MDC.put("topic", record.topic());
+        MDC.put("offset", Objects.toString(Long.valueOf(priceRecord.offset())));
+        MDC.put("topic", priceRecord.topic());
 
         logger.info("Reading message from Kafka");
-        final String xmlMessage = (String) record.value();
-        message = unmarshaller.unmarshal(xmlMessage, record.topic());
+        final String xmlMessage = (String) priceRecord.value();
+        message = unmarshaller.unmarshal(xmlMessage, priceRecord.topic());
         logger.info("Message successfully read from Kafka");
 
         return message;
@@ -90,8 +90,7 @@ public class PriceMessageProcessor {
             final GenericPriceParser parser = priceParserFactory.getParser(topic);
             return  parser.parse(message, topic, offset);
         } catch (Exception exception) {
-            logger.error("Unsuccessfully parsed message", exception);
             throw new RuntimeException("Unsuccessfully parsed message", exception);
         }
     }
-} 
+}

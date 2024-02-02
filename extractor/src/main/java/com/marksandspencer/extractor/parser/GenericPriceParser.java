@@ -126,7 +126,9 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                 }
             }
         }
-        logger.debug("assortmentList Size " + assortmentList.size());
+        if(logger.isDebugEnabled()) {
+            logger.debug("assortmentList Size {}" , assortmentList.size());
+        }
         filteredPriceEvents.setAssortmentList(assortmentList);
         if (!assortmentList.isEmpty() && shouldSaveFilteredPrices) {
             filteredPriceEventUpdateProcessor.saveFilteredPriceEventsData(filteredPriceEvents);
@@ -255,7 +257,9 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
             dectivatedTprPriceInfoList = new ArrayList<>();
         }
         priceByCurrency.setDeactivatedTprList(dectivatedTprPriceInfoList);
-        logger.info("DeactivatedTpr list size while parsing " + dectivatedTprPriceInfoList.size());
+        if(logger.isInfoEnabled()) {
+            logger.info("DeactivatedTpr list size while parsing {}" , dectivatedTprPriceInfoList.size());
+        }
         return priceByCurrency;
     }
 
@@ -292,7 +296,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                         priceInfo.setPromotionDeactivationIndicator(condition.getPromotionDeactivationIndicator());
                         priceInfo.setTprType(condition.getTprType());
                         if (priceInfo.getConditionType().equals(PriceEnums.ConditionType.TPR) && (priceInfo.getPromotion() == null || priceInfo.getPromotion().isEmpty())) {
-                            logger.warn("Product {} has a promotion without promotion ID for node ID {} in the idoc ", MDC.get("productID"), MDC.get("nodeId"),  MDC.get("iDocNumber"));
+                            logger.warn("Product {} has a promotion without promotion ID for node ID {} in the idoc {}", MDC.get("productID"), MDC.get("nodeId"),  MDC.get("iDocNumber"));
                         }
                         priceInfo.setTprDescription(condition.getTprDescription());
                         if (isCatchweightProduct && uom.getUom().equals(PriceEnums.UnitOfPrice.KGM.value())) {
@@ -306,7 +310,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                     }
                 }
             } else {
-                logger.warn("No price conditions found for unit of measure: " + uom.getUom());
+                logger.warn("No price conditions found for unit of measure: {}" , uom.getUom());
             }
         } catch (Exception exception) {
             throw new PriceRuntimeExtractorException("Exception While creating price info from uomCondition : {} " , exception);

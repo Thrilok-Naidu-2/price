@@ -22,6 +22,8 @@ import static org.springframework.data.mongodb.core.aggregation.Aggregation.unwi
 
 public class DataReconciliationHelper {
 
+	private DataReconciliationHelper(){}
+
 	public static final long TOTAL_SECONDS_A_DAY = 86400;
 
 	/*
@@ -85,9 +87,7 @@ public class DataReconciliationHelper {
 		return agg;
 	}
 
-	public static Aggregation getPriceReconDataUpdatedBetweenDatesQuery(Instant dateFrom, Instant dateTo, List<String> idocsListFromSap) {
-		Instant startDate = resetFromDateTimeToPreviousDay(dateFrom);
-		Instant endDate = resetToDateTimeToMax(dateTo);
+	public static Aggregation getPriceReconDataUpdatedBetweenDatesQuery(List<String> idocsListFromSap) {
 		Aggregation agg = newAggregation(
 				match(Criteria.where("_id").in(idocsListFromSap)),
 				project().and("$idocNumber").as("idocNumber")

@@ -75,7 +75,7 @@ public class RetailPriceJsonParser<T extends BasePriceMessage> implements BaseGe
 				if (isPriceWithPriceInfos(price)) {
 					priceList.add(price);
 				} else {
-					logger.warn("Product missing price info [productId= " + price.getProductId());
+					logger.warn("Product missing price info [productId= {}" , price.getProductId());
 				}
 
 			} catch (Exception exception) {
@@ -242,7 +242,7 @@ public class RetailPriceJsonParser<T extends BasePriceMessage> implements BaseGe
 					priceInfo.setAverageAmount(priceInfoMsg.getAverageAmount());
 				}
 			} else {
-				logger.warn("No price infos found for priceByCurrency: " + priceByCurrency);
+				logger.warn("No price infos found for priceByCurrency: {}" , priceByCurrency);
 			}
 
 		} catch (Exception exception) {

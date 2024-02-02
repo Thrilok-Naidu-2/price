@@ -3,12 +3,15 @@ package com.marksandspencer.extractor;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.price.PriceReconciliationData;
 import com.marksandspencer.extractor.domain.projection.FilteredEventsQueryResultSet;
+import com.marksandspencer.extractor.exception.PriceExtractorException;
 import com.marksandspencer.extractor.factory.PriceEventReconDataFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.kafka.ksql.PriceFullDocEventPullQuery;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.extractor.repository.PriceReconRepository;
 import com.marksandspencer.utils.files.FileUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import io.confluent.ksql.api.client.Client;
 import io.confluent.ksql.api.client.KsqlObject;
 import org.junit.jupiter.api.AfterAll;
@@ -84,8 +87,9 @@ public class PriceEventReconIntegrationTest {
 
     private List<PriceReconciliationData> priceReconData = new ArrayList<>();
 
-    private static KafkaTemplate<DataIntegrityResult, String> template;
+    private KafkaTemplate<DataIntegrityResult, String> template;
 
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     private KafkaTemplate<DataIntegrityResult, String> buildKafkaTemplate() {
         Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
@@ -121,7 +125,7 @@ public class PriceEventReconIntegrationTest {
     }
 
     @Test
-    public void shouldSaveDataIntegrityResultWithMissingEvents() throws Exception {
+    public void shouldSaveDataIntegrityResultWithMissingEvents() throws PriceExtractorException, InterruptedException {
         final String messageFromFile = FileUtils.readFile(i0882MessageForI0020);
         processMessage(kafkaTopic, messageFromFile);
         getDataIntegrityResultsList();
@@ -132,7 +136,7 @@ public class PriceEventReconIntegrationTest {
     private void assertPriceEventReconData() {
         Set<FilteredEventsQueryResultSet> actualMissingEvents = new HashSet<>(dataIntegrityResults.get(0).getMissingEventsinEs());
         Set<FilteredEventsQueryResultSet> expectedMissingEvents = PriceEventReconDataFactory.getExpectedMissingEvents();
-        System.out.println(expectedMissingEvents);
+        logger.info("Expected missing events : {}" , expectedMissingEvents);
         assertThat(actualMissingEvents.equals(expectedMissingEvents));
     }
 
@@ -152,7 +156,7 @@ public class PriceEventReconIntegrationTest {
         assertThat(priceReconData.size()).isEqualTo(expectedEntries);
     }
 
-    protected void processMessage(String topic, String messageFromFile) throws Exception {
+    protected void processMessage(String topic, String messageFromFile) throws PriceExtractorException, InterruptedException {
 
         putMessageOnKafka(topic, messageFromFile);
         listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
@@ -160,7 +164,7 @@ public class PriceEventReconIntegrationTest {
         Thread.sleep(5000);
     }
 
-    private void putMessageOnKafka(final String topic, final String message) throws Exception {
+    private void putMessageOnKafka(final String topic, final String message) throws PriceExtractorException, InterruptedException {
         Thread.sleep(2000);
         template.send(topic, message);
     }

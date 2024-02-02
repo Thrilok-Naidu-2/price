@@ -27,10 +27,6 @@ public class PriceDataIntegrityScheduler {
     @Autowired
     FilteredPriceEventsRepository filteredPriceEventsRepository;
 
-    private static final String DATA_INTEGRITY_DOCUMENT_PRESENT = "List of deleted data integrity document by scheduler : ";
-
-    private static final String FILTER_DOCUMENT_PRESENT = "List of deleted filter document by scheduler : ";
-
     private static final String DOCUMENT_NOT_PRESENT = "There is no document to delete for scheduler ";
 
     @Value("${scheduler.timezone}")
@@ -49,7 +45,7 @@ public class PriceDataIntegrityScheduler {
         List<DataIntegrityResult> dataIntegrityResults = dataIntegrityRepository.findByLastUpdatedLessThan(purgeLimit);
         if (!CollectionUtils.isEmpty(dataIntegrityResults)) {
             dataIntegrityRepository.deleteAll(dataIntegrityResults);
-            logger.debug(DATA_INTEGRITY_DOCUMENT_PRESENT + dataIntegrityResults);
+            logger.debug("List of deleted data integrity document by scheduler : {}" , dataIntegrityResults);
         } else {
             logger.debug(DOCUMENT_NOT_PRESENT);
         }
@@ -57,7 +53,7 @@ public class PriceDataIntegrityScheduler {
         List<FilteredPriceEvent> filteredPriceEventsList = filteredPriceEventsRepository.findByLastUpdatedEsLessThan(purgeLimit);
         if (!CollectionUtils.isEmpty(filteredPriceEventsList)) {
             filteredPriceEventsRepository.deleteAll(filteredPriceEventsList);
-            logger.debug(FILTER_DOCUMENT_PRESENT + filteredPriceEventsList);
+            logger.debug("List of deleted filter document by scheduler : {}" , filteredPriceEventsList);
         } else {
             logger.debug(DOCUMENT_NOT_PRESENT);
         }

@@ -56,9 +56,10 @@ public class PriceMessageProcessor {
 
                 priceUpdateProcessor.processPriceList(priceList, message.getMessageId(), message.getIdocNumber());
             } else {
-                logger.warn("{} : is a filtered topic and the message doesn't contain allowed price list", consumerRecord.topic());
+                if(logger.isWarnEnabled()) {
+                    logger.warn("{} : is a filtered topic and the message doesn't contain allowed price list", consumerRecord.topic());
+                }
             }
-
         } catch (Exception exception) {
             logger.warn("Failed to read message from Kafka");
 

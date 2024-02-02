@@ -8,6 +8,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceReconciliationData;
 import com.marksandspencer.extractor.domain.persistence.Assortment;
 
+import com.marksandspencer.extractor.exception.PriceRuntimeExtractorException;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -42,7 +43,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 		final List<? extends PricedArticle> pricedArticleList = message.getPricedArticles();
 		final List<Assortment> assortmentList = new ArrayList<>();
 		final int articleSize = (pricedArticleList != null ? pricedArticleList.size() : 0);
-		logger.info(articleSize + " Product(s) found.");
+		logger.info("{} Product(s) found." , articleSize);
 		priceReconciliationData.setCreatedTimeStamp(message.getCreatedAt());
 		priceReconciliationData.setLastUpdatedEs(Instant.now());
 		priceReconciliationData.setMessageId(message.getMessageId());
@@ -58,7 +59,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 			try {
 				nodeId = getNodeId(pricedArticle.getSiteNo());
 			} catch (Exception exception) {
-				throw new RuntimeException("Exception While getting priceList/nodeId from M031 ", exception);
+				throw new PriceRuntimeExtractorException("Exception While getting priceList/nodeId from M031 ", exception);
 			}
 			assortment.setNodeId(nodeId);
 			assortment.setAssortmentListChangeIndicator(pricedArticle.getAssortmentListChangeIndicator());

@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.enums.InterfaceType;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.price.Assortment;
 import com.marksandspencer.extractor.domain.persistence.price.FilteredPriceEvent;
+import com.marksandspencer.extractor.exception.PriceExtractorException;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
@@ -67,29 +68,31 @@ public class PriceDataIntegrityAcceptanceTest {
 
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_EXTENSION = new MongoContainerExtension();
+    
+    public static final String DATE_PATTERN = "dd.MM.yyyy HH:mm:ss";
 
-    public static final Instant startTime = DataReconciliationHelper.getInstantForDateTime("12.10.2018 00:00:00", "dd.MM.yyyy HH:mm:ss");
+    public static final Instant startTime = DataReconciliationHelper.getInstantForDateTime("12.10.2018 00:00:00", DATE_PATTERN);
 
-    public static final Instant endTime = DataReconciliationHelper.getInstantForDateTime("12.10.2018 23:59:59", "dd.MM.yyyy HH:mm:ss");
+    public static final Instant endTime = DataReconciliationHelper.getInstantForDateTime("12.10.2018 23:59:59", DATE_PATTERN);
 
-    public static final Instant lastUpdated = DataReconciliationHelper.getInstantForDateTime("12.10.2018 08:36:03", "dd.MM.yyyy HH:mm:ss");
+    public static final Instant lastUpdated = DataReconciliationHelper.getInstantForDateTime("12.10.2018 08:36:03", DATE_PATTERN);
 
-    public static final String idocNumber = "0000001643171631";
+    public static final String IDOC_NO = "0000001643171631";
 
-    public static final String messageId = "f9549a97909011e880d400001a7619bc";
+    public static final String MESSAGE_ID = "f9549a97909011e880d400001a7619bc";
 
-    public static final List<String> IDOCS_LIST_FROM_SAP = Arrays.asList(idocNumber);
+    public static final List<String> IDOCS_LIST_FROM_SAP = Arrays.asList(IDOC_NO);
 
 
     @BeforeEach
-    public void setup() throws Exception {
+    public void setup() throws PriceExtractorException {
         priceRepository.save(populatePrice());
         filteredPriceEventsRepository.save(populateFilteredEvents());
         dataIntegrityRepository.save(createDataIntegrityResultForScheduler());
     }
 
     @BeforeAll
-    public static void setUpBeforeClass() throws Exception {
+    public static void setUpBeforeClass() throws PriceExtractorException {
         System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
     }
@@ -97,13 +100,13 @@ public class PriceDataIntegrityAcceptanceTest {
     @Test
     public void testPriceDataIntegrityResult() {
         List<PriceQueryResultSet> priceQueryResultSetList = priceRepository.getPriceDataUpdatedBetweenDates(startTime, endTime, IDOCS_LIST_FROM_SAP);
-        assertEquals(priceQueryResultSetList.get(0).getIdocNumber(), idocNumber);
+        assertEquals(priceQueryResultSetList.get(0).getIdocNumber(), IDOC_NO);
     }
 
     @Test
     public void testFilteredEventsDataIntegrityResult() {
         List<FilteredPriceEvent> filteredEventsResultSetList = filteredPriceEventsRepository.getFilteredPriceEventsQuery(IDOCS_LIST_FROM_SAP);
-        assertEquals(filteredEventsResultSetList.get(0).getIdocNumber(), idocNumber);
+        assertEquals(filteredEventsResultSetList.get(0).getIdocNumber(), IDOC_NO);
         assertEquals(filteredEventsResultSetList.get(0).getAssortmentList().get(0).getFilteredReason(), "Product missing price info");
     }
 
@@ -177,15 +180,15 @@ public class PriceDataIntegrityAcceptanceTest {
 
     private static ReconciliationData createReconciliationData() {
         final ReconciliationData reconciliationData = new ReconciliationData();
-        reconciliationData.setIdocNumber(idocNumber);
+        reconciliationData.setIdocNumber(IDOC_NO);
         reconciliationData.setLastUpdated(lastUpdated);
-        reconciliationData.setMessageId(messageId);
+        reconciliationData.setMessageId(MESSAGE_ID);
         return  reconciliationData;
     }
 
     private FilteredPriceEvent populateFilteredEvents() {
         FilteredPriceEvent filteredPriceEvent = new FilteredPriceEvent();
-        filteredPriceEvent.setIdocNumber(idocNumber);
+        filteredPriceEvent.setIdocNumber(IDOC_NO);
         filteredPriceEvent.setLastUpdatedSource(lastUpdated);
         List<Assortment> assortmentList = new ArrayList<>();
         Assortment assortment = new Assortment();

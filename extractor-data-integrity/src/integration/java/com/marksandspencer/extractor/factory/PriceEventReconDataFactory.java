@@ -16,6 +16,8 @@ import java.util.Set;
 
 public class PriceEventReconDataFactory {
 
+    private PriceEventReconDataFactory() {}
+
     private static final String TEST_IDOC1 = "0000001261206817";
 
     private static final String TEST_IDOC1_PDT1 = "000000000021055026";
