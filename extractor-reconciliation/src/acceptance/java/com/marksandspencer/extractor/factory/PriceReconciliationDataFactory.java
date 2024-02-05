@@ -4,7 +4,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceReconciliationData;
 
 public class PriceReconciliationDataFactory {
 
-    private PriceReconciliationDataFactory () {}
+    private PriceReconciliationDataFactory() {}
 
     public static PriceReconciliationData createReconciliationData(String messageId) {
         PriceReconciliationData priceReconciliationData = new PriceReconciliationData();

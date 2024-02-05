@@ -101,8 +101,8 @@ public class DataReconciliationHelperTest {
 
 	@Test
 	public void testGetInstantForDateTimeIThrowExceptionForWrongDate() {
-		String timestampVal = DataReconciliationHelper.getInstantForDateTime("11.11.2011 11.11:11", DATETIME_PATTERN).toString();
 		Assertions.assertThrows(DateTimeParseException.class, () -> {
+			String timestampVal = DataReconciliationHelper.getInstantForDateTime("11.11.2011 11.11:11", DATETIME_PATTERN).toString();
 			assertEquals(TIMESTAMP , timestampVal);
 		});
 	}
