@@ -69,9 +69,9 @@ public class WholeSalePriceAcceptanceTest {
 
     private String wholeSalePricePath1 = "";
 
-    private String PATH_0 =  "get(0).productId";
+    private String Path_0 =  "get(0).productId";
 
-    private String PATH_1 = "get(1).productId";
+    private String Path_1 = "get(1).productId";
 
     @MockBean(name = "wholesalePriceService")
     private WholesalePriceService mockWholesalePriceService;
@@ -161,8 +161,8 @@ public class WholeSalePriceAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_OK)
-                .body(PATH_0, equalTo(PRODUCT_1))
-                .body(PATH_1, equalTo(PRODUCT_2));
+                .body(Path_0, equalTo(PRODUCT_1))
+                .body(Path_1, equalTo(PRODUCT_2));
         verify(mockWholesalePriceService, times(1)).getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, null, null);
     }
 
@@ -180,8 +180,8 @@ public class WholeSalePriceAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_OK)
-                .body(PATH_0, equalTo(PRODUCT_1))
-                .body(PATH_1, equalTo(PRODUCT_2));
+                .body(Path_0, equalTo(PRODUCT_1))
+                .body(Path_1, equalTo(PRODUCT_2));
         verify(mockWholesalePriceService, times(1)).getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, START_DATE, END_DATE);
     }
 
@@ -198,8 +198,8 @@ public class WholeSalePriceAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_OK)
-                .body(PATH_0, equalTo(PRODUCT_1))
-                .body(PATH_1, equalTo(PRODUCT_2));
+                .body(Path_0, equalTo(PRODUCT_1))
+                .body(Path_1, equalTo(PRODUCT_2));
         verify(mockWholesalePriceService, times(1)).getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, START_DATE, null);
     }
 
@@ -216,8 +216,8 @@ public class WholeSalePriceAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_OK)
-                .body(PATH_0, equalTo(PRODUCT_1))
-                .body(PATH_1, equalTo(PRODUCT_2));
+                .body(Path_0, equalTo(PRODUCT_1))
+                .body(Path_1, equalTo(PRODUCT_2));
         verify(mockWholesalePriceService, times(1)).getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, null, END_DATE);
     }
 }
