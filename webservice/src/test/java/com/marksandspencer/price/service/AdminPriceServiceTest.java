@@ -83,27 +83,26 @@ public class AdminPriceServiceTest {
         adminPriceService.updateLabelType(productId, labelType);
         defaultPriceForAdminLabel.getAdminPrice().setLabelType(labelType);
         verify(adminPriceRepositoryImpl, times(1)).updateAdminPrice(productId, labelType);
-        assertEquals(defaultPriceForAdminLabel.getAdminPrice().getLabelType(), labelType);
+        assertEquals(labelType, defaultPriceForAdminLabel.getAdminPrice().getLabelType());
         assertNotNull(defaultPriceForAdminLabel.getAdminPrice().getLastUpdatedTimeStamp());
-        assertEquals(defaultPriceForAdminLabel.getLastUpdatedNodeId(), NODE_ID_NA);
+        assertEquals(NODE_ID_NA, defaultPriceForAdminLabel.getLastUpdatedNodeId());
 
     }
 
     @Test
     public void shouldThrowExceptionWhenUpdatingLabelTypeForUnavailablePrice() {
+        when(priceRepository.findByProductId(productId)).thenReturn(null);
         Assertions.assertThrows(NoPriceFoundException.class, () -> {
-            when(priceRepository.findByProductId(productId)).thenReturn(null);
             adminPriceService.updateLabelType(productId, labelType);
         });
     }
 
     @Test
     public void shouldThrowExceptionWhenUpdatingLabelTypeWithUnsupportedValue() {
+        when(priceRepository.findByProductId(productId)).thenReturn(defaultPrice);
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
-            when(priceRepository.findByProductId(productId)).thenReturn(defaultPrice);
             adminPriceService.updateLabelType(productId, UNSUPPORTED_LABEL_TYPE);
         });
-
     }
 
     @Test

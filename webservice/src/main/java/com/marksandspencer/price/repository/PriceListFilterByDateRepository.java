@@ -44,6 +44,14 @@ public class PriceListFilterByDateRepository {
 
 	public static final String PRICE_HIERARCHIES = "priceHierarchies";
 
+	public static final String NODEID_STR = "$nodeId";
+
+	public static final String LEVEL_STR = "$level";
+
+	public static final String CURRENCY_STR = "$currency";
+
+	public static final String PRICE_INF0_LIST = "vkp0AndVka0PriceInfoList";
+
 	@Autowired
 	private MongoTemplate mongoTemplate;
 
@@ -69,9 +77,9 @@ public class PriceListFilterByDateRepository {
 	private List<PriceListingByStartDate> getPriceInfoListByPage(List<AggregationOperation> unwindAndMatchOperations, Pageable pageable) {
 		List<AggregationOperation> operations = new ArrayList<>(unwindAndMatchOperations);
 		operations.add(project()
-				.and("$nodeId").as(NODE_ID)
-				.and("$level").as(LEVEL)
-				.and("$currency").as(CURRENCY)
+				.and(NODEID_STR).as(NODE_ID)
+				.and(LEVEL_STR).as(LEVEL)
+				.and(CURRENCY_STR).as(CURRENCY)
 				.and("$vkp0AndVka0PriceInfoList.validFrom").as(VALID_FROM)
 				.and("$vkp0AndVka0PriceInfoList.validTo").as("validTo")
 				.and("$vkp0AndVka0PriceInfoList.conditionType").as("conditionType")
@@ -88,15 +96,11 @@ public class PriceListFilterByDateRepository {
 	private List<FuturePriceListingByStartDate> getFuturePriceByPage(List<AggregationOperation> unwindAndMatchOperations, Pageable pageable) {
 		List<AggregationOperation> operations = new ArrayList<>(unwindAndMatchOperations);
 		operations.add(project()
-				.and("$nodeId").as(NODE_ID)
-				.and("$level").as(LEVEL)
-				.and("$currency").as(CURRENCY)
+				.and(NODEID_STR).as(NODE_ID)
+				.and(LEVEL_STR).as(LEVEL)
+				.and(CURRENCY_STR).as(CURRENCY)
 				.and("$mergedPriceInfoList").as("priceInfoList"));
-//				.and("$mergedPriceInfoList.validFrom").as(VALID_FROM)
-//				.and("$mergedPriceInfoList.validTo").as("validTo")
-//				.and("$mergedPriceInfoList.conditionType").as("conditionType")
-//				.and("$mergedPriceInfoList.markdownIndicator").as("markdownIndicator")
-//				.and("$mergedPriceInfoList.amount").as("amount"));
+
 		int noOfRecordsPerPage = pageable.getPageSize();
 		int requestedPageNumber = pageable.getPageNumber();
 		int noOfRecordsToSkip = requestedPageNumber * noOfRecordsPerPage;
@@ -122,17 +126,17 @@ public class PriceListFilterByDateRepository {
 						.and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.currency").as(CURRENCY)
 						.and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vkp0PriceInfoList")
 						.concatArrays("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList")
-						.as("vkp0AndVka0PriceInfoList"),
-				project().and("$nodeId").as(NODE_ID)
-						.and("$level").as(LEVEL)
-						.and("$currency").as(CURRENCY)
+						.as(PRICE_INF0_LIST),
+				project().and(NODEID_STR).as(NODE_ID)
+						.and(LEVEL_STR).as(LEVEL)
+						.and(CURRENCY_STR).as(CURRENCY)
 						.and(filter("$vkp0AndVka0PriceInfoList")
 								.as("vkp0AndVka0PriceInfo")
 								.by(BooleanOperators.And.and(
 										ComparisonOperators.Gte.valueOf("vkp0AndVka0PriceInfo.validFrom").greaterThanEqualToValue(startDate),
 										ComparisonOperators.Lte.valueOf("vkp0AndVka0PriceInfo.validFrom").lessThanEqualToValue(endDate))))
-						.as("vkp0AndVka0PriceInfoList"),
-				unwind("vkp0AndVka0PriceInfoList")
+						.as(PRICE_INF0_LIST),
+				unwind(PRICE_INF0_LIST)
 		);
 	}
 //                        .(Criteria.where("assortmentListType").is(assortmentListType))
@@ -158,9 +162,9 @@ public class PriceListFilterByDateRepository {
 						.and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.currency").as(CURRENCY)
 						.and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList")
 						.as("mergedPriceInfoList"),
-				project().and("$nodeId").as(NODE_ID)
-						.and("$level").as(LEVEL)
-						.and("$currency").as(CURRENCY)
+				project().and(NODEID_STR).as(NODE_ID)
+						.and(LEVEL_STR).as(LEVEL)
+						.and(CURRENCY_STR).as(CURRENCY)
 						.and(filter("$mergedPriceInfoList")
 								.as("mergedPriceInfo")
 								.by(BooleanOperators.And.and(

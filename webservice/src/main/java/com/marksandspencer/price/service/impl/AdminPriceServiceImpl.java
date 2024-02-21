@@ -21,12 +21,14 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 
     private final AdminPriceRepositoryImpl adminPriceRepositoryImpl;
 
+    private String errorMsg = " could not be found.";
+
     @Override
     public AdminPrice getAdminPriceByProductId(final String productId) {
         final Price price = getPriceByProductId(productId);
         final AdminPrice adminPrice = price.getAdminPrice();
         if (adminPrice == null) {
-            throw new NoPriceFoundException("Admin price for product with ID " + productId + " could not be found.");
+            throw new NoPriceFoundException("Admin price for product with ID " + productId + errorMsg);
         }
         return adminPrice;
     }
@@ -39,9 +41,9 @@ public class AdminPriceServiceImpl implements AdminPriceService {
     @Override
     public MessageResponse updateLabelType(final String productId, final String labelType) {
         if (priceRepository.findByProductId(productId) == null) {
-            throw new NoPriceFoundException("Product with id " + productId + " could not be found.");
+            throw new NoPriceFoundException("Product with id " + productId + errorMsg);
         }
-        List<ProductAdminPriceLabel> productAdminPriceLabelList = createProductAdminPriceLabelList(productId, labelType);
+        //List<ProductAdminPriceLabel> productAdminPriceLabelList = createProductAdminPriceLabelList(productId, labelType);
         if (AdminPrice.LabelType.fromValue(labelType) == null) {
             throw new IllegalArgumentException(labelType + " is not a supported label type.");
         }
@@ -61,7 +63,7 @@ public class AdminPriceServiceImpl implements AdminPriceService {
     private RetailPrice getPriceByProductId(final String productId) {
         final RetailPrice price = priceRepository.findByProductId(productId);
         if (price == null) {
-            throw new NoPriceFoundException("Product with id " + productId + " could not be found.");
+            throw new NoPriceFoundException("Product with id " + productId + errorMsg);
         }
         return price;
     }

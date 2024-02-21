@@ -6,6 +6,8 @@ import java.util.stream.Stream;
 
 public class CommonUtils {
 
+    private CommonUtils() {}
+
     public static boolean hasEmptyString(final String... strings) {
         return Stream.of(strings).anyMatch(string -> isEmptyString(string));
     }

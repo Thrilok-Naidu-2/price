@@ -69,6 +69,10 @@ public class WholeSalePriceAcceptanceTest {
 
     private String wholeSalePricePath1 = "";
 
+    private String PATH_0 =  "get(0).productId";
+
+    private String PATH_1 = "get(1).productId";
+
     @MockBean(name = "wholesalePriceService")
     private WholesalePriceService mockWholesalePriceService;
 
@@ -79,15 +83,15 @@ public class WholeSalePriceAcceptanceTest {
 
     private final String nodeId = "2002";
 
-    private static final String InvalidProductId = "00000000006017487";
+    private static final String INVALID_PRODUCT_ID = "00000000006017487";
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
-    private static final String message = "message";
+    private static final String MESSAGE = "message";
 
-    private static final String level = "PRICELIST";
+    private static final String LEVEL = "PRICELIST";
 
-    private static final String errorMessage = "test error message that should be output in response body";
+    private static final String ERROR_MESSAGE = "test error message that should be output in response body";
 
     private static final String SLASH = "/";
 
@@ -121,7 +125,7 @@ public class WholeSalePriceAcceptanceTest {
 
     @BeforeEach
     public void setup() {
-        wholeSalePricePath = baseUrl + port + priceServiceUri + wholesaleServiceUri + productId + SLASH + level + SLASH + nodeId;
+        wholeSalePricePath = baseUrl + port + priceServiceUri + wholesaleServiceUri + productId + SLASH + LEVEL + SLASH + nodeId;
         when(mockPriceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
     }
 
@@ -136,18 +140,18 @@ public class WholeSalePriceAcceptanceTest {
 
     @Test
     public void shouldThrowNoPriceFoundExceptionForWholesale() {
-        wholeSalePricePath1 = baseUrl + port + priceServiceUri + wholesaleServiceUri + InvalidProductId + SLASH + level + SLASH + nodeId;
-        when(mockWholesalePriceService.getWholesalePrice(InvalidProductId, PriceEnums.Level.PRICELIST, nodeId, null, null)).thenThrow(new NoPriceFoundException(errorMessage));
+        wholeSalePricePath1 = baseUrl + port + priceServiceUri + wholesaleServiceUri + INVALID_PRODUCT_ID + SLASH + LEVEL + SLASH + nodeId;
+        when(mockWholesalePriceService.getWholesalePrice(INVALID_PRODUCT_ID, PriceEnums.Level.PRICELIST, nodeId, null, null)).thenThrow(new NoPriceFoundException(ERROR_MESSAGE));
 
         given().config(relaxedValidationConfig).contentType(ContentType.JSON)
                 .get(wholeSalePricePath1).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_NOT_FOUND)
-                .body(message, containsString(errorMessage));
-        verify(mockWholesalePriceService, times(1)).getWholesalePrice(InvalidProductId, PriceEnums.Level.PRICELIST, nodeId, null, null);
+                .body(MESSAGE, containsString(ERROR_MESSAGE));
+        verify(mockWholesalePriceService, times(1)).getWholesalePrice(INVALID_PRODUCT_ID, PriceEnums.Level.PRICELIST, nodeId, null, null);
     }
 
     @Test
     public void shouldGetWholesalePrices() {
-        final String path = baseUrl + port + priceServiceUri + wholesaleServiceUri + level + SLASH + nodeId;
+        final String path = baseUrl + port + priceServiceUri + wholesaleServiceUri + LEVEL + SLASH + nodeId;
         when(mockWholesalePriceService.getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, null, null))
                 .thenReturn(PriceFactory.getWholesalePrices());
         given().config(relaxedValidationConfig)
@@ -157,14 +161,14 @@ public class WholeSalePriceAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_OK)
-                .body("get(0).productId", equalTo(PRODUCT_1))
-                .body("get(1).productId", equalTo(PRODUCT_2));
+                .body(PATH_0, equalTo(PRODUCT_1))
+                .body(PATH_1, equalTo(PRODUCT_2));
         verify(mockWholesalePriceService, times(1)).getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, null, null);
     }
 
     @Test
     public void shouldGetWholesalePricesByStartDateAndEndDate() {
-        final String path = baseUrl + port + priceServiceUri + wholesaleServiceUri + level + SLASH + nodeId + "?startDate=" + START_DATE + "&endDate=" + END_DATE;
+        final String path = baseUrl + port + priceServiceUri + wholesaleServiceUri + LEVEL + SLASH + nodeId + "?startDate=" + START_DATE + "&endDate=" + END_DATE;
         when(mockWholesalePriceService.getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, START_DATE, END_DATE))
                 .thenReturn(PriceFactory.getWholesalePrices());
         given().config(relaxedValidationConfig)
@@ -176,14 +180,14 @@ public class WholeSalePriceAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_OK)
-                .body("get(0).productId", equalTo(PRODUCT_1))
-                .body("get(1).productId", equalTo(PRODUCT_2));
+                .body(PATH_0, equalTo(PRODUCT_1))
+                .body(PATH_1, equalTo(PRODUCT_2));
         verify(mockWholesalePriceService, times(1)).getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, START_DATE, END_DATE);
     }
 
     @Test
     public void shouldGetWholesalePricesByStartDate() {
-        final String path = baseUrl + port + priceServiceUri + wholesaleServiceUri + level + SLASH + nodeId + "?startDate=" + START_DATE;
+        final String path = baseUrl + port + priceServiceUri + wholesaleServiceUri + LEVEL + SLASH + nodeId + "?startDate=" + START_DATE;
         when(mockWholesalePriceService.getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, START_DATE, null))
                 .thenReturn(PriceFactory.getWholesalePrices());
         given().config(relaxedValidationConfig)
@@ -194,14 +198,14 @@ public class WholeSalePriceAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_OK)
-                .body("get(0).productId", equalTo(PRODUCT_1))
-                .body("get(1).productId", equalTo(PRODUCT_2));
+                .body(PATH_0, equalTo(PRODUCT_1))
+                .body(PATH_1, equalTo(PRODUCT_2));
         verify(mockWholesalePriceService, times(1)).getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, START_DATE, null);
     }
 
     @Test
     public void shouldGetWholesalePricesByEndDate() {
-        final String path = baseUrl + port + priceServiceUri + wholesaleServiceUri + level + SLASH + nodeId + "?endDate=" + END_DATE;
+        final String path = baseUrl + port + priceServiceUri + wholesaleServiceUri + LEVEL + SLASH + nodeId + "?endDate=" + END_DATE;
         when(mockWholesalePriceService.getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, null, END_DATE))
                 .thenReturn(PriceFactory.getWholesalePrices());
         given().config(relaxedValidationConfig)
@@ -212,8 +216,8 @@ public class WholeSalePriceAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_OK)
-                .body("get(0).productId", equalTo(PRODUCT_1))
-                .body("get(1).productId", equalTo(PRODUCT_2));
+                .body(PATH_0, equalTo(PRODUCT_1))
+                .body(PATH_1, equalTo(PRODUCT_2));
         verify(mockWholesalePriceService, times(1)).getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, null, END_DATE);
     }
 }

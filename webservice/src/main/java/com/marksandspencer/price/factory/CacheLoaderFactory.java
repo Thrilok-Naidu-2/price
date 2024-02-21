@@ -9,6 +9,8 @@ import java.util.List;
 
 public class CacheLoaderFactory {
 
+	private CacheLoaderFactory() {}
+
 	public static List<GlnToPriceListCache> getGlnToPricelist() {
 		GlnToPriceListCache glnToPriceListCache = new GlnToPriceListCache();
 		glnToPriceListCache.setId("001001001");

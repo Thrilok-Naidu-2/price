@@ -128,8 +128,8 @@ public class WholesalePriceServiceTest {
 
     @Test
     public void shouldGetPriceNotFoundForUnavailablePriceByProductIdAndPriceHierarchy() {
+        mockPriceRetrieverResponseForNoPrice();
         Assertions.assertThrows(NoPriceFoundException.class, () -> {
-            mockPriceRetrieverResponseForNoPrice();
             wholesalePrice.getWholesalePrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null);
         });
     }
