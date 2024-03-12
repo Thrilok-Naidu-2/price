@@ -61,7 +61,7 @@ jobs:
         with:
           repository: DigitalInnovation/service-whisks
           path: git-whisks-repo
-          ref: refs/heads/master
+          ref: refs/heads/main
           token: ${{env.pat-github}}
 
       - name: Install JAVA 11
