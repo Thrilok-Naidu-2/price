@@ -126,7 +126,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                 }
             }
         }
-        if(logger.isDebugEnabled()) {
+        if (logger.isDebugEnabled()) {
             logger.debug("assortmentList Size {}" , assortmentList.size());
         }
         filteredPriceEvents.setAssortmentList(assortmentList);
@@ -257,7 +257,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
             dectivatedTprPriceInfoList = new ArrayList<>();
         }
         priceByCurrency.setDeactivatedTprList(dectivatedTprPriceInfoList);
-        if(logger.isInfoEnabled()) {
+        if (logger.isInfoEnabled()) {
             logger.info("DeactivatedTpr list size while parsing {}" , dectivatedTprPriceInfoList.size());
         }
         return priceByCurrency;

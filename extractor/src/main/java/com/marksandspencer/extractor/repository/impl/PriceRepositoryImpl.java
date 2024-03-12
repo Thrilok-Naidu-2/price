@@ -52,7 +52,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 	@Autowired
 	private MongoTemplate mongoTemplate;
 
-	private String priceHierarchies;
+	private String priceHierarchies = "priceHierarchies";
 
 	final UpdateOptions upsertUpdateOptions = new UpdateOptions().upsert(true);
 

@@ -56,7 +56,7 @@ public class PriceMessageProcessor {
 
                 priceUpdateProcessor.processPriceList(priceList, message.getMessageId(), message.getIdocNumber());
             } else {
-                if(logger.isWarnEnabled()) {
+                if (logger.isWarnEnabled()) {
                     logger.warn("{} : is a filtered topic and the message doesn't contain allowed price list", consumerRecord.topic());
                 }
             }
