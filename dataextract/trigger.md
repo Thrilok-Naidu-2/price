@@ -28,4 +28,4 @@ triggering new build
 triggering new build
 sonarfix
 trigger new build 
-
+* Trigger - Java upgrade 17

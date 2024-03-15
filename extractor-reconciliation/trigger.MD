@@ -8,3 +8,4 @@
 * Trigger for MFS-8064
 * Trigger for Re-pointing to new public topic
 * Trigger - extractor recon pipeline
+* Trigger - Java upgrade 17

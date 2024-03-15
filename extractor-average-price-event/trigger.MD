@@ -7,4 +7,5 @@
 * Triggering new build
 * Trigger for ESS-1676
 * Triggering new build
+* Trigger - Java upgrade 17
 

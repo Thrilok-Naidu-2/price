@@ -47,4 +47,4 @@
  * Jib Change
  * Trigger for pr
  * Trigger for pr
-
+* Trigger - Java upgrade 17
