@@ -23,7 +23,7 @@ dependencies {
     implementation "ch.qos.logback:logback-access"
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "org.springframework.boot:spring-boot-starter-web"
-    implementation "com.marksandspencer:common-utils:2.7.16"
+    implementation "com.marksandspencer:common-utils:2.7.18"
     implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
     implementation 'org.springdoc:springdoc-openapi-webmvc-core:1.7.0'
 
@@ -31,7 +31,7 @@ dependencies {
     testImplementation "io.rest-assured:spring-mock-mvc"
 
     integrationTestImplementation "org.springframework.kafka:spring-kafka-test"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.16"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.1604"
 }
 
 bootJar {

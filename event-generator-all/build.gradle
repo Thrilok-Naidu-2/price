@@ -29,14 +29,14 @@ dependencies {
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework.kafka:spring-kafka"
 
-    implementation "com.marksandspencer:common-utils:2.7.16"
+    implementation "com.marksandspencer:common-utils:2.7.18"
     implementation "com.thoughtworks.xstream:xstream:1.4.20"
 
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
     acceptanceTestImplementation "io.rest-assured:json-schema-validator"
     acceptanceTestImplementation "io.rest-assured:rest-assured"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.16"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.1604"
 
 
 }
