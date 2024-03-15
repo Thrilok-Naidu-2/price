@@ -82,7 +82,7 @@ jobs:
           build_file_path: ./git-repo/${{env.APP_NAME}}
           build_file_name: gradlew
           build_tool: gradle
-          jdk_version: 11
+          jdk_version: 17
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: test acceptanceTest
@@ -125,7 +125,7 @@ jobs:
           build_file_path: ./git-repo/${{env.APP_NAME}}
           build_file_name: gradlew
           build_tool: gradle
-          jdk_version: 11
+          jdk_version: 17
           settings_file_path: .
           settings_file_name: settings.gradle
           cq_host_url: https://sonarcloud.io
@@ -192,7 +192,7 @@ jobs:
           build_file_path: ./git-repo/${{env.APP_NAME}}
           build_file_name: gradlew
           build_tool: gradle
-          jdk_version: 11
+          jdk_version: 17
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: jib
@@ -314,11 +314,11 @@ jobs:
           token: ${{env.pat-github}}
       - run: ls -lart
 
-      - name: Install JAVA 11
+      - name: Install JAVA 17
         uses: actions/setup-java@v2
         with:
           distribution: 'adopt' # See 'Supported distributions' for available options
-          java-version: '11'
+          java-version: '17'
 
       - name: Install YQ
         uses: carlosperate/download-file-action@v1
