@@ -1,0 +1,54 @@
+plugins {
+    id "com.marksandspencer.acceptance-test"
+    id "org.sonarqube"
+}
+
+application {
+    mainClass = "com.marksandspencer.extractor.ExtractorApplication"
+}
+
+jar {
+    enabled = true
+    archiveBaseName = "price-service-extractor-tpr"
+    archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    manifest {
+        attributes "Implementation-Title": "Extractor-tpr",
+                "Implementation-Version": archiveVersion
+    }
+}
+
+dependencies {
+    implementation "com.fasterxml.jackson.core:jackson-annotations"
+    implementation "org.apache.commons:commons-lang3"
+    implementation "org.springframework.kafka:spring-kafka"
+    implementation "com.google.code.gson:gson"
+    implementation "com.marksandspencer:common-utils:2.7.16"
+    implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.13.5'
+    implementation "net.sf.dozer:dozer:5.5.1"
+
+    compileOnly 'org.projectlombok:lombok:0.11.0'
+    
+    runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
+
+    acceptanceTestImplementation "com.googlecode.json-simple:json-simple:1.1.1"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.16"
+    acceptanceTestImplementation "org.springframework.kafka:spring-kafka-test"
+    
+}
+
+springBoot {
+    mainClass.set('com.marksandspencer.extractor.ExtractorApplication')
+}
+
+bootJar {
+    enabled = false
+}
+
+acceptanceTest {
+    systemProperties = System.properties
+    useJUnitPlatform()
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+}

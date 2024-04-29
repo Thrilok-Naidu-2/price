@@ -1,0 +1,77 @@
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  config:
+    import: optional:classpath:application-credentials.yml
+  data:
+    mongodb:
+      priceDataIntegrityCollectionName: Price_Reconciliation
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      properties:
+        enable.auto.commit: false
+        max.poll.records: 10
+    listener:
+      ack-mode: MANUAL_IMMEDIATE
+      poll-timeout: 10000
+    timeout: 10000
+    group: ES_A11_Consumer
+  log4j.category.org.springframework.data.document.mongodb: debug
+# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  autoconfigure:
+    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
+  aop:
+    # We want output names of classes rather than the name of the proxy class
+    proxy-target-class: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+logging:
+  level:
+    root: ERROR
+    com.marksandspencer: DEBUG
+    price-service-extractor-tpr-aop: TRACE
+
+
+cache:
+  collectionName:
+    productcatchweight: Cache_Product_Catchweight
+
+management:
+  endpoint:
+    prometheus:
+      enabled: true
+    health:
+      enabled: true
+  endpoints:
+    enabled-by-default: false
+    web:
+      path-mapping:
+        prometheus: metrics
+      #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled
+      exposure:
+        include: prometheus, health
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  data:
+    mongodb:
+      priceDataIntegrityCollectionName: Price_Reconciliation
+  kafka:
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
+    timeout: 10000
+    handler:
+      baseProductUrl: price-service.dev.platform.mnscorp.net
+---
