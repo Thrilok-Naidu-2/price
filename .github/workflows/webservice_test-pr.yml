@@ -132,7 +132,7 @@ jobs:
           build_file_path: ./git-repo/${{env.APP_NAME}}
           build_file_name: gradlew
           build_tool: gradle
-          jdk_version: 11
+          jdk_version: 17
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: integrationTest
