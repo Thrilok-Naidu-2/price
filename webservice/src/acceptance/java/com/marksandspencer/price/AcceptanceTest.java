@@ -1,5 +1,3 @@
-
-
 package com.marksandspencer.price;
 
 import com.marksandspencer.price.exception.ConversionFailedException;
@@ -104,7 +102,7 @@ public class AcceptanceTest {
 
 	private final String PRODUCTID = "productId";
 
-	private final String product_Id = "123400";
+	private final String product_Idval = "123400";
 
 	private final String nodeIdVal = "2002";
 
@@ -146,10 +144,6 @@ public class AcceptanceTest {
 
 	private static final String HIDDEN_ERROR_MSG = "test error message that should not be output in response body";
 
-	private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
-
-	private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
-
 	private static final LocalDate VALIDTODATE = LocalDate.parse("2017-08-07");
 
 	private static final LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
@@ -172,25 +166,25 @@ public class AcceptanceTest {
 
 	@BeforeEach
 	public void setup() {
-		path = baseUrl + port + priceServiceUri + product_Id;
-		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + product_Id + SLASH_SYMB + nodeIdVal;
+		path = baseUrl + port + priceServiceUri + product_Idval;
+		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + product_Idval + SLASH_SYMB + nodeIdVal;
 		priceListPath = baseUrl + port + priceServiceUri + PRICELIST_URI + LEVEL_STR  + NODEID_21 + "?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=1&size=2";
-		currentPricePathWithoutDate = baseUrl + port + priceServiceUri + currentServiceWithoutDateUri + product_Id + nodesValue + nodeIdVal + currentPrice;
+		currentPricePathWithoutDate = baseUrl + port + priceServiceUri + currentServiceWithoutDateUri + product_Idval + nodesValue + nodeIdVal + currentPrice;
 		when(mockPriceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
 	}
 
 	@Test
 	public void shouldGetPrice() {
-		when(mockPriceService.getPrice(product_Id)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPrice()));
+		when(mockPriceService.getPrice(product_Idval)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPrice()));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Id));
+				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Idval));
 		verify(mockPriceService, times(1)).getPrice(anyString());
 	}
 
 	@Test
 	public void shouldGetPromotionalPrice() {
-		when(mockPriceService.getPrice(product_Id)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPromotionalPrice()));
+		when(mockPriceService.getPrice(product_Idval)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPromotionalPrice()));
 
 		given().config(relaxedValidationConfig)
 				.contentType(ContentType.JSON)
@@ -198,13 +192,13 @@ public class AcceptanceTest {
 				.then()
 				.contentType(ContentType.JSON)
 				.statusCode(HttpStatus.SC_OK)
-				.body(PRODUCTID, equalTo(product_Id))
+				.body(PRODUCTID, equalTo(product_Idval))
 				.body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].promotion", equalTo("0500033780"));
 		verify(mockPriceService, times(1)).getPrice(anyString());	}
 
 	@Test
 	public void shouldGetAverageAmount() {
-		when(mockPriceService.getPrice(product_Id)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPromotionalPrice()));
+		when(mockPriceService.getPrice(product_Idval)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPromotionalPrice()));
 
 		given().config(relaxedValidationConfig)
 				.contentType(ContentType.JSON)
@@ -212,13 +206,13 @@ public class AcceptanceTest {
 				.then()
 				.contentType(ContentType.JSON)
 				.statusCode(HttpStatus.SC_OK)
-				.body("productId", equalTo(product_Id))
+				.body("productId", equalTo(product_Idval))
 				.body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].averageAmount", equalTo("120.3"));
 		verify(mockPriceService, times(1)).getPrice(anyString());	}
 
 	@Test
 	public void shouldThrowExceptionIfOrganisationPriceNotFound() {
-		when(mockPriceService.getCurrentPrice(product_Id, PriceEnums.Level.STORE, nodeIdVal, today)).thenThrow(new NoPriceFoundException(ERROR_MSG));
+		when(mockPriceService.getCurrentPrice(product_Idval, PriceEnums.Level.STORE, nodeIdVal, today)).thenThrow(new NoPriceFoundException(ERROR_MSG));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(currentPricePath).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_NOT_FOUND)
@@ -229,75 +223,75 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetCurrentPriceAtOrganisationLevel() {
-		when(mockPriceService.getCurrentPrice(product_Id, PriceEnums.Level.STORE, nodeIdVal, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getOrganisationPrice(product_Id), today));
+		when(mockPriceService.getCurrentPrice(product_Idval, PriceEnums.Level.STORE, nodeIdVal, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getOrganisationPrice(product_Idval), today));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(currentPricePath).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Id));
+				.get(currentPricePath).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Idval));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
 	@Test
 	public void shouldGetPriceForZmspConditionType() {
-		final String pathVal = baseUrl + port + priceServiceUri + "minPrice/" + product_Id + SLASH_SYMB + LEVEL_STR + SLASH_SYMB + minPriceNodeId;
-		when(mockPriceService.getPrice(product_Id, PriceEnums.Level.PRICELIST, minPriceNodeId, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceWithConditionTypeZmsp(product_Id)));
+		final String pathVal = baseUrl + port + priceServiceUri + "minPrice/" + product_Idval + SLASH_SYMB + LEVEL_STR + SLASH_SYMB + minPriceNodeId;
+		when(mockPriceService.getPrice(product_Idval, PriceEnums.Level.PRICELIST, minPriceNodeId, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceWithConditionTypeZmsp(product_Idval)));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(pathVal).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Id));
+				.get(pathVal).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Idval));
 		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
 	}
 
 	@Test
 	public void shouldGetCurrentPrice() {
-		when(mockPriceService.getCurrentPrice(product_Id, PriceEnums.Level.STORE, nodeIdVal, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getStorePrice(DEFAULT_PRICE_ID, nodeIdVal), today));
+		when(mockPriceService.getCurrentPrice(product_Idval, PriceEnums.Level.STORE, nodeIdVal, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getStorePrice(DEFAULT_PRICE_ID, nodeIdVal), today));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(currentPricePath).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Id));
+				.get(currentPricePath).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Idval));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
 	@Test
 	public void shouldGetCurrentPriceWithoutDate() {
-		when(mockPriceService.getCurrentPrice(product_Id, PriceEnums.Level.STORE, nodeIdVal, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getStorePrice(DEFAULT_PRICE_ID, nodeIdVal), today));
+		when(mockPriceService.getCurrentPrice(product_Idval, PriceEnums.Level.STORE, nodeIdVal, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getStorePrice(DEFAULT_PRICE_ID, nodeIdVal), today));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(currentPricePathWithoutDate).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Id));
+				.get(currentPricePathWithoutDate).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Idval));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
 	@Test
 	public void shouldGetCurrentPriceWithTprDetails() {
-		when(mockPriceService.getCurrentPrice(product_Id, PriceEnums.Level.STORE, nodeIdVal, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getBasicTprPrice(DEFAULT_PRICE_ID, nodeIdVal), today));
+		when(mockPriceService.getCurrentPrice(product_Idval, PriceEnums.Level.STORE, nodeIdVal, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getBasicTprPrice(DEFAULT_PRICE_ID, nodeIdVal), today));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(currentPricePath).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Id)).body("tprType", equalTo("0004"));
+				.get(currentPricePath).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Idval)).body("tprType", equalTo("0004"));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
 	@Test
 	public void shouldGetPriceForPriceListWithTprDetails() {
-		final String pathVal = baseUrl + port + priceServiceUri + RET_PRICE_PATH + product_Id + SLASH_SYMB + LEVEL_STR + SLASH_SYMB + NODEID_01;
-		when(mockPriceService.getPrice(product_Id, PriceEnums.Level.PRICELIST, NODEID_01, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceListTprPrice(product_Id)));
+		final String pathVal = baseUrl + port + priceServiceUri + RET_PRICE_PATH + product_Idval + SLASH_SYMB + LEVEL_STR + SLASH_SYMB + NODEID_01;
+		when(mockPriceService.getPrice(product_Idval, PriceEnums.Level.PRICELIST, NODEID_01, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceListTprPrice(product_Idval)));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(pathVal).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Id))
+				.get(pathVal).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Idval))
 				.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json")).body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].tprType", equalTo("0004"));
 		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
 	}
 
 	@Test
 	public void shouldGetStorePriceForPriceListWithTprDetails() {
-		final String pathVal = baseUrl + port + priceServiceUri + RET_PRICE_PATH + product_Id + SLASH_SYMB + LEVEL_STORE + SLASH_SYMB + NODEID_STORE;
-		when(mockPriceService.getPrice(product_Id, PriceEnums.Level.STORE, NODEID_STORE, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceListTprPrice(product_Id)));
+		final String pathVal = baseUrl + port + priceServiceUri + RET_PRICE_PATH + product_Idval + SLASH_SYMB + LEVEL_STORE + SLASH_SYMB + NODEID_STORE;
+		when(mockPriceService.getPrice(product_Idval, PriceEnums.Level.STORE, NODEID_STORE, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceListTprPrice(product_Idval)));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(pathVal).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Id))
+				.get(pathVal).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Idval))
 				.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json")).body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].tprType", equalTo("0004"));
 		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
 	}
 
 	@Test
 	public void shouldThrowDateFormatException() {
-		when(mockPriceService.getPrice(product_Id)).thenThrow(new DateFormatException(ERROR_MSG));
+		when(mockPriceService.getPrice(product_Idval)).thenThrow(new DateFormatException(ERROR_MSG));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST)
@@ -308,7 +302,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldThrowNoPriceFoundException() {
-		when(mockPriceService.getPrice(product_Id)).thenThrow(new NoPriceFoundException(ERROR_MSG));
+		when(mockPriceService.getPrice(product_Idval)).thenThrow(new NoPriceFoundException(ERROR_MSG));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_NOT_FOUND)
@@ -318,7 +312,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldThrowConversionFailedException() {
-		when(mockPriceService.getPrice(product_Id)).thenThrow(new ConversionFailedException(ERROR_MSG));
+		when(mockPriceService.getPrice(product_Idval)).thenThrow(new ConversionFailedException(ERROR_MSG));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST)
@@ -329,7 +323,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldThrowInternalServerErrorForDbDownException() {
-		when(mockPriceService.getPrice(product_Id)).thenThrow(new MongoException(HIDDEN_ERROR_MSG));
+		when(mockPriceService.getPrice(product_Idval)).thenThrow(new MongoException(HIDDEN_ERROR_MSG));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR)
@@ -339,7 +333,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldThrowInternalServerErrorForErrorHandledByResponseEntityExceptionHandler() {
-		when(mockPriceService.getPrice(product_Id)).thenThrow(new AsyncRequestTimeoutException());
+		when(mockPriceService.getPrice(product_Idval)).thenThrow(new AsyncRequestTimeoutException());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
@@ -350,7 +344,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldThrowBadRequestException() {
-		final String pathVal = baseUrl + port + priceServiceUri + "admin/labelType/" + product_Id;
+		final String pathVal = baseUrl + port + priceServiceUri + "admin/labelType/" + product_Idval;
 		when(mockAdminPriceService.updateLabelType(anyString(), anyString())).thenThrow(new IllegalArgumentException(ERROR_MSG));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
@@ -411,43 +405,33 @@ public class AcceptanceTest {
 
 	}
 
-	//TODO This test needs to be enabled, once the schema and example files in 'resource' directory are made in-sync
-	@Test
-	@Disabled("There are huge number of mismatch between schema used in RAML and example files. Those mismatches have to be fixed "
-			+ "separately after which this test case can be enabled")
-	public void shouldValidateRamlForApiConsole() {
-		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
-		validationResults.forEach(validationResult -> System.out.println(validationResult));
-		assertTrue(validationResults.isEmpty());
-	}
-
 	@Test
 	public void shouldGetCurrentPriceWithfoodsLastRetailPriceDetails() {
-		when(mockPriceService.getCurrentPrice(product_Id, PriceEnums.Level.STORE, nodeIdVal, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getFoodsLastRetailPrice(DEFAULT_PRICE_ID, nodeIdVal), today));
+		when(mockPriceService.getCurrentPrice(product_Idval, PriceEnums.Level.STORE, nodeIdVal, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getFoodsLastRetailPrice(DEFAULT_PRICE_ID, nodeIdVal), today));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(currentPricePath).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Id), "foodsLastRetailPrice", equalTo("20"));
+				.get(currentPricePath).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Idval), "foodsLastRetailPrice", equalTo("20"));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
 	@Test
 	public void shouldGetRetailPriceWithfoodsLastRetailPriceDetails() {
-		final String pathVal = baseUrl + port + priceServiceUri + RET_PRICE_PATH + product_Id + SLASH_SYMB + LEVEL_STR + SLASH_SYMB + NODEID_01;
-		when(mockPriceService.getPrice(product_Id, PriceEnums.Level.PRICELIST, NODEID_01, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceListFoodsLastRetailPrice(product_Id)));
+		final String pathVal = baseUrl + port + priceServiceUri + RET_PRICE_PATH + product_Idval + SLASH_SYMB + LEVEL_STR + SLASH_SYMB + NODEID_01;
+		when(mockPriceService.getPrice(product_Idval, PriceEnums.Level.PRICELIST, NODEID_01, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceListFoodsLastRetailPrice(product_Idval)));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(pathVal).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Id))
+				.get(pathVal).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Idval))
 				.body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].foodsLastRetailPrice", equalTo("20"));
 		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
 	}
 
 	@Test
 	public void shouldGetCurrentOrganisationalPriceWithoutDateForAllLevels() {
-		final String pathVal = baseUrl + port + priceServiceUri + "retail-prices/products/" + product_Id + SLASH_SYMB + "levels/" + "ORGANISATION" + SLASH_SYMB + "nodes/" + NODEID_01 + "/current-price";
-		when(mockPriceService.getCurrentPrice(product_Id, PriceEnums.Level.ORGANISATION, NODEID_01, LocalDate.now())).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getPrice(), today));
+		final String pathVal = baseUrl + port + priceServiceUri + "retail-prices/products/" + product_Idval + SLASH_SYMB + "levels/" + "ORGANISATION" + SLASH_SYMB + "nodes/" + NODEID_01 + "/current-price";
+		when(mockPriceService.getCurrentPrice(product_Idval, PriceEnums.Level.ORGANISATION, NODEID_01, LocalDate.now())).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getPrice(), today));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(pathVal).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Id));
+				.get(pathVal).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(product_Idval));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
