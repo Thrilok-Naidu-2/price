@@ -31,7 +31,7 @@ dependencies {
     testImplementation "io.rest-assured:spring-mock-mvc"
 
     integrationTestImplementation "org.springframework.kafka:spring-kafka-test"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.1604"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.18"
 }
 
 bootJar {

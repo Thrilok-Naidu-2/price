@@ -44,8 +44,8 @@ dependencies {
 
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
     integrationTestImplementation "org.springframework.kafka:spring-kafka-test"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.1604"
-    integrationTestImplementation "com.marksandspencer:common-test-utils:2.7.1604"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.18"
+    integrationTestImplementation "com.marksandspencer:common-test-utils:2.7.18"
 }
 
 bootJar {

@@ -27,7 +27,7 @@ dependencies {
     implementation "org.springframework.kafka:spring-kafka"
     implementation "org.apache.commons:commons-collections4:4.4"
     implementation "com.google.code.gson:gson"
-    implementation "com.marksandspencer:common-utils:2.7.16"
+    implementation "com.marksandspencer:common-utils:2.7.18"
     implementation "com.thoughtworks.xstream:xstream:1.4.20"
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "org.springframework.boot:spring-boot-test"
@@ -36,7 +36,7 @@ dependencies {
 
     testImplementation "org.javers:javers-core:7.3.3"
     integrationTestImplementation "org.springframework.kafka:spring-kafka-test"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.1604"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.18"
     acceptanceTestImplementation "org.springframework.kafka:spring-kafka-test"
 }
 
@@ -68,6 +68,10 @@ acceptanceTest {
 
 integrationTest {
     systemProperties = System.properties
+    jvmArgs(
+            '--add-opens=java.base/java.net=ALL-UNNAMED',
+            '--add-opens=java.base/java.time=ALL-UNNAMED'
+    )
     useJUnitPlatform()
     checkstyleIntegrationTest.enabled = true
     check.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest

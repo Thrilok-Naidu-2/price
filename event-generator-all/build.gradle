@@ -36,9 +36,7 @@ dependencies {
 
     acceptanceTestImplementation "io.rest-assured:json-schema-validator"
     acceptanceTestImplementation "io.rest-assured:rest-assured"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.1604"
-
-
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.18"
 }
 
 bootJar {
