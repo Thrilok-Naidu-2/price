@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.exception;
 
-public class TprPriceHandlerException extends  RuntimeException{
+public class TprPriceHandlerException extends  RuntimeException {
 
     private static final long serialVersionUID = 1L;
 

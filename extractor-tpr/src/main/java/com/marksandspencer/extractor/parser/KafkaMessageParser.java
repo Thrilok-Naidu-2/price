@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marksandspencer.extractor.domain.kafka.SapIs;
+import com.marksandspencer.extractor.domain.kafka.A11Report;
 import com.marksandspencer.extractor.exception.KafkaException;
 import com.marksandspencer.extractor.exception.TprPriceHandlerException;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -27,14 +27,14 @@ public class KafkaMessageParser {
         this.objectMapper = objectMapper;
     }
 
-    public SapIs unmarshal(final ConsumerRecord<?, ?> consumerRecord) {
+    public A11Report unmarshal(final ConsumerRecord<?, ?> consumerRecord) {
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
             MDC.put("offset", Objects.toString(consumerRecord.offset()));
             logger.debug("Reading message from Kafka");
-            SapIs sapIs = objectMapper.readValue(consumerRecord.value().toString(), SapIs.class);
+            A11Report a11Report = objectMapper.readValue(consumerRecord.value().toString(), A11Report.class);
             logger.info("Message successfully read from Kafka");
-            return sapIs;
+            return a11Report;
         } catch (KafkaException e) {
             logger.error("Kafka Exception Error", e);
 

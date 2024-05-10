@@ -2,12 +2,13 @@ package com.marksandspencer.extractor.repository;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
 import org.springframework.data.mongodb.repository.MongoRepository;
-import org.springframework.data.mongodb.repository.Query;
 import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
 
 @Repository
 public interface PriceRepository extends MongoRepository<Price, String> {
 
-    Price findByProductId(final String productId);
+    Optional<Price> findByProductId(final String productId);
 
 }
