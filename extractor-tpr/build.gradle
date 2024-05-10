@@ -25,11 +25,13 @@ dependencies {
     implementation "com.marksandspencer:common-utils:2.7.16"
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.13.5'
-    implementation "net.sf.dozer:dozer:5.5.1"
-
+    implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
+    implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310"
     compileOnly 'org.projectlombok:lombok:0.11.0'
     
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
+
+    testImplementation "org.springframework.boot:spring-boot-starter-test"
 
     acceptanceTestImplementation "com.googlecode.json-simple:json-simple:1.1.1"
     acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.16"

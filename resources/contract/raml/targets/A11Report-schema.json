@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "A11 Report Schema",
+  "type": "object",
+  "properties": {
+    "SAP_IS": {
+      "type": "object",
+      "properties": {
+        "record": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "PromotionID": {
+                "type": "string"
+              },
+              "ProductId": {
+                "type": "string"
+              },
+              "Articledesc": {
+                "type": "string"
+              },
+              "Purchasinggrp": {
+                "type": "string"
+              },
+              "Promo.SP": {
+                "type": "string"
+              },
+              "Stand.SP": {
+                "type": "string"
+              },
+              "Level": {
+                "type": "string"
+              },
+              "NodeID": {
+                "type": "string"
+              },
+              "validFrom": {
+                "type": "string"
+              },
+              "validTo": {
+                "type": "string"
+              },
+              "Processstat": {
+                "type": "string"
+              },
+              "Promo.Desc": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "PromotionID",
+              "ProductId",
+              "Articledesc",
+              "Purchasinggrp",
+              "Promo.SP",
+              "Stand.SP",
+              "Level",
+              "NodeID",
+              "validFrom",
+              "validTo",
+              "Processstat",
+              "Promo.Desc"
+            ]
+          }
+        }
+      },
+      "required": [
+        "record"
+      ]
+    }
+  },
+  "required": [
+    "SAP_IS"
+  ]
+}

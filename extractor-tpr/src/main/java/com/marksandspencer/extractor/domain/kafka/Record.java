@@ -5,10 +5,14 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
 
 import javax.validation.constraints.NotNull;
-import java.util.Objects;
+
 
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -25,7 +29,7 @@ import java.util.Objects;
         "validTo",
         "ProcessStat",
         "PromoDesc",
- })
+        })
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -37,32 +41,32 @@ public class Record {
     @JsonProperty("PromotionID")
     @JsonPropertyDescription("")
     @NotNull
-    public String PromotionID;
+    public String PromotionId;
 
     @JsonProperty("ProductId")
     @JsonPropertyDescription("")
     @NotNull
     public String ProductId;
 
-    @JsonProperty("ArticleDesc")
+    @JsonProperty("Articledesc")
     @JsonPropertyDescription("")
     @NotNull
     public String ArticleDesc;
 
-    @JsonProperty("PurchasingGrp")
+    @JsonProperty("Purchasinggrp")
     @JsonPropertyDescription("")
     @NotNull
     public String PurchasingGrp;
 
-    @JsonProperty("PromoSP")
+    @JsonProperty("Promo.SP")
     @JsonPropertyDescription("")
     @NotNull
-    public String PromoSP;
+    public String PromoSp;
 
-    @JsonProperty("StandSP")
+    @JsonProperty("Stand.SP")
     @JsonPropertyDescription("")
     @NotNull
-    public String StandSP;
+    public String StandSp;
 
     @JsonProperty("Level")
     @JsonPropertyDescription("")
@@ -72,7 +76,7 @@ public class Record {
     @JsonProperty("NodeID")
     @JsonPropertyDescription("")
     @NotNull
-    public String NodeID;
+    public String NodeId;
 
     @JsonProperty("validFrom")
     @JsonPropertyDescription("")
@@ -84,49 +88,129 @@ public class Record {
     @NotNull
     public String validTo;
 
-    @JsonProperty("ProcessStat")
+    @JsonProperty("Processstat")
     @JsonPropertyDescription("")
     @NotNull
     public String ProcessStat;
 
-    @JsonProperty("PromoDesc")
+    @JsonProperty("Promo.Desc")
     @JsonPropertyDescription("")
     @NotNull
     public String PromoDesc;
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof Record)) {
-            return false;
-        }
-        Record record = (Record) o;
-
-        return Objects.equals(getPromotionID(), record.getPromotionID()) && Objects.equals(getProductId(), record.getProductId()) && Objects.equals(getArticleDesc(), record.getArticleDesc()) && Objects.equals(getPurchasingGrp(), record.getPurchasingGrp()) && Objects.equals(getPromoSP(), record.getPromoSP()) && Objects.equals(getStandSP(), record.getStandSP()) && Objects.equals(getLevel(), record.getLevel()) && Objects.equals(getNodeID(), record.getNodeID()) && Objects.equals(getValidFrom(), record.getValidFrom()) && Objects.equals(getValidTo(), record.getValidTo()) && Objects.equals(getProcessStat(), record.getProcessStat()) && Objects.equals(getPromoDesc(), record.getPromoDesc());
+    public String getPromotionId() {
+        return PromotionId;
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(getPromotionID(), getProductId(), getArticleDesc(), getPurchasingGrp(), getPromoSP(), getStandSP(), getLevel(), getNodeID(), getValidFrom(), getValidTo(), getProcessStat(), getPromoDesc());
+    public void setPromotionId(String promotionId) {
+        PromotionId = promotionId;
+    }
+
+    public String getProductId() {
+        return ProductId;
+    }
+
+    public void setProductId(String productId) {
+        ProductId = productId;
+    }
+
+    public String getArticleDesc() {
+        return ArticleDesc;
+    }
+
+    public void setArticleDesc(String articleDesc) {
+        ArticleDesc = articleDesc;
+    }
+
+    public String getPurchasingGrp() {
+        return PurchasingGrp;
+    }
+
+    public void setPurchasingGrp(String purchasingGrp) {
+        PurchasingGrp = purchasingGrp;
+    }
+
+    public String getPromoSp() {
+        return PromoSp;
+    }
+
+    public void setPromoSp(String promoSp) {
+        PromoSp = promoSp;
+    }
+
+    public String getStandSp() {
+        return StandSp;
+    }
+
+    public void setStandSp(String standSp) {
+        StandSp = standSp;
+    }
+
+    public String getLevel() {
+        return Level;
+    }
+
+    public void setLevel(String level) {
+        Level = level;
+    }
+
+    public String getNodeId() {
+        return NodeId;
+    }
+
+    public void setNodeId(String nodeId) {
+        NodeId = nodeId;
+    }
+
+    public String getValidFrom() {
+        return validFrom;
+    }
+
+    public void setValidFrom(String validFrom) {
+        this.validFrom = validFrom;
+    }
+
+    public String getValidTo() {
+        return validTo;
+    }
+
+    public void setValidTo(String validTo) {
+        this.validTo = validTo;
+    }
+
+    public String getProcessStat() {
+        return ProcessStat;
+    }
+
+    public void setProcessStat(String processStat) {
+        ProcessStat = processStat;
+    }
+
+    public String getPromoDesc() {
+        return PromoDesc;
+    }
+
+    public void setPromoDesc(String promoDesc) {
+        PromoDesc = promoDesc;
     }
 
     @Override
     public String toString() {
-        return "record{" +
-                "PromotionID='" + PromotionID + '\'' +
-                ", ProductId='" + ProductId + '\'' +
-                ", ArticleDesc='" + ArticleDesc + '\'' +
-                ", PurchasingGrp='" + PurchasingGrp + '\'' +
-                ", PromoSP='" + PromoSP + '\'' +
-                ", StandSP='" + StandSP + '\'' +
-                ", Level='" + Level + '\'' +
-                ", NodeID='" + NodeID + '\'' +
-                ", validFrom='" + validFrom + '\'' +
-                ", validTo='" + validTo + '\'' +
-                ", ProcessStat='" + ProcessStat + '\'' +
-                ", PromoDesc='" + PromoDesc + '\'' +
-                '}';
+        return "record{"
+                + "PromotionID='" + PromotionId + '\''
+                + ", ProductId='" + ProductId + '\''
+                + ", ArticleDesc='" + ArticleDesc + '\''
+                + ", PurchasingGrp='" + PurchasingGrp + '\''
+                + ", PromoSP='" + PromoSp + '\''
+                + ", StandSP='" + StandSp + '\''
+                + ", Level='" + Level + '\''
+                + ", NodeID='" + NodeId + '\''
+                + ", validFrom='" + validFrom + '\''
+                + ", validTo='" + validTo + '\''
+                + ", ProcessStat='" + ProcessStat + '\''
+                + ", PromoDesc='" + PromoDesc + '\''
+                + '}';
     }
+
+
 }

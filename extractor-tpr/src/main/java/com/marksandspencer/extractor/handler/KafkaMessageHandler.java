@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.handler;
 
 
-import com.marksandspencer.extractor.domain.kafka.SapIs;
+import com.marksandspencer.extractor.domain.kafka.A11Report;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.processor.TprDeletionProcessor;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -28,8 +28,8 @@ public class KafkaMessageHandler {
 
     public void process(final ConsumerRecord<?, ?> consumerRecord) {
         try {
-            SapIs sapIs = kafkaMessageParser.unmarshal(consumerRecord);
-            tprDeletionProcessor.deleteTprForStoreLevelPrice(sapIs);
+            A11Report a11Report = kafkaMessageParser.unmarshal(consumerRecord);
+            tprDeletionProcessor.deleteTprForStoreLevelPrice(a11Report);
         } catch (Exception e) {
             logger.warn("Processing message failed.", e);
         } finally {

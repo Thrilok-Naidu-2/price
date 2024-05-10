@@ -15,6 +15,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 public class ExtractorApplication {
 
 	public static void main(final String[] args) {
+		System.setProperty("spring.profiles.active", "dev");
 		SpringApplication.run(ExtractorApplication.class, args);
 	}
 }
