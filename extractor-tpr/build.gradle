@@ -27,11 +27,11 @@ dependencies {
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.13.5'
     implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
     implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310"
-    compileOnly 'org.projectlombok:lombok:0.11.0'
     
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
     testImplementation "org.springframework.boot:spring-boot-starter-test"
+    testImplementation "io.rest-assured:json-schema-validator"
 
     acceptanceTestImplementation "com.googlecode.json-simple:json-simple:1.1.1"
     acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.16"
@@ -46,6 +46,7 @@ springBoot {
 bootJar {
     enabled = false
 }
+
 
 acceptanceTest {
     systemProperties = System.properties

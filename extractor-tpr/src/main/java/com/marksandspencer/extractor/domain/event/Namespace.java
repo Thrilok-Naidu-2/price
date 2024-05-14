@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.domain.event;
 
-import org.springframework.data.annotation.PersistenceConstructor;
+import org.springframework.data.annotation.PersistenceCreator;
 
 public class Namespace {
 
@@ -8,7 +8,11 @@ public class Namespace {
 
     private String coll;
 
-    @PersistenceConstructor
+    public Namespace() {
+      super();
+    }
+
+    @PersistenceCreator
     public Namespace(String db, String coll) {
         this.db = db;
         this.coll = coll;

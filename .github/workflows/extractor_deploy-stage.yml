@@ -24,7 +24,7 @@ jobs:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
 
-      - name: Azure Key Vault Secrets For ProductPack service
+      - name: Azure Key Vault Secrets For Price service
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
           sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}

@@ -8,6 +8,10 @@ public class ClusterTime {
     @JsonProperty("$timestamp")
     private Timestamp timestamp;
 
+    public ClusterTime() {
+        super();
+    }
+
     @PersistenceConstructor
     public ClusterTime(Timestamp timestamp) {
         this.timestamp = timestamp;

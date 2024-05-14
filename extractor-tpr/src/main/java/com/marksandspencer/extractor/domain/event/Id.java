@@ -2,14 +2,18 @@ package com.marksandspencer.extractor.domain.event;
 
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import org.springframework.data.annotation.PersistenceConstructor;
+import org.springframework.data.annotation.PersistenceCreator;
 
 public class Id {
 
     @JsonProperty("_data")
     private String data;
 
-    @PersistenceConstructor
+    public Id() {
+        super();
+    }
+
+    @PersistenceCreator
     public Id(String data) {
         this.data = data;
     }

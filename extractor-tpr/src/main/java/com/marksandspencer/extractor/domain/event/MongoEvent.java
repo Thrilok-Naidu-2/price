@@ -20,6 +20,10 @@ public class MongoEvent {
 
     private ClusterTime clusterTime;
 
+    public MongoEvent() {
+        super();
+    }
+
     @PersistenceCreator
     public MongoEvent(Id id, String operationType, Document fullDocument, Namespace ns, DocumentKey documentKey, ClusterTime clusterTime) {
         this.id = id;

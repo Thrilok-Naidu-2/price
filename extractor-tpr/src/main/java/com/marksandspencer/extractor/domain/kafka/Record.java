@@ -3,13 +3,7 @@ package com.marksandspencer.extractor.domain.kafka;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 
 import javax.validation.constraints.NotNull;
 
@@ -31,70 +25,53 @@ import javax.validation.constraints.NotNull;
         "PromoDesc",
         })
 
-@AllArgsConstructor
-@NoArgsConstructor
-@RequiredArgsConstructor
-@Getter
-@Setter
 public class Record {
 
     @JsonProperty("PromotionID")
-    @JsonPropertyDescription("")
     @NotNull
     public String PromotionId;
 
     @JsonProperty("ProductId")
-    @JsonPropertyDescription("")
     @NotNull
     public String ProductId;
 
     @JsonProperty("Articledesc")
-    @JsonPropertyDescription("")
     @NotNull
     public String ArticleDesc;
 
     @JsonProperty("Purchasinggrp")
-    @JsonPropertyDescription("")
     @NotNull
     public String PurchasingGrp;
 
     @JsonProperty("Promo.SP")
-    @JsonPropertyDescription("")
     @NotNull
     public String PromoSp;
 
     @JsonProperty("Stand.SP")
-    @JsonPropertyDescription("")
     @NotNull
     public String StandSp;
 
     @JsonProperty("Level")
-    @JsonPropertyDescription("")
     @NotNull
     public String Level;
 
     @JsonProperty("NodeID")
-    @JsonPropertyDescription("")
     @NotNull
     public String NodeId;
 
     @JsonProperty("validFrom")
-    @JsonPropertyDescription("")
     @NotNull
     public String validFrom;
 
     @JsonProperty("validTo")
-    @JsonPropertyDescription("")
     @NotNull
     public String validTo;
 
     @JsonProperty("Processstat")
-    @JsonPropertyDescription("")
     @NotNull
     public String ProcessStat;
 
     @JsonProperty("Promo.Desc")
-    @JsonPropertyDescription("")
     @NotNull
     public String PromoDesc;
 

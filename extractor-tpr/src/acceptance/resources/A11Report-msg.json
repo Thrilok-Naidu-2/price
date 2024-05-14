@@ -1,0 +1,34 @@
+{
+  "SAP_IS": {
+    "record": [
+      {
+        "PromotionID": "0500039905",
+        "ProductId": "000000000060109377",
+        "Articledesc": "FARFALLE 500g",
+        "Purchasinggrp": "F19",
+        "Promo.SP": "2.1",
+        "Stand.SP": "2",
+        "Level": "STORE",
+        "NodeID": "1184",
+        "validFrom": "671606",
+        "validTo": "12.03.2024",
+        "Processstat": "27.05.2024",
+        "Promo.Desc": "A"
+      },
+      {
+        "PromotionID": "0500032993",
+        "ProductId": "000000000060109377",
+        "Articledesc": "BOLOGNESE SAUCE 340g",
+        "Purchasinggrp": "F19",
+        "Promo.SP": "2.65",
+        "Stand.SP": "2.5",
+        "Level": "STORE",
+        "NodeID": "1453",
+        "validFrom": "670272",
+        "validTo": "12.03.2024",
+        "Processstat": "27.05.2024",
+        "Promo.Desc": "A"
+      }
+    ]
+  }
+}
