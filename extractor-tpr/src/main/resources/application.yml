@@ -34,7 +34,7 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 server:
-  port: 8081
+  port: 8080
 logging:
   level:
     root: ERROR
