@@ -111,9 +111,9 @@ public class TprDeletionProcessorTest {
 
         List<ILoggingEvent> logsList = listAppender.list;
         assertEquals("NodeId 5012068011848 is not present for Article 000000000060109377 in the price collection", logsList.get(0).getFormattedMessage());
-        assertEquals(Level.DEBUG, logsList.get(0).getLevel());
+        assertEquals(Level.INFO, logsList.get(0).getLevel());
         assertEquals("NodeId 5012068014535 is not present for Article 000000000060109377 in the price collection", logsList.get(1).getFormattedMessage());
-        assertEquals(Level.DEBUG, logsList.get(1).getLevel());
+        assertEquals(Level.INFO, logsList.get(1).getLevel());
     }
 
     @Test
@@ -143,9 +143,9 @@ public class TprDeletionProcessorTest {
 
         List<ILoggingEvent> logsList = listAppender.list;
         assertEquals("Skipping the TPR Deletion for article 000000000060109377 as the Gln Mapping for the given SapSiteCode 1184 is not available", logsList.get(0).getFormattedMessage());
-        assertEquals(Level.DEBUG, logsList.get(0).getLevel());
+        assertEquals(Level.INFO, logsList.get(0).getLevel());
         assertEquals("Skipping the TPR Deletion for article 000000000060109377 as the Gln Mapping for the given SapSiteCode 1453 is not available", logsList.get(1).getFormattedMessage());
-        assertEquals(Level.DEBUG, logsList.get(1).getLevel());
+        assertEquals(Level.INFO, logsList.get(1).getLevel());
     }
 
     @Test
@@ -175,9 +175,9 @@ public class TprDeletionProcessorTest {
 
         List<ILoggingEvent> logsList = listAppender.list;
         assertEquals("Skipping the TPR Deletion as the PriceInfoList with PromotionID 0500039911 for Article 000000000060109377 and  NodeId 1184 combination could not be found", logsList.get(0).getFormattedMessage());
-        assertEquals(Level.DEBUG, logsList.get(0).getLevel());
+        assertEquals(Level.INFO, logsList.get(0).getLevel());
         assertEquals("Skipping the TPR Deletion as the PriceInfoList with PromotionID 0500032999 for Article 000000000060109377 and  NodeId 1453 combination could not be found", logsList.get(1).getFormattedMessage());
-        assertEquals(Level.DEBUG, logsList.get(1).getLevel());
+        assertEquals(Level.INFO, logsList.get(1).getLevel());
     }
 
 }

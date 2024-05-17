@@ -41,13 +41,13 @@ public class KafkaMessageParserTest {
         A11Report a11ReportMsg = A11ReportMessageCreator.createBareMinimumA11ReportMsg();
         when(objectMapper.readValue(json, A11Report.class)).thenReturn(a11ReportMsg);
 
-        A11Report expectedPurchaseOrderMsg = kafkaMessageParser.unmarshal(new ConsumerRecord<String, String>("test_topic",
+        A11Report expectedA11Msg = kafkaMessageParser.unmarshal(new ConsumerRecord<String, String>("test_topic",
                 0, 0L, "mykey", json));
 
         verify(objectMapper, times(1)).readValue(json, A11Report.class);
 
         assertAll("Testing A11Report message is same as expected",
-                () -> assertTrue(EqualsBuilder.reflectionEquals(a11ReportMsg, expectedPurchaseOrderMsg)),
+                () -> assertTrue(EqualsBuilder.reflectionEquals(a11ReportMsg, expectedA11Msg)),
                 () -> assertEquals("0", MDC.get("offset")));
     }
 
