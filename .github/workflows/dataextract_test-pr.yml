@@ -130,7 +130,7 @@ jobs:
           path: |
             ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-it-reports.tar
   semgrep-scanning:
-    needs: [ test-pr,integration-test ]
+    needs: [ test-pr ]
     uses: DigitalInnovation/semgrep-appsec-workflow/.github/workflows/semgrep_webapps.yml@main
     secrets:
       SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
