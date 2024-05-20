@@ -132,7 +132,7 @@ jobs:
           build_file_path: ./git-repo/${{env.APP_NAME}}
           build_file_name: gradlew
           build_tool: gradle
-          jdk_version: 17
+          jdk_version: 11
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: integrationTest
@@ -194,7 +194,7 @@ jobs:
           echo "----------Snyk Scanning Common Gradle-----------"
           ./snyk test --file=build.gradle
           echo "----------Navigating to Webservice Directory-----------"
-          cd webservice
+          cd extractor
           ls -lrt
           echo "----------Download Latest Snyk CLI-----------"
           curl -Lo ./snyk "https://github.com/snyk/snyk/releases/download/v1.1159.0/snyk-linux"

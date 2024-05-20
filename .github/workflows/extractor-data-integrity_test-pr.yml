@@ -194,7 +194,7 @@ jobs:
           echo "----------Snyk Scanning Common Gradle-----------"
           ./snyk test --file=build.gradle
           echo "----------Navigating to Webservice Directory-----------"
-          cd webservice
+          cd extractor-data-integrity
           ls -lrt
           echo "----------Download Latest Snyk CLI-----------"
           curl -Lo ./snyk "https://github.com/snyk/snyk/releases/download/v1.1159.0/snyk-linux"
