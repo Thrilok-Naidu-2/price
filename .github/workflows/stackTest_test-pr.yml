@@ -114,8 +114,8 @@ jobs:
           ./snyk monitor --file=build.gradle
           echo "----------Snyk Scanning Common Gradle-----------"
           ./snyk test --file=build.gradle
-          echo "----------Navigating to Webservice Directory-----------"
-          cd stactTest
+          echo "----------Navigating to StackTest Directory-----------"
+          cd stackTest
           ls -lrt
           echo "----------Download Latest Snyk CLI-----------"
           curl -Lo ./snyk "https://github.com/snyk/snyk/releases/download/v1.1159.0/snyk-linux"

@@ -191,7 +191,7 @@ jobs:
           ./snyk monitor --file=build.gradle
           echo "----------Snyk Scanning Common Gradle-----------"
           ./snyk test --file=build.gradle
-          echo "----------Navigating to Webservice Directory-----------"
+          echo "----------Navigating to Extractor Directory-----------"
           cd extractor
           ls -lrt
           echo "----------Download Latest Snyk CLI-----------"

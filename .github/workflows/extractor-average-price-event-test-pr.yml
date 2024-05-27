@@ -132,7 +132,7 @@ jobs:
           ./snyk monitor --file=build.gradle
           echo "----------Snyk Scanning Common Gradle-----------"
           ./snyk test --file=build.gradle
-          echo "----------Navigating to Webservice Directory-----------"
+          echo "----------Navigating to Extractor Average Price Event Directory-----------"
           cd extractor-average-price-event
           ls -lrt
           echo "----------Download Latest Snyk CLI-----------"
