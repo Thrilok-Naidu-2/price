@@ -3,12 +3,9 @@ package com.marksandspencer.extractor.configuration;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.scheduling.annotation.EnableScheduling;
 
 import javax.validation.constraints.NotNull;
 
-
-@EnableScheduling
 @Configuration
 @ComponentScan(value = {"com.marksandspencer.utils.middleware"})
 public class ApplicationConfig {

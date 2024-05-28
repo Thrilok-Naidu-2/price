@@ -68,7 +68,7 @@ spring:
       priceCollectionName: retail-price-v6
   kafka:
     bootstrap-servers: lkc-38p82m-g3m1vp.northeurope.azure.glb.confluent.cloud:9092
-    topic: gts-es-ds-i0882-pvt
+    topic: Topic-for-A11-Report
     eventTopic: gts-es-ds-pvt-a2030-retail_price-raw_events
     group: ES_A11_Consumer
     properties:
@@ -89,7 +89,7 @@ spring:
       database: test-db
       priceCollectionName: retail-price-collection
   kafka:
-    topic: gts-es-ds-i0882-pvt
+    topic: Test-Topic-for-A11-Report
     eventTopic: gts-es-ds-pvt-a2030-retail_price-raw_events
     group: ES_A11_Consumer
     timeout: 10000

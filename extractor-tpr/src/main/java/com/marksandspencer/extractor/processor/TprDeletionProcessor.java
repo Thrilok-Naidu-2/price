@@ -124,7 +124,7 @@ public class TprDeletionProcessor {
         List<PriceByCurrency> priceByCurrency = priceByUnitOfPrice.getPriceByCurrency();
         List<PriceByCurrencyWrapper> priceByCurrencyWrappers = priceByCurrency.stream().map(priceByCurrency1 -> deleteTprSegment(priceByCurrency1, record)).collect(Collectors.toList());
         /*In at most all cases even though as per contract the priceByCurrency is an array but it will always have one element in it
-        * Even if it has more than one index still even if one index out of all is updated is enough to mark that particular node id as updated and intern we
+        * Even if it has more than one index still even if single index updated out of all is enough to mark that particular node id as updated and intern we
         * have to generate a raw event*/
         Optional<Boolean> isPriceInfoSegmentUpdated = priceByCurrencyWrappers.stream()
                 .filter(priceByCurrencyWrapper -> priceByCurrencyWrapper.isPriceInfoSegmentUpdated())
