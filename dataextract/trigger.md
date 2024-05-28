@@ -27,5 +27,6 @@ triggering new build
 triggering new build
 triggering new build
 sonarfix
-trigger new build 
+trigger new build
+trigger new test pr
 
