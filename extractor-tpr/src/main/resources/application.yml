@@ -1,0 +1,95 @@
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  config:
+    import: optional:classpath:application-credentials.yml
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      compression-type: gzip
+      properties:
+        max.request.size: 3145728
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: latest
+      properties:
+        enable.auto.commit: false
+        max.poll.records: 10
+    listener:
+      ack-mode: MANUAL_IMMEDIATE
+      poll-timeout: 10000
+    timeout: 10000
+  log4j.category.org.springframework.data.document.mongodb: debug
+# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  autoconfigure:
+    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
+  aop:
+    # We want output names of classes rather than the name of the proxy class
+    proxy-target-class: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+server:
+  port: 8080
+logging:
+  level:
+    root: ERROR
+    com.marksandspencer: DEBUG
+    price-service-extractor-tpr-aop: TRACE
+
+
+management:
+  endpoint:
+    prometheus:
+      enabled: true
+    health:
+      enabled: true
+  endpoints:
+    enabled-by-default: false
+    web:
+      path-mapping:
+        prometheus: metrics
+      #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled
+      exposure:
+        include: prometheus, health
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  data:
+    mongodb:
+      database: dev-es-0001
+      priceCollectionName: retail-price-v6
+  kafka:
+    bootstrap-servers: lkc-38p82m-g3m1vp.northeurope.azure.glb.confluent.cloud:9092
+    topic: Topic-for-A11-Report
+    eventTopic: gts-es-ds-pvt-a2030-retail_price-raw_events
+    group: ES_A11_Consumer
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
+    timeout: 10000
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: acceptanceTest
+  data:
+    mongodb:
+      database: test-db
+      priceCollectionName: retail-price-collection
+  kafka:
+    topic: Test-Topic-for-A11-Report
+    eventTopic: gts-es-ds-pvt-a2030-retail_price-raw_events
+    group: ES_A11_Consumer
+    timeout: 10000
