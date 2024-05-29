@@ -78,6 +78,7 @@ spring:
         mechanism: PLAIN
     timeout: 10000
 
+
 ---
 
 spring:
