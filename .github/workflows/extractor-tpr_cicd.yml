@@ -7,7 +7,6 @@ on:
       - 'extractor-tpr/**'
       - '!extractor-tpr/deployed-versions/**'
       - '!extractor-tpr/src/acceptance/**'
-      - '!extractor-tpr/src/integration/**'
       - '!extractor-tpr/src/test/**'
 
 
@@ -88,7 +87,7 @@ jobs:
           build_file_path: ./git-repo/${{env.APP_NAME}}
           build_file_name: gradlew
           build_tool: gradle
-          jdk_version: 17
+          jdk_version: 11
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: test acceptanceTest
@@ -148,7 +147,7 @@ jobs:
 
   build-and-push-image:
     runs-on: es-selfhosted
-    needs: [initialize, integration-test]
+    needs: [initialize, unit-and-acceptance-test]
     outputs:
       LATEST_VERSION: ${{steps.bump-version-file.outputs.bumped_version}}
 
@@ -269,14 +268,11 @@ jobs:
           application_name: ${{env.APP_NAME}}
           run_dependency_scan: false
           dependency_scan_token: ${{ env.snyk-token }}
-
           run_sast_scan: false
           sast_release_id: ${{ env.fod-release-id }}
           sast_api_key: ${{ env.fod-api-key}}
-
           sast_api_secret: ${{ env.fod-api-secret}}
           download_sast_scan_result: true
-
           run_container_scan: true
           container_scan_url: https://europe-west3.cloud.twistlock.com/eu-2-143543845
           container_scan_user: ${{env.prisma-user}}
