@@ -10,7 +10,7 @@ on:
 env:
   SERVICE_NAME: price
   APP_NAME: extractor-tpr
-  APP_TYPE: extractor-tpr
+  APP_TYPE: extractor
   NEWRELIC_APP_NAME: price-service-extractor-tpr-n-prod
 
 
