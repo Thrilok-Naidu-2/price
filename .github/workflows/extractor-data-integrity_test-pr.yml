@@ -208,3 +208,42 @@ jobs:
           ./snyk test --file=build.gradle
         env:
           ORG_GRADLE_PROJECT_repoManagerPassword: ${{env.pat-github}}
+#==========================================================================================
+  sonar-quality-gates:
+    runs-on: es-selfhosted
+    needs: [ test-pr ]
+    steps:
+      - name: ============ Checkout the repository Code ========== same as git-repo (get)
+        uses: actions/checkout@v2
+        with:
+          path: git-repo
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0008
+          secret_keys: pat-github,sonar-token,sonar-github-token
+      - name: ========== Run Sonar quality gates ==========
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/codequality@latest
+        with:
+          build_file_path: ./git-repo/${{env.APP_NAME}}
+          build_file_name: gradlew
+          build_tool: gradle
+          jdk_version: 17
+          settings_file_path: .
+          settings_file_name: settings.gradle
+          cq_host_url: https://sonarcloud.io
+          cq_project_key: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
+          cq_project_name: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
+          cq_token: ${{ env.sonar-token }}
+          cq_scan_arguments: -Dsonar.organization=digitalinnovation -PprojVersion=$APP_VERSION -PrepoManagerPassword=$REPO_MANAGER_SECRET
+        env:
+          GRADLE_USER_HOME: ~/.gradle
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
+          APP_VERSION: ${{ github.sha }}
+          GITHUB_TOKEN: ${{env.sonar-github-token }}
+          ORG_GRADLE_PROJECT_repoManagerPassword: ${{env.pat-github}}
+#==========================================================================================
