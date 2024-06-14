@@ -1,4 +1,5 @@
 ### File to facilitate manual trigger of extractor deployment
 * trigger for spring boot upgrade
 * trigger for spring boot upgrade
-* Trigger - Java upgrade 17
+* trigger for test pr
+* trigger - sb 2.7.18

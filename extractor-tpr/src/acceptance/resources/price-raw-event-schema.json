@@ -1,0 +1,377 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Price Raw Event Schema",
+  "type": "object",
+  "properties": {
+    "operationType": {
+      "type": "string"
+    },
+    "fullDocument": {
+      "type": "object",
+      "properties": {
+        "_id": {
+          "type": "string"
+        },
+        "createdTimeStamp": {
+          "type": "number"
+        },
+        "lastUpdatedNodeId": {
+          "type": "string"
+        },
+        "assortmentListType": {
+          "type": "string"
+        },
+        "priceHierarchies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "level": {
+                "type": "string"
+              },
+              "nodeId": {
+                "type": "string"
+              },
+              "lastUpdated": {
+                "type": "number"
+              },
+              "lastUpdatedEs": {
+                "type": "number"
+              },
+              "priceByUnitOfPriceList": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "active": {
+                      "type": "boolean"
+                    },
+                    "unitOfPrice": {
+                      "type": "string"
+                    },
+                    "priceByCurrency": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "currency": {
+                            "type": "string"
+                          },
+                          "vkp0PriceInfoList": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "validFrom": {
+                                  "type": "number"
+                                },
+                                "validTo": {
+                                  "type": "number"
+                                },
+                                "reconciliationData": {
+                                  "type": "object",
+                                  "properties": {
+                                    "lastUpdated": {
+                                      "type": "number"
+                                    },
+                                    "messageId": {
+                                      "type": "string"
+                                    },
+                                    "idocNumber": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "lastUpdated",
+                                    "messageId",
+                                    "idocNumber"
+                                  ]
+                                },
+                                "conditionType": {
+                                  "type": "string"
+                                },
+                                "markdownIndicator": {
+                                  "type": "boolean"
+                                },
+                                "conditionTypeSap": {
+                                  "type": "string"
+                                },
+                                "unitQty": {
+                                  "type": "number"
+                                },
+                                "amount": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "validFrom",
+                                "validTo",
+                                "reconciliationData",
+                                "conditionType",
+                                "markdownIndicator",
+                                "conditionTypeSap",
+                                "unitQty",
+                                "amount"
+                              ]
+                            }
+                          },
+                          "vka0PriceInfoList": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "validFrom": {
+                                  "type": "number"
+                                },
+                                "validTo": {
+                                  "type": "number"
+                                },
+                                "reconciliationData": {
+                                  "type": "object",
+                                  "properties": {
+                                    "lastUpdated": {
+                                      "type": "number"
+                                    },
+                                    "messageId": {
+                                      "type": "string"
+                                    },
+                                    "idocNumber": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "lastUpdated",
+                                    "messageId",
+                                    "idocNumber"
+                                  ]
+                                },
+                                "conditionType": {
+                                  "type": "string"
+                                },
+                                "markdownIndicator": {
+                                  "type": "boolean"
+                                },
+                                "conditionTypeSap": {
+                                  "type": "string"
+                                },
+                                "unitQty": {
+                                  "type": "number"
+                                },
+                                "amount": {
+                                  "type": "number"
+                                },
+                                "promotion": {
+                                  "type": "string"
+                                },
+                                "promotionDescription": {
+                                  "type": "string"
+                                },
+                                "tprType": {
+                                  "type": "string"
+                                },
+                                "tprDescription": {
+                                  "type": "string"
+                                },
+                                "foodsLastRetailPrice": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "validFrom",
+                                "validTo",
+                                "reconciliationData",
+                                "conditionType",
+                                "markdownIndicator",
+                                "conditionTypeSap",
+                                "unitQty",
+                                "amount",
+                                "promotion"
+                              ]
+                            }
+                          },
+                          "mergedPriceInfoList": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "validFrom": {
+                                  "type": "number"
+                                },
+                                "validTo": {
+                                  "type": "number"
+                                },
+                                "reconciliationData": {
+                                  "type": "object",
+                                  "properties": {
+                                    "lastUpdated": {
+                                      "type": "number"
+                                    },
+                                    "messageId": {
+                                      "type": "string"
+                                    },
+                                    "idocNumber": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "lastUpdated",
+                                    "messageId",
+                                    "idocNumber"
+                                  ]
+                                },
+                                "conditionType": {
+                                  "type": "string"
+                                },
+                                "markdownIndicator": {
+                                  "type": "boolean"
+                                },
+                                "conditionTypeSap": {
+                                  "type": "string"
+                                },
+                                "unitQty": {
+                                  "type": "number"
+                                },
+                                "amount": {
+                                  "type": "number"
+                                },
+                                "promotion": {
+                                  "type": "string"
+                                },
+                                "promotionDescription": {
+                                  "type": "string"
+                                },
+                                "tprType": {
+                                  "type": "string"
+                                },
+                                "tprDescription": {
+                                  "type": "string"
+                                },
+                                "foodsLastRetailPrice": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "validFrom",
+                                "validTo",
+                                "reconciliationData",
+                                "conditionType",
+                                "markdownIndicator",
+                                "conditionTypeSap",
+                                "unitQty",
+                                "amount"
+                              ]
+                            }
+                          },
+                          "deactivatedTprList": {
+                            "type": "array",
+                            "items": {}
+                          }
+                        },
+                        "required": [
+                          "currency",
+                          "vkp0PriceInfoList",
+                          "vka0PriceInfoList",
+                          "mergedPriceInfoList"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "active",
+                    "unitOfPrice",
+                    "priceByCurrency"
+                  ]
+                }
+              },
+              "sapSiteCode": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "level",
+              "nodeId",
+              "lastUpdated",
+              "lastUpdatedEs",
+              "priceByUnitOfPriceList"
+            ]
+          }
+        }
+      },
+      "required": [
+        "_id",
+        "createdTimeStamp",
+        "lastUpdatedNodeId",
+        "assortmentListType",
+        "priceHierarchies"
+      ]
+    },
+    "ns": {
+      "type": "object",
+      "properties": {
+        "db": {
+          "type": "string"
+        },
+        "coll": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "db",
+        "coll"
+      ]
+    },
+    "documentKey": {
+      "type": "object",
+      "properties": {
+        "_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "_id"
+      ]
+    },
+    "clusterTime": {
+      "type": "object",
+      "properties": {
+        "$timestamp": {
+          "type": "object",
+          "properties": {
+            "t": {
+              "type": "number"
+            },
+            "i": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "t",
+            "i"
+          ]
+        }
+      },
+      "required": [
+        "$timestamp"
+      ]
+    },
+    "_id": {
+      "type": "object",
+      "properties": {
+        "_data": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "_data"
+      ]
+    }
+  },
+  "required": [
+    "operationType",
+    "fullDocument",
+    "ns",
+    "documentKey",
+    "clusterTime",
+    "_id"
+  ]
+}

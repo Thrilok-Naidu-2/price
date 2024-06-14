@@ -43,7 +43,6 @@ public class AdminPriceServiceImpl implements AdminPriceService {
         if (priceRepository.findByProductId(productId) == null) {
             throw new NoPriceFoundException("Product with id " + productId + errorMsg);
         }
-        //List<ProductAdminPriceLabel> productAdminPriceLabelList = createProductAdminPriceLabelList(productId, labelType);
         if (AdminPrice.LabelType.fromValue(labelType) == null) {
             throw new IllegalArgumentException(labelType + " is not a supported label type.");
         }

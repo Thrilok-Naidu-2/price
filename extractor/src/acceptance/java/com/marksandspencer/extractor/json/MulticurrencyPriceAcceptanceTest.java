@@ -163,16 +163,5 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		assertActualIsExpected();
 	}
 
-	//	@Test
-//	public void shouldSavePrice_Multicurrency_DifferentDateRanges() throws Exception {
-//		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST);
-//		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST_MULTICURRENCY_DIFFERENT_DATE_RANGE);
-//
-//		processMessages();
-//
-//		expect(PriceFactory.getPriceWithMultipleCurrenciesInDifferentDateRange());
-//
-//		assertActualIsExpected();
-//	}
 
 }

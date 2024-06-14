@@ -47,4 +47,5 @@
  * Jib Change
  * Trigger for pr
  * Trigger for pr
-* Trigger - Java upgrade 17
+* trigger for test pr
+* trigger - sb 2.7.18

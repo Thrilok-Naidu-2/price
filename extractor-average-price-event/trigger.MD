@@ -7,5 +7,5 @@
 * Triggering new build
 * Trigger for ESS-1676
 * Triggering new build
-* Trigger - Java upgrade 17
-
+* trigger for test pr
+* trigger - sb 2.7.18

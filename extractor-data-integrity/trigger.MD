@@ -11,4 +11,5 @@ trigger deployment mfs-4316
 * Trigger for ESS-1676
 * Trigger for MFS-6640
 * Trigger for MFS-7579
-* Trigger - Java upgrade 17
+* trigger for test pr
+* trigger - sb 2.7.18

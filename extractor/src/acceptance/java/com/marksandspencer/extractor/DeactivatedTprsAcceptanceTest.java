@@ -78,24 +78,4 @@ deact the tpr again
 
 		assertActualIsExpected();
 	}
-
-//	@Test
-//	public void shouldNotSaveDuplicateDeactivatedTpr() throws Exception {
-//		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION_EMPTY);
-//		processMessages();
-//
-//		expect(OrganisationPriceFactory.buildPrice());
-//
-//		assertActualIsExpected();
-//	}
-
-//	@Test
-//	public void shouldRetainHistoricalDeactivatedTpr() throws Exception {
-//		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION_EMPTY);
-//		processMessages();
-//
-//		expect(OrganisationPriceFactory.buildPrice());
-//
-//		assertActualIsExpected();
-//	}
 }

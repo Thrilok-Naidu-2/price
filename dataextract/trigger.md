@@ -27,5 +27,6 @@ triggering new build
 triggering new build
 triggering new build
 sonarfix
-trigger new build 
-* Trigger - Java upgrade 17
+trigger new build
+trigger new test pr
+trigger - sb 2.7.18

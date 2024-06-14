@@ -67,21 +67,4 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		assertActualIsExpected();
 	}
 
-//tODO
-//	@Test
-//
-//	public void shouldIgnoreEmptyPriceAndSaveNextPrice() throws Exception {
-//		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_ORGANISATION_EMPTY);
-//		processMessages();
-//
-//		expect(OrganisationPriceFactory.buildPrice());
-//
-//		assertActualIsExpected();
-//	}
-
-
-
-
-
-
 }

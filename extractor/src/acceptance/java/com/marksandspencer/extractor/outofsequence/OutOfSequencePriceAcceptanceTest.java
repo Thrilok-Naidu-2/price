@@ -213,21 +213,6 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		assertActualIsExpected();
 	}
 
-	/*
-	Out of sequence price :
-	validFrom: 2018-02-24 validTo: 2018-02-27 lastUpdated=2018-02021T07:01:13Z
-	*/
-//	@Test
-//	public void shouldNotSaveOutOfSequencePriceWithDifferentDateRangeAsExisting() throws Exception {
-//		addMessageFromFile(i0020Topics.get(0), FILENAME_OUT_OF_SEQUENCE_PRICES_EARLIER_DATES_WITH_DIFF_DATE_RANGE);
-//		processMessages();
-//		expect(OutOfSequencePriceFactory.buildExistingPrice());
-//		assertActualIsExpected();
-//	}
-
-	/* CreatedTimestamp : 2018-02-21T07:01:13
-		£25 24 - 27 Feb vkp0
-	*/
 	@Test
 	public void shouldNotSaveOutOfSequencePriceWithOverlappingDateRangeAsExisting() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_OUT_OF_SEQUENCE_PRICES_EARLIER_DATES_WITH_DIFF_DATE_RANGE);
