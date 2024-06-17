@@ -1,7 +1,6 @@
 plugins {
     id "com.marksandspencer.acceptance-test"
     id "com.marksandspencer.integration-test"
-    id "org.sonarqube"
 }
 application {
     mainClass = "com.marksandspencer.extractor.DataIntegrityExtractorApplication"

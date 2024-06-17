@@ -1,6 +1,5 @@
 plugins {
     id "com.marksandspencer.integration-test"
-    id "org.sonarqube"
 }
 
 application {

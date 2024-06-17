@@ -23,7 +23,8 @@ public class HttpUtils {
     @Autowired
     private ApplicationConfig applicationConfig;
 
-    public HttpUtils() { #constructor }
+    public HttpUtils() { //constructor
+    }
 
     public HttpResponse sendRequest(final String url) throws AuthenticationException, IOException {
         final HttpUriRequest request = buildRequest(url);
