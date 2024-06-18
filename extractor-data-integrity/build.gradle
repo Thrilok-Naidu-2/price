@@ -1,6 +1,7 @@
 plugins {
     id "com.marksandspencer.acceptance-test"
     id "com.marksandspencer.integration-test"
+    id "org.sonarqube"
 }
 application {
     mainClass = "com.marksandspencer.extractor.DataIntegrityExtractorApplication"
@@ -51,14 +52,6 @@ bootJar {
     enabled = false
 }
 
-acceptanceTest {
-    systemProperties = System.properties
-    useJUnitPlatform()
-    checkstyleAcceptanceTest.enabled = true
-    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
-    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
-}
-
 /integrationTest {
     systemProperties = System.properties
     useJUnitPlatform()
@@ -67,5 +60,30 @@ acceptanceTest {
     integrationTest.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
 }/
 
+acceptanceTest {
+    onlyIf {
+        gradle.startParameter.taskNames.contains('acceptanceTest')
+    }
 
+    systemProperties = System.properties
+    useJUnitPlatform()
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+}
+
+
+tasks.named('sonarqube'){
+    configure {
+        dependsOn -= tasks.named('acceptanceTest')
+    }
+}
+
+gradle.taskGraph.whenReady { taskGraph ->
+    if (taskGraph.hasTask(':sonarqube')) {
+        tasks.sonarqube.configure {
+            dependsOn -= tasks.acceptanceTest
+        }
+    }
+}
 

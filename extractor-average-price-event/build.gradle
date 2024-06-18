@@ -1,6 +1,6 @@
 plugins {
     id "com.marksandspencer.acceptance-test"
-
+    id "org.sonarqube"
 }
 
 application {
@@ -34,7 +34,11 @@ dependencies {
     
 }
 
-acceptanceTest{
+acceptanceTest {
+    onlyIf {
+        gradle.startParameter.taskNames.contains('acceptanceTest')
+    }
+
     systemProperties = System.properties
     useJUnitPlatform()
     checkstyleAcceptanceTest.enabled = true
@@ -42,3 +46,17 @@ acceptanceTest{
     acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }
 
+
+tasks.named('sonarqube'){
+    configure {
+        dependsOn -= tasks.named('acceptanceTest')
+    }
+}
+
+gradle.taskGraph.whenReady { taskGraph ->
+    if (taskGraph.hasTask(':sonarqube')) {
+        tasks.sonarqube.configure {
+            dependsOn -= tasks.acceptanceTest
+        }
+    }
+}
