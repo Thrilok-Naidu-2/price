@@ -70,6 +70,9 @@ acceptanceTest {
 }
 
 integrationTest {
+    onlyIf {
+        gradle.startParameter.taskNames.contains('acceptanceTest')
+    }
     systemProperties = System.properties
     jvmArgs(
             '--add-opens=java.base/java.net=ALL-UNNAMED',
@@ -85,6 +88,7 @@ integrationTest {
 tasks.named('sonarqube'){
     configure {
         dependsOn -= tasks.named('acceptanceTest')
+        dependsOn -= tasks.named('integrationTest')
     }
 }
 
@@ -92,6 +96,7 @@ gradle.taskGraph.whenReady { taskGraph ->
     if (taskGraph.hasTask(':sonarqube')) {
         tasks.sonarqube.configure {
             dependsOn -= tasks.acceptanceTest
+            dependsOn -=tasks.integrationTest
         }
     }
 }
