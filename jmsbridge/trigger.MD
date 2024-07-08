@@ -10,3 +10,4 @@
 - triggering jmsbridge
 * ESS-1354 Verifying dev deployment
 * triggering jmsbridge
+* triggering jmsbridge
