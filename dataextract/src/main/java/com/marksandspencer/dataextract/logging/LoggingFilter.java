@@ -30,7 +30,6 @@ public class LoggingFilter implements Filter {
 
         String requestUri = httpServletRequest.getRequestURI()
                 + (httpServletRequest.getQueryString() != null ? "?" + httpServletRequest.getQueryString() : "");
-        filterChain.doFilter(servletRequest, servletResponse);
 
         logger.info("request Uri: {} ", requestUri);
 
