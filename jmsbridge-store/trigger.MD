@@ -2,3 +2,4 @@
 - triggering build
 - triggering build
  * ESS-1354 Verifying dev deployment
+* triggering jmsbridge-store
