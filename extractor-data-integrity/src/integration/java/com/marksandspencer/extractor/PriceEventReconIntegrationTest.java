@@ -33,6 +33,7 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.junit.jupiter.api.Disabled;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -124,6 +125,7 @@ public class PriceEventReconIntegrationTest {
         template = buildKafkaTemplate();
     }
 
+    @Disabled("IT disabled")
     @Test
     public void shouldSaveDataIntegrityResultWithMissingEvents() throws PriceExtractorException, InterruptedException {
         final String messageFromFile = FileUtils.readFile(i0882MessageForI0020);

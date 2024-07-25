@@ -52,13 +52,13 @@ bootJar {
     enabled = false
 }
 
-/integrationTest {
+integrationTest {
     systemProperties = System.properties
     useJUnitPlatform()
     checkstyleIntegrationTest.enabled = true
     check.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
     integrationTest.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
-}/
+}
 
 acceptanceTest {
     onlyIf {
