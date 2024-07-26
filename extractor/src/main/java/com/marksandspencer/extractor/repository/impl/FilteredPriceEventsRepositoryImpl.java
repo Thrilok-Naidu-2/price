@@ -61,13 +61,12 @@ public class FilteredPriceEventsRepositoryImpl implements FilteredPriceEventRepo
         updateDbo.append("$addToSet", new BasicDBObject("assortmentList", new BasicDBObject("$each", assortmentDboList)));
 
         try {
-            MongoCollection priceCollection = mongoTemplate.getCollection(collectionName);
+            MongoCollection<?> priceCollection = mongoTemplate.getCollection(collectionName);
             priceCollection.updateOne(queryDbo, updateDbo, upsertUpdateOptions);
         } catch (DuplicateKeyException exception) {
-            MongoCollection priceCollection = mongoTemplate.getCollection(collectionName);
+            MongoCollection<?> priceCollection = mongoTemplate.getCollection(collectionName);
             priceCollection.updateOne(queryDbo, updateDbo);
         } catch (Exception exception) {
-//            throw new DataAccessException("Exception while updating filtered price events", exception);
             logger.error("Exception while updating filtered price events", exception);
         }
     }

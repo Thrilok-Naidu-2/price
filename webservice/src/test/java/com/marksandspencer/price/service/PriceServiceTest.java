@@ -320,13 +320,13 @@ public class PriceServiceTest {
 
     @Test
     public void shouldGetPriceNotFoundForUnavailablePriceByProductIdAndPriceHierarchy() {
+        mockPriceRetrieverResponseForNoPrice();
         Assertions.assertThrows(NoPriceFoundException.class, () -> {
-            mockPriceRetrieverResponseForNoPrice();
             priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null);
         });
     }
 
-    @Disabled //to be done in pricehelper
+    @Disabled("To be done in pricehelper")
     public void shouldGetPriceNotFoundForUnavailablePrice() {
 
         when(priceRepository.findByProductIdAndPriceHierarchyAndStartDateAndEndDate(PRODUCT_ID, OUTLET_NODE_ID, START_DATE, END_DATE)).thenReturn(null);
@@ -404,20 +404,20 @@ public class PriceServiceTest {
 
     @Test
     public void shouldNotGetCurrentPriceIfNoPriceInfo() {
+        LocalDate today = LocalDate.now().minus(1, ChronoUnit.MONTHS);
+        PriceInfo[] priceInfo = {};
+        PRICE_3.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).setPriceInfoList(Arrays.asList(priceInfo));
+        when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(PRICE_3);
         Assertions.assertThrows(NoPriceFoundException.class, () -> {
-            LocalDate today = LocalDate.now().minus(1, ChronoUnit.MONTHS);
-            PriceInfo[] priceInfo = {};
-            PRICE_3.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).setPriceInfoList(Arrays.asList(priceInfo));
-            when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(PRICE_3);
             priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, today);
         });
     }
 
     @Test
-    @Disabled
+    @Disabled("Disabled test")
     public void shouldGetNoPriceFoundExceptionWhenNoPriceFound() {
+        mockPriceRetrieverResponseForNoPrice();
         Assertions.assertThrows(NoPriceFoundException.class, () -> {
-            mockPriceRetrieverResponseForNoPrice();
             priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, START_DATE);
         });
     }

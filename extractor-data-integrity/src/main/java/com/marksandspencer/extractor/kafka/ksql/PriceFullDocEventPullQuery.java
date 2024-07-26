@@ -69,8 +69,9 @@ public class PriceFullDocEventPullQuery {
                                                             .toList())));
         } catch (Exception e) {
             logger.error("Event recon failed", e);
+            Thread.currentThread().interrupt();
         }
-        logger.info("streamDataMap size:" + streamDataMap.size());
+        logger.info("streamDataMap size: {}" , streamDataMap.size());
         return streamDataMap;
     }
 }

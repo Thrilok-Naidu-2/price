@@ -97,20 +97,22 @@ public class UpdateAveragePriceParserTest {
         when(priceServiceImpl.getPrice("000000000000000001")).thenReturn(price);
         when(cacheLoader.getBuomValuesCacheList()).thenReturn(CacheFactory.createBuomValuesCache());
         updateEventMessageParser.updatePriceRepo(Instant.now(), averagePriceUpdateEventMessage.getEventMessages().get(0) );
-        assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
-        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), PriceEnums.UnitOfPrice.KGM);
-        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).isActive(), true);
-        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), "23.00");
+        assertEquals(I0016_IDOC_NUMBER, price.getI0016IdocNumber());
+        assertEquals(PriceEnums.UnitOfPrice.KGM, price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice());
+        assertEquals(true, price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).isActive());
+        assertEquals("23.00", price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount());
         assertEquals(price.getCreatedTimeStamp(), price.getPriceHierarchies().get(0).getLastUpdated());
     }
 
     @Test
     public void shouldThrowNullPointerException() {
+        when(priceServiceImpl.getPrice("000000000000000004")).thenReturn(price);
+        when(cacheLoader.getBuomValuesCacheList()).thenReturn(CacheFactory.createBuomValuesCache());
+        averagePriceUpdateEventMessage.getEventMessages().get(0).setKey("000000000000000004");
+        EventMessage averagePriceUpdateEventMessages = averagePriceUpdateEventMessage.getEventMessages().get(0);
+        Instant instant = Instant.now();
         Assertions.assertThrows(NullPointerException.class, () -> {
-            when(priceServiceImpl.getPrice("000000000000000004")).thenReturn(price);
-            when(cacheLoader.getBuomValuesCacheList()).thenReturn(CacheFactory.createBuomValuesCache());
-            averagePriceUpdateEventMessage.getEventMessages().get(0).setKey("000000000000000004");
-            updateEventMessageParser.updatePriceRepo(Instant.now(), averagePriceUpdateEventMessage.getEventMessages().get(0) );
+            updateEventMessageParser.updatePriceRepo(instant, averagePriceUpdateEventMessages);
         });
     }
 

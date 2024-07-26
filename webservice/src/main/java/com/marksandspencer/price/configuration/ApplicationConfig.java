@@ -68,21 +68,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		return tomcat;
 	}
 
-//	@Bean
-//	public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDbFactory, MongoMappingContext context,
-//									   EnumToStringConverter enumToStringConverter,
-//									   EnumConverterFactory converterFactory) {
-//
-//		MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
-//
-//		mappingMongoConverter.setCustomConversions(new CustomConversions(CustomConversions.StoreConversions.NONE, Arrays.asList(enumToStringConverter, converterFactory)));
-//
-//		MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
-//		mappingMongoConverter.afterPropertiesSet();
-//
-//		return mongoTemplate;
-//	}
-
 	@Bean
 	public MongoCustomConversions customConversions(EnumToStringConverter enumToStringConverter, EnumConverterFactory enumConverterFactory) {
 		List<Object> converterList = new ArrayList<>(2);
@@ -98,6 +83,5 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	public String getWholesalePriceCollectionName() {
 		return wholesalePriceCollectionName;
 	}
-
 
 }

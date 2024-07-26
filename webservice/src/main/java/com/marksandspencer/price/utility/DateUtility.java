@@ -19,6 +19,8 @@ import static org.apache.commons.lang3.StringUtils.isEmpty;
 
 public class DateUtility {
 
+	private DateUtility() {}
+
 	private static final Logger logger = LoggerFactory.getLogger(DateUtility.class);
 
 	/**
@@ -31,16 +33,16 @@ public class DateUtility {
 	 * @return true if price valid from date is after or equals the start date
 	 */
 	public static boolean dateIsAfterOrEqualsGivenDate(final LocalDate firstDate, final LocalDate secondDate) {
-		logger.info("firstDate  " + firstDate + "secondDate  " + secondDate);
+		logger.info("firstDate  {} {} secondDate  ", firstDate, secondDate);
 
-		logger.info("firstDate.equals(secondDate)  " + firstDate.equals(secondDate) + "dateIsAfterGivenDate(firstDate, secondDate)  " + dateIsAfterGivenDate(firstDate, secondDate));
+		logger.info("firstDate.equals(secondDate)  {} dateIsAfterGivenDate(firstDate, secondDate)  {}", firstDate.equals(secondDate), dateIsAfterGivenDate(firstDate, secondDate));
 		return firstDate.equals(secondDate) || dateIsAfterGivenDate(firstDate, secondDate);
 	}
 
 	public static boolean dateIsAfterGivenDate(final LocalDate firstDate, final LocalDate secondDate) {
-		logger.info("firstDate  " + firstDate + "secondDate  " + secondDate);
+		logger.info("firstDate  {} secondDate  {}" , firstDate, secondDate);
 
-		logger.info("firstDate.isAfter(secondDate)  " + firstDate.isAfter(secondDate) );
+		logger.info("firstDate.isAfter(secondDate)  {}" , firstDate.isAfter(secondDate) );
 		return firstDate.isAfter(secondDate);
 	}
 

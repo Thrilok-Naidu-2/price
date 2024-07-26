@@ -22,7 +22,8 @@ dependencies {
 
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "org.springframework.boot:spring-boot-starter-web"
-    implementation "com.marksandspencer:common-utils:2.7.16"
+    implementation "com.marksandspencer:common-utils:2.7.18"
+
     implementation "com.marksandspencer:blob-framework:1.0.8"
     implementation "ch.qos.logback:logback-access"
 
@@ -31,7 +32,7 @@ dependencies {
 
     integrationTestImplementation "io.rest-assured:json-schema-validator"
     integrationTestImplementation "io.rest-assured:rest-assured"
-    integrationTestImplementation "com.marksandspencer:common-test-utils:2.7.16"
+    integrationTestImplementation "com.marksandspencer:common-test-utils:2.7.18"
     integrationTestImplementation "org.json:json:20210307"
 
 }
@@ -46,4 +47,10 @@ integrationTest {
     checkstyleIntegrationTest.enabled = true
     check.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
     integrationTest.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
+}
+
+tasks.named('sonarqube'){
+    configure {
+        dependsOn -= tasks.named('integrationTest')
+    }
 }

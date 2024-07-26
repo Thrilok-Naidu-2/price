@@ -259,18 +259,6 @@ public class GenericPriceMessage implements PriceMessage {
             this.tprDescription = tprDescription;
         }
 
-        //        public String getPromotionDescription() {
-//            return null;
-//        }
-//
-//        public String getTprType() {
-//            return PriceEnums.TprType.NOT_DEFINED.value();
-//        }
-//
-//        public String getTprDescription() {
-//            return PriceEnums.TprDescription.NOT_DEFINED.value();
-//        }
-
     }
 
     @XStreamAlias("UoMConditionValue")

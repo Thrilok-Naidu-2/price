@@ -26,9 +26,9 @@ public class KafkaMessageHandler {
         this.dataIntegrityHandler = dataIntegrityHandler;
     }
 
-    public void process(final ConsumerRecord<?, ?> record) {
+    public void process(final ConsumerRecord<?, ?> i0882Record) {
 		try {
-			I0882Message i0882Message = kafkaMessageParser.unmarshal(record);
+			I0882Message i0882Message = kafkaMessageParser.unmarshal(i0882Record);
 			logger.info("Message Parsed successfully.");
 			process(i0882Message);
 		} catch (Exception e) {

@@ -91,7 +91,7 @@ spring:
       wholeSalePriceCollectionName: Price_Wholesale_Test
 price:
   dataintegrity:
-    shouldEnableEventStreamRecon: true
+    shouldEnableEventStreamRecon: false
 ksqlDB:
   eventWindowInHours: 1
 mocked:

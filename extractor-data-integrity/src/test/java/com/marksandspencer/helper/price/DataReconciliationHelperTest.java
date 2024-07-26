@@ -96,13 +96,14 @@ public class DataReconciliationHelperTest {
 
 	@Test
 	public void testGetInstantForDateTimeIfDateTimeIsCorrectValue() {
-		assertEquals(DataReconciliationHelper.getInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN).toString(), TIMESTAMP);
+		assertEquals(TIMESTAMP, DataReconciliationHelper.getInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN).toString());
 	}
 
 	@Test
 	public void testGetInstantForDateTimeIThrowExceptionForWrongDate() {
 		Assertions.assertThrows(DateTimeParseException.class, () -> {
-			assertEquals(DataReconciliationHelper.getInstantForDateTime("11.11.2011 11.11:11", DATETIME_PATTERN).toString(), TIMESTAMP);
+			String timestampVal = DataReconciliationHelper.getInstantForDateTime("11.11.2011 11.11:11", DATETIME_PATTERN).toString();
+			assertEquals(TIMESTAMP , timestampVal);
 		});
 	}
 

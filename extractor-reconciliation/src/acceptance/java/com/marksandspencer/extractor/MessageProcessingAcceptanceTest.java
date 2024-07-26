@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor;
 
 
+import com.marksandspencer.extractor.exception.PriceExtractorException;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.PriceReconciliationData;
@@ -79,7 +80,7 @@ public class MessageProcessingAcceptanceTest {
 
 
     @BeforeAll
-    public static void setUpBeforeClass() throws Exception {
+    public static void setUpBeforeClass() throws PriceExtractorException {
         System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
 
@@ -132,8 +133,8 @@ public class MessageProcessingAcceptanceTest {
         createTestPriceReconciliationSchedulerData();
         Instant purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
 
-        List<PriceReconciliationData> priceReconciliationData = priceDataIntegrityRepository.findByLastUpdatedEsLessThan(purgeLimit);
-        assertEquals(1, priceReconciliationData.size());
+        List<PriceReconciliationData> priceReconciliationDataList = priceDataIntegrityRepository.findByLastUpdatedEsLessThan(purgeLimit);
+        assertEquals(1, priceReconciliationDataList.size());
     }
 
 
@@ -154,12 +155,12 @@ public class MessageProcessingAcceptanceTest {
 
     private void createTestPriceReconciliationSchedulerData() {
         Instant date = LocalDateTime.of(2018, 10, 12, 8, 36, 3).toInstant(ZoneOffset.UTC);
-        PriceReconciliationData priceReconciliationData = new PriceReconciliationData();
-        priceReconciliationData.setIdocNumber(IDOC_NUM);
-        priceReconciliationData.setMessageId("807877a855cd11e9a8ea00001a7619ba");
-        priceReconciliationData.setLastUpdatedEs(date);
+        PriceReconciliationData priceReconciliationDataRecord = new PriceReconciliationData();
+        priceReconciliationDataRecord.setIdocNumber(IDOC_NUM);
+        priceReconciliationDataRecord.setMessageId(MSG_ID);
+        priceReconciliationDataRecord.setLastUpdatedEs(date);
 
-        priceDataIntegrityRepository.save(priceReconciliationData);
+        priceDataIntegrityRepository.save(priceReconciliationDataRecord);
     }
 
 }

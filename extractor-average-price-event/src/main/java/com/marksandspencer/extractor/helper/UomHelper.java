@@ -7,6 +7,8 @@ import java.util.List;
 
 public class UomHelper {
 
+    private UomHelper(){}
+
     public static BuomValues getUomNumandDenValues(List<BuomValuesCache> buomList, String productId) {
         BuomValues buomValue = new BuomValues();
         for (BuomValuesCache buomValues : buomList) {

@@ -123,8 +123,8 @@ public class ResponseBuilderTest {
 	@Test
 	@Disabled("Response Builder Tests to be updated as part of a larger refactor.")
 	public void createResponseNotImplementedForFailedStatus() {
+		DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, EXTRACT_URL, CURRENT_TIME, TRANSACTION_ID);
 		Assertions.assertThrows(NotImplementedException.class, () -> {
-			DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, EXTRACT_URL, CURRENT_TIME, TRANSACTION_ID);
 			DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus, NAME_DUMMY);
 		});
 	}
@@ -177,9 +177,8 @@ public class ResponseBuilderTest {
 	@Test
 	@Disabled("Response Builder Tests to be updated as part of a larger refactor.")
 	public void selectStatusCodeNotImplementedForFailedStatus() {
+		when(dataExtractStatus.getExtractStatus()).thenReturn(FAILED);
 		Assertions.assertThrows(NotImplementedException.class, () -> {
-			when(dataExtractStatus.getExtractStatus()).thenReturn(FAILED);
-
 			responseBuilder.selectStatusCode(dataExtractStatus);
 		});
 	}

@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
+import com.marksandspencer.extractor.exception.PriceRuntimeExtractorException;
 import com.marksandspencer.extractor.processor.FilteredPriceEventUpdateProcessor;
 import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
@@ -37,7 +38,7 @@ public class RetailPriceParser extends GenericPriceParser {
             final boolean isOrganisationPriceLevel = m032Service.contains(nodeId);
             return isOrganisationPriceLevel ? PriceEnums.Level.ORGANISATION : PriceEnums.Level.PRICELIST;
         } catch (final Exception e) {
-            throw new RuntimeException("Exception While getting price level from M032 ", e);
+            throw new PriceRuntimeExtractorException("Exception While getting price level from M032 ", e);
         }
     }
 

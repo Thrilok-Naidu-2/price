@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.constants.DataIntegrityConstants;
 import com.marksandspencer.extractor.domain.enums.InterfaceType;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.exception.PriceExtractorException;
 import com.marksandspencer.extractor.processor.DataIntegrityProcessor;
 import com.marksandspencer.helper.price.DataReconciliationHelper;
 import com.marksandspencer.helper.price.ParserUtils;
@@ -65,27 +66,27 @@ public class I0882Parser {
 	/**
 	 * The DataIntegrityResult will be parsed using I0882Message.
 	 */
-	public List<DataIntegrityResult> parseMessageToDataIntegrityResult(final I0882Message message) throws Exception {
+	public List<DataIntegrityResult> parseMessageToDataIntegrityResult(final I0882Message message) throws PriceExtractorException {
 		List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
 		try {
 			final I0882Message.MdHeader mdHeader = ParserUtils.getMdHeaderFromI0882Message(message);
 			if (null == mdHeader) {
-				throw new Exception(DataIntegrityConstants.MSG_MD_HEADER_IS_NULL_OR_EMPTY);
+				throw new PriceExtractorException(DataIntegrityConstants.MSG_MD_HEADER_IS_NULL_OR_EMPTY);
 			}
 			if (!DataIntegrityConstants.ES_FRANCHISE_NAME.equals(mdHeader.getFranchiseName())) {
-				throw new Exception(DataIntegrityConstants.MSG_AS_FRANCHISE_NAME_INVALID);
+				throw new PriceExtractorException(DataIntegrityConstants.MSG_AS_FRANCHISE_NAME_INVALID);
 			}
 			Instant startTime = DataReconciliationHelper.getInstantForDateTime(mdHeader.getStartTime(), DATETIME_PATTERN);
 			Instant endTime = DataReconciliationHelper.getInstantForDateTime(mdHeader.getEndTime(), DATETIME_PATTERN);
 			Duration duration = Duration.between(startTime, endTime);
 			if (duration.toMillis() < 0 || duration.toDays() > DataIntegrityConstants.MAX_NO_OF_DAYS_FOR_IGNORING) {
-				throw new Exception(DataIntegrityConstants.MSG_AS_DATE_RANGE_EXCEEDS_MAXIMUM_DAYS_OR_IS_INVALID);
+				throw new PriceExtractorException(DataIntegrityConstants.MSG_AS_DATE_RANGE_EXCEEDS_MAXIMUM_DAYS_OR_IS_INVALID);
 			}
 
 			if (!CollectionUtils.isEmpty(mdHeader.getMdInterfaces())) {
 				mdHeader.getMdInterfaces().forEach(mdInterface -> dataIntegrityResults.add(parseInterfaceToDataIntegrityResult(message, mdInterface, startTime, endTime)));
 			} else {
-				throw new Exception(DataIntegrityConstants.MSG_MD_INTERFACE_IS_NULL_OR_EMPTY);
+				throw new PriceExtractorException(DataIntegrityConstants.MSG_MD_INTERFACE_IS_NULL_OR_EMPTY);
 			}
 			return dataIntegrityResults;
 		} catch (Exception e) {
@@ -112,20 +113,19 @@ public class I0882Parser {
 				dataIntegrityResult.setLastUpdatedSource(getLastUpdatedSource(message));
 				dataIntegrityResult.setOffset(MDC.get("offset"));
 				if (!CollectionUtils.isEmpty(dataIntegrityResult.getMissingIdocsInEs())) {
-					logger.warn("Missing Price IDocs: " + sourceTransactionId);
+					logger.warn("Missing Price IDocs: {}" , sourceTransactionId);
 				}
-				if (shouldEnableEventStreamRecon & !CollectionUtils.isEmpty(dataIntegrityResult.getMissingEventsinEs())) {
-					logger.warn("Missing Price Events : " + sourceTransactionId);
+				if (shouldEnableEventStreamRecon && !CollectionUtils.isEmpty(dataIntegrityResult.getMissingEventsinEs())) {
+					logger.warn("Missing Price Events : {}" , sourceTransactionId);
 				}
 				logger.info("DataIntegrityResult Created");
 			} else {
 				//do not save if interfacetype is not of Price, i.e. (I0020,I0165,I0036)
-				logger.warn("Ignoring message as interface type is not valid for price, ", mdInterface.getInterfaceName());
+				logger.warn("Ignoring message as interface type is not valid for price, {}", mdInterface.getInterfaceName());
 			}
 
 		} catch (Exception e) {
-			logger.error("Exception occured while processing Idoc " + sourceTransactionId + e);
-			throw e;
+			logger.error("Exception occured while processing Idoc {} {}" , sourceTransactionId, e);
 		} finally {
 			MDC.remove(LOGGING_FIELD_START_TIME);
 			MDC.remove(LOGGING_FIELD_END_TIME);

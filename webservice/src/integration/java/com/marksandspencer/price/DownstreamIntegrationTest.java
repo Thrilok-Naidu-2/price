@@ -74,8 +74,6 @@ public class DownstreamIntegrationTest {
 
 	private static final String CONTRACT_RAML_RESPONSES_SUCCESS_JSON = "contract/raml/common/common-success-response.schema.json";
 
-	private static final int PAGE_MAX_SIZE = 99;
-
 	private int initialData;
 
 	private String currentServiceUri = "currentRetailPrice/";
@@ -141,11 +139,15 @@ public class DownstreamIntegrationTest {
 
 	private final String postCurrentPrice = "contract/raml/responses/post-current-price-200.schema.json";
 
+	private final String getPrice = "contract/raml/responses/get-price-200.schema.json";
+
+	private final String get404Price = "contract/raml/responses/get-current-price-404.schema.json";
+
 	private final String SLASH = "/";
 
 	private final String NODE_ID = Constant.whiteListPriceLists[0];
 
-	private static final String message = "message";
+	private static final String MESSAGE = "message";
 
 	private static final String MESSAGE_PRICE_NOT_FOUND = "Price for product with id 000000000060513927 was not found for date 2017-04-08";
 
@@ -156,9 +158,9 @@ public class DownstreamIntegrationTest {
 	}
 
 	private RetailPrice buildRetailPriceWithCurrentDate() {
-		RetailPrice retailPrice = PriceFactory.getStorePrice(PRODUCT_ID_2, TEST_NODE_ID);
-		retailPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).setValidTo(Instant.ofEpochMilli(253398437395000L).atZone(ZoneId.systemDefault()).toLocalDate());
-	    return  retailPrice;
+		RetailPrice retailPriceVal = PriceFactory.getStorePrice(PRODUCT_ID_2, TEST_NODE_ID);
+		retailPriceVal.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).setValidTo(Instant.ofEpochMilli(253398437395000L).atZone(ZoneId.systemDefault()).toLocalDate());
+	    return  retailPriceVal;
 	}
 
 	private RetailPrice buildRetailPriceWhenValidToMatchesToday() {
@@ -249,7 +251,7 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).get(path + V1 + retailPrice.getProductId())
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath(getPrice));
 	}
 
 	@Test
@@ -257,7 +259,7 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).get(path + V1 + PRODUCT_ID_WITH_PRICE_AT_PRICELIST)
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath(getPrice));
 	}
 
 	@Test
@@ -265,7 +267,7 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).get(path + V1 + PRODUCT_ID_WITH_EMPTY_STORE_PRICE)
 				.then()
 				.statusCode(404)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-404.schema.json"));
+				.body(matchesJsonSchemaInClasspath(get404Price));
 	}
 
 	@Test
@@ -273,7 +275,7 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).get(path + V1 + "minPrice/" + retailPriceCondTypeZmsp.getProductId() + "/PRICELIST/" + minPriceNodeId)
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath(getPrice));
 	}
 
 	@Test
@@ -297,8 +299,8 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID_WITH_EMPTY_STORE_PRICE + SLASH + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate)
 				.then()
 				.statusCode(404)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-404.schema.json"))
-				.body(message, containsString(MESSAGE_PRICE_NOT_FOUND));
+				.body(matchesJsonSchemaInClasspath(get404Price))
+				.body(MESSAGE, containsString(MESSAGE_PRICE_NOT_FOUND));
 	}
 
 	@Test
@@ -306,8 +308,8 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID_WITH_EMPTY_STORE_PRICE + SLASH + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate + lastRetailPrice)
 				.then()
 				.statusCode(404)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-404.schema.json"))
-				.body(message, containsString(MESSAGE_PRICE_NOT_FOUND));
+				.body(matchesJsonSchemaInClasspath(get404Price))
+				.body(MESSAGE, containsString(MESSAGE_PRICE_NOT_FOUND));
 	}
 
 
@@ -427,7 +429,7 @@ public class DownstreamIntegrationTest {
 
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath(getPrice));
 	}
 
 	@Test

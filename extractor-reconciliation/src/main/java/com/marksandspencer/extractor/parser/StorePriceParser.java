@@ -42,6 +42,7 @@ public class StorePriceParser extends GenericPriceParser {
         if (filteredGlnToSapSiteCodeCache.isEmpty()) {
             return null;
         }
-        return filteredGlnToSapSiteCodeCache.stream().findAny().get().getId();
+        String id = filteredGlnToSapSiteCodeCache.stream().findAny().get().getId();
+        return id;
     }
 }

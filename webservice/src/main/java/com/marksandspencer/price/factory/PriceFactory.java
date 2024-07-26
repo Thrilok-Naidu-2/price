@@ -26,6 +26,8 @@ import java.util.List;
 
 public class PriceFactory {
 
+	private PriceFactory() {}
+
 	static final String DEFAULT_PRICE_ID = "123400";
 
 	static final String CURRENT_PRICE_PRODUCT_ID = "000000000060513928";
@@ -36,15 +38,11 @@ public class PriceFactory {
 
 	private static final String NODE_ID_09 = "09";
 
-	private static final String DATE_FORMAT = "dd/M/yyyy";
-
 	private static final String PRODUCT1 = "000000022492447002";
 
 	private static final String PRODUCT2 = "000000000060059727";
 
 	private static final String AMOUNT = "43";
-
-	private static final String FOODS_LAST_RETAIL_PRICE = "20";
 
 	private static final String NODEID = "21";
 
@@ -781,11 +779,6 @@ public class PriceFactory {
 		LocalDate startDate = LocalDate.of(2016, Month.AUGUST, 07);
 		LocalDate endDate = LocalDate.of(2017, Month.AUGUST, 07);
 
-//		priceListingByStartDate.setAmount(AMOUNT);
-//		priceListingByStartDate.setConditionType(PriceEnums.ConditionType.RETAIL);
-//		priceListingByStartDate.setValidFrom(startDate);
-//		priceListingByStartDate.setValidTo(endDate);
-//		com.marksandspencer.price.domain.mapper.objects.PriceByCurrency priceByCurrency = new com.marksandspencer.price.domain.mapper.objects.PriceByCurrency();
 		priceListingByStartDate.setCurrency(CURRENCY);
 		List<com.marksandspencer.price.domain.mapper.objects.PriceInfo> priceInfos = new ArrayList<>();
 		com.marksandspencer.price.domain.mapper.objects.PriceInfo priceInfo = new com.marksandspencer.price.domain.mapper.objects.PriceInfo();
@@ -797,9 +790,7 @@ public class PriceFactory {
 		priceListingByStartDate.setProductId(PRODUCT1);
 		priceListingByStartDate.setLevel(PriceEnums.Level.PRICELIST);
 		priceListingByStartDate.setNodeId(NODEID);
-//        priceListingByStartDate.setCurrency(CURRENCY);
 		priceListingByStartDate.setPriceInfoList(priceInfos);
-//		priceListingByStartDate.setPriceByCurrency(priceByCurrency);
 		return priceListingByStartDate;
 	}
 

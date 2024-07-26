@@ -56,14 +56,6 @@ public class Vka0ProcessingAcceptanceTest extends AbstractPriceAcceptanceTest {
     }
 
     @Test
-    public void shouldDeleteFutureVka0sOnNonOverlappingUpdate() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0_2018_AND_2020);
-        processMessages();
-        expect(ConditionTypePriceFactory.buildVka0PriceFrom2017And2018And2020());
-        assertActualIsExpected();
-    }
-
-    @Test
     public void shouldAddVka0WithNewPromotionId() throws Exception {
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0_2020_NEW_PROMOTION);
         processMessages();

@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.configuration;
 
+import com.marksandspencer.dataextract.exception.PriceException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -35,7 +36,7 @@ public class MongoDbConfig {
     private String uri;
 
     @PostConstruct
-    public void setMongoUri() throws Exception {
+    public void setMongoUri() throws PriceException {
         if (host.startsWith("localhost")) {
             this.uri = "mongodb://" + getHost();
         } else {

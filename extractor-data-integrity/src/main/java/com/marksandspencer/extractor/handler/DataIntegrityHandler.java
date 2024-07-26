@@ -53,7 +53,7 @@ public class DataIntegrityHandler {
 
 	private void processDataIntegrityResult(final DataIntegrityResult result) {
 		try {
-			logger.debug("The document to be saved : " + result);
+			logger.debug("The document to be saved : {}" , result);
 			dataIntegrityRepository.save(result);
 			logger.info("Successfully saved record");
 		} catch (Exception e) {

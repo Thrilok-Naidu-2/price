@@ -16,9 +16,11 @@ import org.springframework.web.util.WebUtils;
 
 import java.util.UUID;
 
+import static org.springframework.web.context.request.RequestAttributes.SCOPE_REQUEST;
+
 @ControllerAdvice
 public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionHandler {
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+	private final Logger loggerObj = LoggerFactory.getLogger(this.getClass());
 
 	private static final String COLON = "  :  ";
 
@@ -32,7 +34,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	private String logError(Exception ex) {
 		String errorRef = "Error Reference: " + UUID.randomUUID();
-		logger.error(errorRef, ex);
+		loggerObj.error(errorRef, ex);
 		return errorRef;
 	}
 
@@ -40,7 +42,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	protected ResponseEntity<Object> handleExceptionInternal(Exception ex, Object body,
 															 HttpHeaders headers, HttpStatus status, WebRequest request) {
 		if (HttpStatus.INTERNAL_SERVER_ERROR.equals(status)) {
-			request.setAttribute(WebUtils.ERROR_EXCEPTION_ATTRIBUTE, ex, WebRequest.SCOPE_REQUEST);
+			request.setAttribute(WebUtils.ERROR_EXCEPTION_ATTRIBUTE, ex, SCOPE_REQUEST);
 		}
 		String errorRef = logError(ex);
 		headers.setContentType(MediaType.APPLICATION_JSON);

@@ -2,6 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.exception.PriceExtractorException;
 import com.marksandspencer.extractor.factory.M031RecordFactory;
 import com.marksandspencer.extractor.factory.M032RecordFactory;
 import com.marksandspencer.extractor.factory.PriceValues;
@@ -78,10 +79,6 @@ public abstract class AbstractPriceIntegrationTest {
 
     private static String articleNoDIRC = "000000000022335090";
 
-	private final String TEST_NODE_ID = "001001001";
-
-	private final String TEST_SAP_SITE_CODE = "2148";
-
 	private GlnToSapSiteCodeCache glnToSapSiteCodeCache = buildGlnToSapSiteCodeCache();
 
 
@@ -103,7 +100,7 @@ public abstract class AbstractPriceIntegrationTest {
 	@Autowired
 	private EmbeddedKafkaBroker embeddedKafka;
 
-	private static KafkaTemplate<Price, String> template;
+	private KafkaTemplate<Price, String> template;
 
 	final List<String> priceMessage = new ArrayList<>();
 
@@ -132,9 +129,9 @@ public abstract class AbstractPriceIntegrationTest {
 	}
 
 	private void prepareM032Service() {
-		M032.M032Record record = M032RecordFactory.buildRecord();
+		M032.M032Record m032Record = M032RecordFactory.buildRecord();
 		final List<M032.M032Record> recordList = new ArrayList<>();
-		recordList.add(record);
+		recordList.add(m032Record);
 
 		m032Service.save(new ArrayList<M032.M032Record>(recordList));
 	}
@@ -147,7 +144,7 @@ public abstract class AbstractPriceIntegrationTest {
 		cacheLoader.refreshSapSiteCodeToGlnCache();
 	}
 
-    protected void addMessageFromFile(final String message) throws Exception {
+    protected void addMessageFromFile(final String message) throws PriceExtractorException {
 		final String messageFromFile = FileUtils.readFile(message);
 		priceMessage.add(messageFromFile);
 	}
@@ -190,12 +187,6 @@ public abstract class AbstractPriceIntegrationTest {
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
-
-    private void assertResponseForDirc() {
-        final Price expectedPrice = PriceFactory.getPriceWithDirc();
-        final Price actuPrice = findByArticleNo(articleNoDIRC);
-        assertObjectsHaveSameData(expectedPrice, actuPrice);
-    }
 
     private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
 		final Javers javers = 	JaversBuilder.javers()

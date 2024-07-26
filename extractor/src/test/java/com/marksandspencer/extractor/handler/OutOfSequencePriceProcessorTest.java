@@ -88,7 +88,7 @@ public class OutOfSequencePriceProcessorTest {
     }
 
     @Test
-    @Disabled
+    @Disabled("Disabled test")
     public void shouldSaveOutOfSequencePriceWithOutPriceHierarchy() {
         initializeOutOfSequencePriceProcessor();
         when(priceAssembler.createMergedPriceInfoList(any(), any())).thenReturn(updatedPrice);

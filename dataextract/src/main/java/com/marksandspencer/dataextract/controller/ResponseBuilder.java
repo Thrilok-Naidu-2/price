@@ -47,8 +47,6 @@ public class ResponseBuilder {
 
     private static final String COMPLETED_STATUS = "COMPLETED";
 
-    private static final String FAILED_STATUS = "FAILED";
-
     public static final String PARALLEL_PRICE = "parallelPriceList";
 
     public ResponseBuilder(final DataExtractTimeUtils dataExtractTimeUtils,
@@ -131,10 +129,9 @@ public class ResponseBuilder {
         OngoingResponse response = null;
         final Instant startedAt = dataExtractStatus.getExtractTime();
         final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt);
-        final Instant heartbeat = dataExtractStatus.getHeartbeat();
         final String transactionId = dataExtractStatus.getTransactionId();
         if (StringUtils.equals(dataExtractStatus.getExtractName() , PARALLEL_PRICE)) {
-            response = (OngoingResponse) getParallelPriceResponse( dataExtractStatus , extractStatus , ONGOING_STATUS , startedAt , heartbeat , expectedAt, null);
+            response = (OngoingResponse) getParallelPriceResponse( dataExtractStatus , extractStatus , ONGOING_STATUS , startedAt , expectedAt, null);
         } else {
             response = new OngoingResponse(extractStatus, getSasUrl(), getZippedSasUrl(), startedAt, expectedAt, transactionId);
         }
@@ -146,17 +143,16 @@ public class ResponseBuilder {
         CompletedResponse response = null;
         final Instant createdAt = dataExtractStatus.getExtractTime();
         final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(dataExtractStatus, extractName);
-        final Instant heartbeat = dataExtractStatus.getHeartbeat();
         final String transactionId = dataExtractStatus.getTransactionId();
         if (StringUtils.equals(dataExtractStatus.getExtractName() , PARALLEL_PRICE)) {
-            response = (CompletedResponse) getParallelPriceResponse( dataExtractStatus , null , COMPLETED_STATUS , createdAt , heartbeat , null, expiresAt);
+            response = (CompletedResponse) getParallelPriceResponse( dataExtractStatus , null , COMPLETED_STATUS , createdAt , null, expiresAt);
         } else {
             response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), getZippedSasUrl(), createdAt, expiresAt, transactionId);
         }
         return response;
     }
 
-    private DataExtractResponse getParallelPriceResponse(final DataExtractStatus dataExtractStatus , final ExtractStatus extractStatus , final String responseType , final Instant startedAt , final Instant heartbeat, final Instant expectedAt , final Instant expiresAt) {
+    private DataExtractResponse getParallelPriceResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus, final String responseType, final Instant startedAt, final Instant expectedAt, final Instant expiresAt) {
         final String uncompressedSharedAccessUrl = parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName());
         final String zippedSharedAccessUrl = parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName());
         final String transactionId = dataExtractStatus.getTransactionId();

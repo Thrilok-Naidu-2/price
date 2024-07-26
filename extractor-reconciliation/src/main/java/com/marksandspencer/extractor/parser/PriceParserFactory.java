@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.exception.PriceRuntimeExtractorException;
 import com.marksandspencer.extractor.kafka.KafkaTopics;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -27,7 +28,7 @@ public class PriceParserFactory {
         } else if (kafkaTopics.getI0036().contains(topic)) {
             return retailPriceParser;
         } else {
-            throw new RuntimeException("Price parser not available for topic:" + topic);
+            throw new PriceRuntimeExtractorException("Price parser not available for topic:" + topic);
         }
     }
 

@@ -14,6 +14,8 @@ import java.util.stream.Collectors;
 
 public class PriceMapper {
 
+	private PriceMapper() {}
+
     public static com.marksandspencer.price.domain.mapper.objects.current.Price mapToCurrentPrice(Price price, LocalDate today) {
 
 		com.marksandspencer.price.domain.mapper.objects.current.Price mappedPrice = new com.marksandspencer.price.domain.mapper.objects.current.Price();

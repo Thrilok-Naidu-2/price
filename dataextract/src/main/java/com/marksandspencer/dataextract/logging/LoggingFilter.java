@@ -18,6 +18,7 @@ public class LoggingFilter implements Filter {
 
     Logger logger = LoggerFactory.getLogger(LoggingFilter.class);
 
+    @Override
     public void init(final FilterConfig filterConfig) throws ServletException {
         //Do nothing
     }
@@ -26,11 +27,16 @@ public class LoggingFilter implements Filter {
                          final FilterChain filterChain) throws IOException, ServletException {
         final HttpServletRequest httpServletRequest = (HttpServletRequest) servletRequest;
         MDC.put("transactionId", UUID.randomUUID().toString());
-        logger.info("request Uri: " + httpServletRequest.getRequestURI()
-                + (httpServletRequest.getQueryString() != null ? "?" + httpServletRequest.getQueryString() : ""));
+
+        String requestUri = httpServletRequest.getRequestURI()
+                + (httpServletRequest.getQueryString() != null ? "?" + httpServletRequest.getQueryString() : "");
+
+        logger.info("request Uri: {} ", requestUri);
+
         filterChain.doFilter(servletRequest, servletResponse);
     }
 
+    @Override
     public void destroy() {
         MDC.clear();
     }

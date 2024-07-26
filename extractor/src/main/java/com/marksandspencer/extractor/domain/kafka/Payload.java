@@ -155,15 +155,6 @@ public class Payload {
 			this.currency = currency;
 		}
 
-//		public List<PriceInfo> getPriceInfoList() {
-//			return PriceInfoList;
-//		}
-//
-//		public void setPriceInfoList(final List<PriceInfo> priceInfoList) {
-//			PriceInfoList = priceInfoList;
-//		}
-
-
 		public PriceInfo getPriceInfo() {
 			return priceInfo;
 		}

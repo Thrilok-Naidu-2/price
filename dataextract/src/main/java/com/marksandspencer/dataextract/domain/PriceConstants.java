@@ -6,4 +6,7 @@ public class PriceConstants {
 
     public static final String COSTPRICE = "COSTPRICE";
 
+    private PriceConstants(){
+    }
+
 }

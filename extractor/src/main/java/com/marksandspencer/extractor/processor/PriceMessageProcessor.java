@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.exception.ExceptionConstants;
 import com.marksandspencer.extractor.exception.KafkaException;
 import com.marksandspencer.extractor.exception.PriceHandlerException;
+import com.marksandspencer.extractor.exception.PriceRuntimeExtractorException;
 import com.marksandspencer.extractor.parser.BaseGenericPriceParser;
 import com.marksandspencer.extractor.parser.PriceParserFactory;
 import com.marksandspencer.extractor.unmarshaller.PriceMessageUnmarshaller;
@@ -44,39 +45,40 @@ public class PriceMessageProcessor {
         this.processorUtils = processorUtils;
     }
 
-    public void processMessage(final ConsumerRecord<?, ?> record) {
+    public void processMessage(final ConsumerRecord<?, ?> consumerRecord) {
         try {
-            BasePriceMessage message = getMessage(record);
+            BasePriceMessage message = getMessage(consumerRecord);
 
             logMessageIdAndIDocNumber(message);
 
             if (processorUtils.isPriceListToExclude(message)) {
-                List<Price> priceList = generatePriceListFromMessage(message, record.topic(), record.offset());
+                List<Price> priceList = generatePriceListFromMessage(message, consumerRecord.topic(), consumerRecord.offset());
 
                 priceUpdateProcessor.processPriceList(priceList, message.getMessageId(), message.getIdocNumber());
             } else {
-                logger.warn(record.topic() + " : is a filtered topic and the message doesn't contain allowed price list");
+                if (logger.isWarnEnabled()) {
+                    logger.warn("{} : is a filtered topic and the message doesn't contain allowed price list", consumerRecord.topic());
+                }
             }
-
         } catch (Exception exception) {
             logger.warn("Failed to read message from Kafka");
-            logger.error("Exception:", exception);
+
             throw new KafkaException("Failed to read message from Kafka", exception, ExceptionConstants.KAFKA_READ_ERROR);
         } finally {
             MDC.clear();
         }
     }
 
-    public BasePriceMessage getMessage(final ConsumerRecord<?, ?> record) throws PriceHandlerException {
+    public BasePriceMessage getMessage(final ConsumerRecord<?, ?> consumerRecord) throws PriceHandlerException {
         try {
             BasePriceMessage message = null;
             MDC.put("transactionId", UUID.randomUUID().toString());
-            MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
-            MDC.put("topic", record.topic());
+            MDC.put("offset", Objects.toString(Long.valueOf(consumerRecord.offset())));
+            MDC.put("topic", consumerRecord.topic());
 
             logger.info("Reading message from Kafka");
-            final String inputMessage = (String) record.value();
-            message = unmarshaller.unmarshal(inputMessage, record.topic());
+            final String inputMessage = (String) consumerRecord.value();
+            message = unmarshaller.unmarshal(inputMessage, consumerRecord.topic());
             logger.info("Message successfully read from Kafka");
 
             return message;
@@ -108,8 +110,7 @@ public class PriceMessageProcessor {
             priceList = parser.parse(message, topic, offset);
             logger.info("Successfully parsed message");
         } catch (Exception exception) {
-            logger.error("Unsuccessfully parsed message", exception);
-            throw new RuntimeException("Unsuccessfully parsed message", exception);
+            throw new PriceRuntimeExtractorException("Unsuccessfully parsed message", exception);
         }
         return priceList;
     }

@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor;
 
 
+import com.marksandspencer.extractor.exception.PriceExtractorException;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.Price;
@@ -88,7 +89,7 @@ public class UpdateAveragePriceAcceptanceTest {
 
 
     @BeforeAll
-    public static void setUpBeforeClass() throws Exception {
+    public static void setUpBeforeClass() throws PriceExtractorException {
         System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
     }
@@ -169,8 +170,8 @@ public class UpdateAveragePriceAcceptanceTest {
         priceRepository.save(testPrice);
     }
 
-    private void getUpdateEventResultSet(String ProductId) {
-        price  = priceRepository.findByProductId(ProductId);
+    private void getUpdateEventResultSet(String productId) {
+        price  = priceRepository.findByProductId(productId);
     }
 
     private void assertPriceUpdateDataCatchWeight() {

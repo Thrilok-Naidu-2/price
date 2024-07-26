@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.exception.PriceRuntimeExtractorException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -39,7 +40,7 @@ public class PriceParserFactory {
         } else if (i0036Topics.contains(topic)) {
             return retailPriceParser;
         } else {
-            throw new RuntimeException("Price parser not available for topic: " + topic);
+            throw new PriceRuntimeExtractorException("Price parser not available for topic: " + topic);
         }
     }
 

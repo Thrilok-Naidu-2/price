@@ -33,8 +33,6 @@ public abstract class AbstractParallelPriceWholesaleDataextract extends Abstract
 
     private List<WholesalePrice> wholesalePrices = new ArrayList<>(NUM_OF_RETAIL_PRICES);
 
-    private WholesalePrice wholesalePrice;
-
     protected abstract String getDataExtractPath();
 
     protected abstract String getExpectedJsonPath();

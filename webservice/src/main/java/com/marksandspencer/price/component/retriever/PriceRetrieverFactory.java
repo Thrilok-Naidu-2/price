@@ -2,6 +2,7 @@ package com.marksandspencer.price.component.retriever;
 
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.exception.PriceRuntimeWebserviceException;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
 import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
@@ -34,7 +35,7 @@ public class PriceRetrieverFactory {
             case ORGANISATION:
                 return new OrganisationPriceRetriever(repository, wholesalePriceRepository, priceHelper, this, shouldGetParentHierarchyPrices, priceListFilterByDateRepo);
             default:
-                throw new RuntimeException("Price retriever for unrecongised level " + level + " not found.");
+                throw new PriceRuntimeWebserviceException("Price retriever for unrecongised level " + level + " not found.");
         }
     }
 
@@ -52,7 +53,7 @@ public class PriceRetrieverFactory {
             case ORGANISATION:
                 return null;
             default:
-                throw new RuntimeException("No parent hierarchy level price retriever available for unrecognised level: " + level);
+                throw new PriceRuntimeWebserviceException("No parent hierarchy level price retriever available for unrecognised level: " + level);
         }
     }
 

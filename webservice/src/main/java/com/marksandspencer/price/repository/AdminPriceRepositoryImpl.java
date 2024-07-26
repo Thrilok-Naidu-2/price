@@ -29,7 +29,7 @@ public class AdminPriceRepositoryImpl implements AdminPriceRepository {
 	public void updateAdminPrice(String productId, String labelType) {
 		try {
 
-			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
+			MongoCollection<?> priceCollection =  mongoTemplate.getCollection(collectionName);
 
 			final BasicDBObject queryDbo = new BasicDBObject();
 			queryDbo.append("_id", productId);

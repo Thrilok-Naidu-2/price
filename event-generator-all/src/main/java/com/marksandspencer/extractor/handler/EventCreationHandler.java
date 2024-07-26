@@ -81,11 +81,13 @@ public class EventCreationHandler {
     private void publishEvent(PriceEvent priceEvent) {
         if (priceEvent != null) {
             try {
-                logger.info("Sending Price Event to Kafka :" + priceEvent.toString());
+                if (logger.isInfoEnabled()) {
+                    logger.info("Sending Price Event to Kafka :{}" , priceEvent);
+                }
                 kafkaMessageSender.sendMessage(priceEvent);
             } catch (Exception e) {
-                logger.error("Error occurred while sending Price Status Event." + e.getStackTrace());
-                logger.error("Error occurred while sending Price Status Event e obj." + e);
+                logger.error("Error occurred while sending Price Status Event: {} " , e.getStackTrace());
+                logger.error("Error occurred while sending Price Status Event e obj: {}"  , e.getMessage());
 
             }
         } else {
@@ -103,15 +105,16 @@ public class EventCreationHandler {
             String lastUpdatedNodeId = processorUtils.getLastUpdatedNodeIdFromUpdatedFields(rawPriceEvent.getUpdateDescription().getUpdatedFields());
             if (this.applicationConfig.isIncludeFullDocOnUpdate()) {
                 price = rawPriceEvent.getFullDocument();
-                logger.info("Setting lastUpdatedNodeId from updateDescription: " + lastUpdatedNodeId);
+                logger.info("Setting lastUpdatedNodeId from updateDescription: {} " , lastUpdatedNodeId);
                 price.setLastUpdatedNodeId(lastUpdatedNodeId);
             } else {
                 //getting price from db as updateDescription wont have assortmentListType since it does not change during updates
-                logger.info("Fetching price from repo for productId: " + rawPriceEvent.getDocumentKey().getId()
-                        + " and nodeId: " + lastUpdatedNodeId);
+                if (logger.isInfoEnabled()) {
+                    logger.info("Fetching price from repo for productId: {} and nodeId: {}" , rawPriceEvent.getDocumentKey().getId(), lastUpdatedNodeId);
+                }
                 com.marksandspencer.extractor.domain.Price priceFromRepo = priceRepository.findByProductIdAndNodeId(rawPriceEvent.getDocumentKey().getId(),
                         lastUpdatedNodeId);
-                logger.debug("priceFromRepo: " + priceFromRepo);
+                logger.debug("priceFromRepo: {}" , priceFromRepo);
                 processUpdatedHierarchy(lastUpdatedNodeId, rawPriceEvent, priceEventList, priceFromRepo);
                 return priceEventList;
             }
@@ -129,7 +132,7 @@ public class EventCreationHandler {
     private void processUpdatedHierarchy(final String lastUpdatedNodeId, RawPriceEvent rawPriceEvent, List<PriceEvent> priceEventList, com.marksandspencer.extractor.domain.Price priceFromRepo) {
 
         boolean isPriceListNotToExclude = processorUtils.isPriceListNotToExclude(lastUpdatedNodeId);
-        logger.info("processUpdatedHierarchy isPriceListNotToExclude" + isPriceListNotToExclude);
+        logger.info("processUpdatedHierarchy isPriceListNotToExclude {}" , isPriceListNotToExclude);
         if (isPriceListNotToExclude) {
             PriceEvent priceEvent = getNewPriceEvent(rawPriceEvent);
 
@@ -146,14 +149,14 @@ public class EventCreationHandler {
                     priceEvent.setSubject(SUBJECT + priceType + SEPARATOR + articleId + SEPARATOR + level + SEPARATOR + nodeId);
                 }
                 String idocNum = fullPrice.getIdoc();
-                logger.info("Generating event for node " + nodeId + ", idoc : " + idocNum);
+                logger.info("Generating event for node {}, idoc {}",  nodeId , idocNum);
                 priceEvent.setIdoc(idocNum);
                 priceEvent.setData(fullPrice);
                 priceEventList.add(priceEvent);
             }
 
         } else {
-            logger.warn(" The message contains an excluded price list :" + lastUpdatedNodeId);
+            logger.warn(" The message contains an excluded price list : {}" , lastUpdatedNodeId);
         }
     }
 
@@ -264,7 +267,7 @@ public class EventCreationHandler {
 
     private void processHierarchies(RawPriceEvent rawPriceEvent, List<PriceEvent> priceEventList, RawPriceEvent.DocumentKey documentKey, Price price, com.marksandspencer.extractor.domain.kafka.PriceHierarchy priceHierarchy) {
         boolean isPriceListNotToExclude = processorUtils.isPriceListNotToExclude(priceHierarchy.getNodeId());
-        logger.info("isPriceListNotToExclude" + isPriceListNotToExclude);
+        logger.info("isPriceListNotToExclude {}",  isPriceListNotToExclude);
         if (isPriceListNotToExclude) {
             PriceEvent priceEvent = getNewPriceEvent(rawPriceEvent);
             RawPriceEvent.IdData idData = rawPriceEvent.getId();
@@ -280,14 +283,14 @@ public class EventCreationHandler {
                     priceEvent.setSubject(SUBJECT + priceType + SEPARATOR + articleId + SEPARATOR + level + SEPARATOR + nodeId);
                 }
                 String idocNum = fullPrice.getIdoc();
-                logger.info("Generating event for node " + nodeId + ", idoc : " + idocNum);
+                logger.info("Generating event for node {}, idoc {} " , nodeId , idocNum);
                 priceEvent.setIdoc(idocNum);
                 priceEvent.setData(fullPrice);
                 priceEventList.add(priceEvent);
             }
 
         } else {
-            logger.warn(" The message contains an excluded price list :" + priceHierarchy.getNodeId());
+            logger.warn(" The message contains an excluded price list :{}" , priceHierarchy.getNodeId());
         }
     }
 

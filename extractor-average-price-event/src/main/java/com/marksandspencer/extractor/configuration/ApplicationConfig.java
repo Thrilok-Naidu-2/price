@@ -36,7 +36,7 @@ public class ApplicationConfig {
     }
 
     @Bean
-    MessageHandler updateEventMessageHandler(MessageParser parser, KafkaEventMessage kafkaEventMessage) {
+    MessageHandler updateEventMessageHandler(MessageParser<?> parser, KafkaEventMessage kafkaEventMessage) {
         return new MessageHandler(parser, kafkaEventMessage);
     }
 
@@ -44,12 +44,6 @@ public class ApplicationConfig {
     public KafkaEventMessage kafkaEventMessage() {
         return new AveragePriceUpdateEventMessage();
     }
-
-    @Bean
-    public String getString() {
-        return new String();
-    }
-
 
     //For testing purpose
     @Bean

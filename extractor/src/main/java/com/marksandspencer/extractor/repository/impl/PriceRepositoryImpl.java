@@ -37,9 +37,7 @@ import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.ZoneOffset;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 
@@ -54,6 +52,8 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 	@Autowired
 	private MongoTemplate mongoTemplate;
 
+	private String priceHierarchies = "priceHierarchies";
+
 	final UpdateOptions upsertUpdateOptions = new UpdateOptions().upsert(true);
 
 	public void updateHierarchy(final Price price) {
@@ -67,23 +67,21 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		final BasicDBObject updateDbo = new BasicDBObject()
 				 .append("$set", queryDbo)
 				 .append("$set", createdTimestampDbo);
-		updateDbo.append("$addToSet", new BasicDBObject("priceHierarchies", hierarchyDbo));
+		updateDbo.append("$addToSet", new BasicDBObject(priceHierarchies, hierarchyDbo));
 
 
 
 		try {
-			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
+			MongoCollection<?> priceCollection =  mongoTemplate.getCollection(collectionName);
 			UpdateResult updateResult = priceCollection.updateOne(queryDbo, updateDbo, upsertUpdateOptions);
-			logger.debug("UpdateResult : " + updateResult);
-			//	priceCollection.update(queryDbo, updateDbo, true, false);
+			logger.debug("UpdateResult : {} " , updateResult);
 
 		} catch (DuplicateKeyException exception) {
 			// seems there is an occasional issue when first trying to insert to the collection,
 			// so catching and manually inserting just in case.
-			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
+			MongoCollection<?> priceCollection =  mongoTemplate.getCollection(collectionName);
 			UpdateResult updateResult = priceCollection.updateOne(queryDbo, updateDbo);
-			logger.debug("UpdateResult in catch block: " + updateResult);
-			//priceCollection.update(queryDbo, updateDbo, false, false);
+			logger.debug("UpdateResult in catch block: {}" , updateResult);
 		} catch (Exception exception) {
 			throw new DataAccessException("Exception while updating price", exception);
 		}
@@ -99,11 +97,10 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		hierarchyDbo.put("nodeId", nodeId);
 
 		final BasicDBObject removeDbo = new BasicDBObject();
-		removeDbo.put("$pull", new BasicDBObject("priceHierarchies", hierarchyDbo));
+		removeDbo.put("$pull", new BasicDBObject(priceHierarchies, hierarchyDbo));
 		try {
 			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
 			priceCollection.updateMany(queryDbo, removeDbo, upsertUpdateOptions);
-			//priceCollection.update(queryDbo, removeDbo, true, true);
 		} catch (Exception exception) {
 			throw new DataAccessException("Exception while removing price", exception);
 		}
@@ -115,39 +112,11 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		final List<PriceHierarchy> priceHierarchyList = price.getPriceHierarchies();
 		String nodeId =  priceHierarchyList.get(0).getNodeId();
 
-//		final BasicDBObject updateDbo = new BasicDBObject()
-//				 .append("$set", queryDbo)
-//				 .append("$set", createdTimestampDbo);
-//		updateDbo.append("$addToSet", new BasicDBObject("priceHierarchies", hierarchyDbo));
-
 		Query query = new Query();
 		Update update = new Update();
 
 		try {
 			query.addCriteria(Criteria.where("_id").is(price.getProductId()));
-			//query.addCriteria(Criteria.where("priceHierarchies.$.nodeId").is(nodeId));
-
-
-//			SamplePrice samplePrice = new SamplePrice();
-//			SampleHierarchy sampleHierarchy = new SampleHierarchy();
-//			sampleHierarchy.setStatus("Active");
-//			sampleHierarchy.setLevel("PriceList");
-//			SampleHierarchy sampleHierarchy1 = new SampleHierarchy();
-//			sampleHierarchy1.setStatus("Active");
-//			sampleHierarchy1.setLevel("Store");
-//			List<SampleHierarchy> sampleHierarchies = new ArrayList<>();
-//			//sampleHierarchies.add(sampleHierarchy);
-//			sampleHierarchies.add(sampleHierarchy1);
-//			samplePrice.setPriceHierarchies(priceHierarchyList);
-//			samplePrice.setProductId(price.getProductId());
-//			samplePrice.setLastUpdatedNodeId(price.getLastUpdatedNodeId());
-//			samplePrice.setCreatedTimeStamp(price.getCreatedTimeStamp());
-			//
-//			update.set("createdTimeStamp", price.getCreatedTimeStamp());
-//			update.set("lastUpdatedNodeId", price.getLastUpdatedNodeId());
-//			update.set("priceHierarchies.$[myRec]", sampleHierarchies.get(0));
-//			update.filterArray("myRec.level", "Store");
-			//
 			update.set("createdTimeStamp", price.getCreatedTimeStamp());
 			update.set("lastUpdatedNodeId", price.getLastUpdatedNodeId());
 			priceHierarchyList.get(0).setLastUpdatedEs(Instant.now());
@@ -155,59 +124,19 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 			update.set("priceHierarchies.$[myRec]", priceHierarchyList.get(0));
 			update.filterArray("myRec.nodeId", nodeId);
 
-
-
-//			update.set("assortmentListType", price.getAssortmentListType());
-//       		update.set("priceHierarchies.$[myRec]", priceHierarchyList.get(0));
-
-//			update.set("priceHierarchies.$[myRec].nodeId", price.getPriceHierarchies().get(0).getNodeId() );
-//			update.set("priceHierarchies.$[myRec].priceByUnitOfPriceList", price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList());
-//			update.set("priceHierarchies.$[myRec].level", price.getPriceHierarchies().get(0).getLevel());
-//			update.set("priceHierarchies.$[myRec].lastUpdated", price.getPriceHierarchies().get(0).getLastUpdated());
-//			update.set("priceHierarchies.$[myRec].lastUpdatedEs", price.getPriceHierarchies().get(0).getLastUpdatedEs());
-//			update.set("priceHierarchies.$[myRec].sapSiteCode", price.getPriceHierarchies().get(0).getSapSiteCode());
-//			update.filterArray(Criteria.where("myRec.nodeId"). is(nodeId));
-//			update.filterArray("myRec.nodeId", nodeId);
-
-
-//			update.filterArray("priceHierarchies.$.nodeId", nodeId);
-//			update.set("priceHierarchies.$.nodeId", price.getPriceHierarchies().get(0).getNodeId());
-//			update.set("priceHierarchies.$.priceByUnitOfPriceList", price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList());
-//			update.set("priceHierarchies.$.level", price.getPriceHierarchies().get(0).getLevel());
-//			update.set("priceHierarchies.$.lastUpdated", price.getPriceHierarchies().get(0).getLastUpdated());
-//			update.set("priceHierarchies.$.lastUpdatedEs", price.getPriceHierarchies().get(0).getLastUpdatedEs());
-//			update.set("priceHierarchies.$.sapSiteCode", price.getPriceHierarchies().get(0).getSapSiteCode());
-
-
 			mongoTemplate.updateFirst(query, update, Price.class);
-//			mongoTemplate.updateFirst(new Query(Criteria.where("priceHierarchies.nodeId").is(nodeId)),
-//					new Update().set("priceHierarchies.$", hierarchyDbo).set("createdTimeStamp", createdTimestampDbo),collectionName);
-			System.out.println("after update");
-			//MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
-			//priceCollection.updateOne(queryDbo, updateDbo, upsertUpdateOptions);
-			//	priceCollection.update(queryDbo, updateDbo, true, false);
-
+			logger.info("After update");
 		} catch (DuplicateKeyException exception) {
-			// seems there is an occasional issue when first trying to insert to the collection,
-			// so catching and manually inserting just in case.
+
 			mongoTemplate.updateFirst(query, update, Price.class);
 
-			//priceCollection.update(queryDbo, updateDbo, false, false);
+			/*
+		    seems there is an occasional issue when first trying to insert to the collection,
+			so catching and manually inserting just in case */
 		} catch (Exception exception) {
 			throw new DataAccessException("Exception while updating price", exception);
 		}
 	}
-
-	private Date convertLocalDateToMongoDate(final LocalDate localDate) {
-		final Instant instant = localDate.atStartOfDay().atZone(ZoneOffset.UTC).toInstant();
-		return convertInstantToMongoDate(instant);
-	}
-
-	private Date convertInstantToMongoDate(final Instant instant) {
-		return Date.from(instant);
-	}
-
-
 
 	private List<PriceInfo> createPriceInfo(List<PriceInfo> priceInfoList) {
 		final List<PriceInfo> priceInfoListNew = new ArrayList<>();
@@ -321,7 +250,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		Gson gson = builder.serializeNulls().create();
 		String json = gson.toJson(priceHierarchy);
 		BasicDBObject basicDbObject = BasicDBObject.parse(json);
-		BasicDBList priceHierarchyList = (BasicDBList) basicDbObject.get("priceHierarchies");
+		BasicDBList priceHierarchyList = (BasicDBList) basicDbObject.get(priceHierarchies);
 		return (BasicDBObject) priceHierarchyList.get(0);
 	}
 

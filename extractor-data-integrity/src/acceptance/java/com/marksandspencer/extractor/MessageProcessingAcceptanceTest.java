@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.exception.PriceExtractorException;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.enums.InterfaceType;
@@ -74,7 +75,7 @@ public class MessageProcessingAcceptanceTest {
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@BeforeAll
-	public static void setUpBeforeClass() throws Exception {
+	public static void setUpBeforeClass() throws PriceExtractorException {
 		System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
 		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
 	}
@@ -82,7 +83,7 @@ public class MessageProcessingAcceptanceTest {
     @AfterEach
 	public void tearDown() {
 		final Set<String> ids = getUniqueSourceTransactionIdsFromMessages();
-		logger.info("Ids are " + ids);
+		logger.info("Ids are {}" , ids);
 		for (String id : ids) {
 			dataIntegrityRepository.deleteById(id);
 		}

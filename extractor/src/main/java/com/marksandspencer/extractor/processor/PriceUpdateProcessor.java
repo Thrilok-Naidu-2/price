@@ -79,14 +79,14 @@ public class PriceUpdateProcessor {
     public void processPriceList(List<Price> priceList, String messageId, String idocNumber) {
         final int priceSize = (priceList != null ? priceList.size() : 0);
 
-        logger.info(priceSize + " prices found.");
+        logger.info("{} prices found.", priceSize);
 
         if (priceSize > 0) {
-            logger.info("Now attempting to save all " + priceSize + " prices found");
+            logger.info("Now attempting to save all {} prices found", priceSize);
             int index = 1;
             for (Price price : priceList) {
                 MDC.put("productID", price.getProductId());
-                logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
+                logger.info("Storing Price {}  of  {}  prices found." , index , priceSize);
                 priceValidationHandler.validatePrices(price);
                 ReconciliationData reconciliationData = createReconciliationData(price, messageId, idocNumber);
                 processLatestPrices(price, reconciliationData);
@@ -106,14 +106,14 @@ public class PriceUpdateProcessor {
     public void processPrice(List<Price> priceList, String messageId, String idocNumber) {
         final int priceSize = (priceList != null ? priceList.size() : 0);
 
-        logger.info(priceSize + " prices found.");
+        logger.info("{} prices found.", priceSize);
 
         if (priceSize > 0) {
-            logger.info("Now attempting to save all " + priceSize + " prices found");
+            logger.info("Now attempting to save all {} prices found", priceSize);
             int index = 1;
             for (Price price : priceList) {
                 MDC.put("productID", price.getProductId());
-                logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
+                logger.info("Storing Price {} of {} prices found.", index, priceSize );
                 ReconciliationData reconciliationData = createReconciliationData(price, messageId, idocNumber);
                 processLatestPrices(price, reconciliationData);
                 index++;
@@ -158,9 +158,6 @@ public class PriceUpdateProcessor {
                         filteredPriceEvents.setIdocNumber(idocNumber);
                         filteredPriceEvents.setLastUpdatedEs(Instant.now());
                         filteredPriceEvents.setLastUpdatedSource(newPrice.getCreatedTimeStamp());
-//					filteredPriceEvents.setOffset(offset);
-//					filteredPriceEvents.setTopic(topic);
-
 
                         assortmentList.add(assortment);
 
@@ -199,8 +196,6 @@ public class PriceUpdateProcessor {
             Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, priceHierarchies.get(0), existingPrice.getCreatedTimeStamp());
             String updatedNode = priceHierarchies.get(0).getNodeId();
             Price mergedPriceInfoPrice = priceAssembler.createMergedPriceInfoList(priceWithMergedDates, updatedNode);
-//			priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), updatedNode);
-//			priceRepositoryImpl.updateHierarchy(mergedPriceInfoPrice);
             logger.debug("Invoking updateExistingHieararchy");
             priceRepositoryImpl.updateExistingHierarchy(mergedPriceInfoPrice);
         } else {

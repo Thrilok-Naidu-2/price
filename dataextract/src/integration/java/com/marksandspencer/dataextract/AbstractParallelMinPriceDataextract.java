@@ -1,7 +1,5 @@
 package com.marksandspencer.dataextract;
 
-
-import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
@@ -34,15 +32,13 @@ public abstract class AbstractParallelMinPriceDataextract extends AbstractParall
         return baseUrl + port + getDataExtractPath();
     }
 
-    private static final String nodeId = "A9";
+    private static final String NODE_ID = "A9";
 
     private static final int NUM_OF_RETAIL_PRICES = 3;
 
     private static final String TEST_ID_BASE = "0000";
 
     private static final String RETAIL_ID_BASE = TEST_ID_BASE + "1";
-
-    private RetailPrice price;
 
     private String extractName;
 
@@ -58,7 +54,7 @@ public abstract class AbstractParallelMinPriceDataextract extends AbstractParall
     public void setupTests() {
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         minPriceRequestUrl = getPath();
-        buildTestFixture(nodeId);
+        buildTestFixture(NODE_ID);
     }
 
 

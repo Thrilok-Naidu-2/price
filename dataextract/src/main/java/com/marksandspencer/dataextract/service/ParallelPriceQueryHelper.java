@@ -64,7 +64,6 @@ public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
     }
 
     private String deltaSinceUpdatedDate(String lastUpdatedEs) {
-        //return "{'$match':{'priceHierarchies.nodeId':'" + nodeId + "'}, {'priceHierarchies.lastUpdated': { '$gte': " + lastUpdated + " }}}#";
         return "{'$match':{ 'priceHierarchies.lastUpdatedEs': { $gte: new ISODate('" + lastUpdatedEs + "')}}}#";
     }
 

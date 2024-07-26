@@ -24,10 +24,6 @@ public class DeactivatedTprOosProcessingAcceptanceTest extends AbstractPriceAcce
 
     private static final String FILENAME_PRICES_INITIAL_TPR = BASE_DIRECTORY + "/sample-price-out-of-sequence-initial-tpr.xml";
 
-    private static final String FILENAME_PRICES_SCENARIO1 = BASE_DIRECTORY + "/testscenario1.xml";
-
-    private static final String FILENAME_PRICES_SCENARIO2 = BASE_DIRECTORY + "/testscenario2.xml";
-
     private static final String FILENAME_PRICES_DEACTIVATED_TPR_1 = SUB_DIRECTORY + DEACTIVATED_TPR_DIRECTORY + "/test-deactivated-tpr-file1.xml";
 
     private static final String FILENAME_PRICES_DEACTIVATED_TPR_2 = SUB_DIRECTORY + DEACTIVATED_TPR_DIRECTORY + "/test-deactivated-tpr-file2.xml";
@@ -48,12 +44,6 @@ public class DeactivatedTprOosProcessingAcceptanceTest extends AbstractPriceAcce
 
     @Autowired
     private PriceRepository priceRepository;
-
-//    @Before
-//    public void setup() {
-//        final Price price = ConditionTypePriceFactory.buildPricesForDeactivatedTpr();
-//        priceRepository.save(price);
-//    }
 
     @Test
     //issue

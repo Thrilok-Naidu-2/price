@@ -25,9 +25,8 @@ dependencies {
     stackTestImplementation "org.springframework:spring-jms"
     stackTestImplementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     stackTestImplementation "org.springframework.boot:spring-boot-starter-web"
-
     stackTestImplementation "com.ibm.mq:com.ibm.mq.allclient:9.3.2.1"
-    stackTestImplementation "com.marksandspencer:common-utils:2.7.16"
+    stackTestImplementation "com.marksandspencer:common-utils:2.7.18"
     stackTestImplementation "io.github.hakky54:sslcontext-kickstart:7.4.11"
     stackTestImplementation "org.apache.httpcomponents:httpclient:4.5.6"
 }

@@ -6,6 +6,8 @@ import java.util.Map;
 
 public class PriceConstants {
 
+	private PriceConstants() {}
+
 	public static final Map<String, PriceEnums.AssortmentListType> assortmentListTypeMap;
 
 	static {

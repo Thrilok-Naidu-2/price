@@ -10,6 +10,7 @@ import com.marksandspencer.price.domain.PriceHierarchy;
 
 
 import com.marksandspencer.price.exception.NoPriceFoundException;
+import com.marksandspencer.price.exception.PriceRuntimeWebserviceException;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToOrganisationCache;
@@ -59,7 +60,6 @@ public class PriceHelper {
     }
 
     public RetailPrice filterPriceByNodeId(final RetailPrice price, final String nodeId) {
-//		price.setPriceHierarchies(price.getPriceHierarchies().stream().filter(priceHierarchy -> nodeId.equals(priceHierarchy.getNodeId())).collect(Collectors.toList()));
         List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies().stream().filter(priceHierarchy -> nodeId.equals(priceHierarchy.getNodeId())).collect(Collectors.toList());
         List<PriceHierarchy> filteredPriceHierarchies = priceHierarchies.stream().map(priceHierarchy -> filterPriceHierByEmptyPriceInfoList(priceHierarchy)).collect(Collectors.toList());
         filteredPriceHierarchies.removeIf(Objects::isNull);
@@ -71,7 +71,7 @@ public class PriceHelper {
         final List<PriceByUnitOfPrice> filteredUnitOfPriceList = priceHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
         if (filteredUnitOfPriceList.size() > 1) {
             logger.error("More than one active unit of price found");
-            throw new RuntimeException("Internal Server Error");
+            throw new PriceRuntimeWebserviceException("Internal Server Error");
         } else if (!filteredUnitOfPriceList.isEmpty()) {
             final List<PriceByCurrency> filteredPriceByCurrency = filteredUnitOfPriceList.get(0).getPriceByCurrency().stream().filter(priceByCurrency -> !priceByCurrency.getPriceInfoList().isEmpty()).collect(Collectors.toList());
             if (filteredPriceByCurrency.isEmpty()) {
@@ -83,7 +83,6 @@ public class PriceHelper {
     }
 
     public List<RetailPrice> filterPricesByNodeId(final List<RetailPrice> priceList, final String nodeId) {
-//        return priceList == null ? Collections.emptyList() : priceList.stream().map(price -> filterPriceByNodeId(price, nodeId)).collect(Collectors.toList());
         if (priceList == null) {
             return Collections.emptyList();
         } else {
@@ -154,7 +153,7 @@ public class PriceHelper {
             hierarchyType = Constant.OUTLET;
         }
         if (hierarchyType == null) {
-            throw new RuntimeException("No hierarchyType Found for nodeId" + nodeId);
+            throw new PriceRuntimeWebserviceException("No hierarchyType Found for nodeId" + nodeId);
         }
         return hierarchyType;
     }

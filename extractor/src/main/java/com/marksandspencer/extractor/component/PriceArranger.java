@@ -23,10 +23,6 @@ public class PriceArranger {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    private static final String OVERLAPPING_PRICES_FOUND_MESSAGE = "Overlapping prices updated in db  ";
-
-    private static final String PRICE_INFO_MESSAGE = " PriceInfo :";
-
     public PriceArranger(PriceValidityDatesHandler priceValidityDatesHandler) {
         this.priceValidityDatesHandler = priceValidityDatesHandler;
     }
@@ -138,9 +134,6 @@ public class PriceArranger {
         if (nonOverlappingvalidFrom && nonOverlappingvalidTo) {
             return priceInfo;
         }
-//        logger.info("Overlapping prices updated in db ");
-//        logger.warn(OVERLAPPING_PRICES_FOUND_MESSAGE + priceInfo.getConditionTypeSap() + PRICE_INFO_MESSAGE + priceInfo.getValidFrom()
-//                + " " + priceInfo.getValidTo() + " ");
         return null;
     }
 

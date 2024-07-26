@@ -20,11 +20,15 @@ import java.util.List;
 
 public class PriceFactory {
 
+    private PriceFactory() {
+        /*constructor*/
+    }
+
     private static final String DEFAULT_PRODUCT_ID = "1234";
 
     public static final Instant createdTS = getInstantForDateTime("12.10.2018 08:36:03", "dd.MM.yyyy HH:mm:ss");
 
-    public static final String messageId = "f9549a97909011e880d400001a7619bc";
+    public static final String MESSAGE_ID = "f9549a97909011e880d400001a7619bc";
 
     public static Price getDefaultPrice() {
         return PriceFactory.getPrice(DEFAULT_PRODUCT_ID);
@@ -121,7 +125,7 @@ public class PriceFactory {
         final ReconciliationData reconciliationData = new ReconciliationData();
         reconciliationData.setIdocNumber(Idoc);
         reconciliationData.setLastUpdated(createdTS);
-        reconciliationData.setMessageId(messageId);
+        reconciliationData.setMessageId(MESSAGE_ID);
         return reconciliationData;
     }
 

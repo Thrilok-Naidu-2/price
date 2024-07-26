@@ -12,3 +12,4 @@ trigger deployment mfs-4316
 * Trigger for MFS-6640
 * Trigger for MFS-7579
 * trigger for test pr
+* trigger - sb 2.7.18

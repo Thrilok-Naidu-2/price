@@ -2,3 +2,4 @@
 * trigger for spring boot upgrade
 * trigger for spring boot upgrade
 * trigger for test pr
+* trigger - sb 2.7.18

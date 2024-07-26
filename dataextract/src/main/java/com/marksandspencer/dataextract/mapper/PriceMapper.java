@@ -18,6 +18,8 @@ Also to consider using common mapper across webservice and dataextract modules.
  */
 public class PriceMapper {
 
+	private PriceMapper(){}
+
 	public static com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mapRetailPrice(Price price, PriceEnums.PriceType priceType) {
 
 		com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = new com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice();

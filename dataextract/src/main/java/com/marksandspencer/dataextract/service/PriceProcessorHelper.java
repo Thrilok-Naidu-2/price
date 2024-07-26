@@ -27,7 +27,7 @@ public class PriceProcessorHelper {
 			stores.addAll(getGlnForOrganization(priceListId));
 		}
 		stores.add(priceListId);
-		StringBuffer storeandPriceList = new StringBuffer();
+		StringBuilder storeandPriceList = new StringBuilder();
 		for (String storeId :stores) {
 			storeandPriceList.append("'" + storeId + "',");
 		}

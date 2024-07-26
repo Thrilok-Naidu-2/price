@@ -92,11 +92,7 @@ public class PriceListFilterByDateRepository {
 				.and("$level").as(LEVEL)
 				.and("$currency").as(CURRENCY)
 				.and("$mergedPriceInfoList").as("priceInfoList"));
-//				.and("$mergedPriceInfoList.validFrom").as(VALID_FROM)
-//				.and("$mergedPriceInfoList.validTo").as("validTo")
-//				.and("$mergedPriceInfoList.conditionType").as("conditionType")
-//				.and("$mergedPriceInfoList.markdownIndicator").as("markdownIndicator")
-//				.and("$mergedPriceInfoList.amount").as("amount"));
+
 		int noOfRecordsPerPage = pageable.getPageSize();
 		int requestedPageNumber = pageable.getPageNumber();
 		int noOfRecordsToSkip = requestedPageNumber * noOfRecordsPerPage;
@@ -135,7 +131,6 @@ public class PriceListFilterByDateRepository {
 				unwind("vkp0AndVka0PriceInfoList")
 		);
 	}
-//                        .(Criteria.where("assortmentListType").is(assortmentListType))
 
 	private List<AggregationOperation> getUnwindAndMatchOperationsForFuturePrice(String assortmentListType, String nodeId, Date startDate, Date endDate) {
 
@@ -167,7 +162,6 @@ public class PriceListFilterByDateRepository {
 										ComparisonOperators.Gte.valueOf("mergedPriceInfo.validFrom").greaterThanEqualToValue(startDate),
 										ComparisonOperators.Lte.valueOf("mergedPriceInfo.validFrom").lessThanEqualToValue(endDate))))
 						.as("mergedPriceInfoList")
-//				unwind("mergedPriceInfoList")
 		);
 	}
 

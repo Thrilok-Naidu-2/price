@@ -31,9 +31,9 @@ public class Listener {
     private CountDownLatch latch = new CountDownLatch(1);
 
     @KafkaListener(topics = "#{kafkaTopics.getTopics()}", groupId = "${spring.kafka.group}")
-    public void consumeMessage(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
+    public void consumeMessage(final ConsumerRecord<?, ?> priceRecord, Acknowledgment acknowledgment) {
         try {
-            priceMessageHandler.handleMessage(record);
+            priceMessageHandler.handleMessage(priceRecord);
             acknowledgment.acknowledge();
             latch.countDown();
         } catch (KafkaException exception) {

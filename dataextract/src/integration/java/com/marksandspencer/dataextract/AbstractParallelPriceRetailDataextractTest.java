@@ -1,6 +1,5 @@
 package com.marksandspencer.dataextract;
 
-
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Appender;
@@ -35,7 +34,6 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -50,17 +48,17 @@ import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.verify;
 
 
-public abstract class AbstractParallelPriceRetailDataextract extends AbstractParallelTest {
+public abstract class AbstractParallelPriceRetailDataextractTest extends AbstractParallelTest {
 
-    private static final String nodeId = "1000";
+    private static final String NODE_ID = "1000";
 
     private static final String TRANSACTION_ID = "ao3289853nd43kol";
 
-    private static final String priceList_NodeId = "21";
+    private static final String PRICE_LIST_NODEID = "21";
 
-    private static final String storeNodeId = "1001";
+    private static final String STORE_NODE_ID = "1001";
 
-    private static final String storeNodeId1 = "1002";
+    private static final String STORE_NODE_ID1 = "1002";
 
     private String baseUrl = "http://localhost:";
 
@@ -72,13 +70,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
 
     private static final String STORE_ID_BASE = TEST_ID_BASE + "2";
 
-    private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
-
-    private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
-
     private static final String EXPECTED_JSON_TPR = "retailprice_tpr_extract.json";
-
-    private List<RetailPrice> retailPrices = new ArrayList<>(NUM_OF_RETAIL_PRICES);
 
     private String extractName;
 
@@ -138,7 +130,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         storePriceRequestUrl = getStorePricePath();
         storeOrganizationPriceRequestUrl = getStoreOrganizationPriceRequestUrlPricePath();
         basePriceUrl = getBasePricePath();
-        buildTestFixture(nodeId);
+        buildTestFixture(NODE_ID);
         populateCacheCollection();
         ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(Logger.ROOT_LOGGER_NAME);
         logger.addAppender(appender);
@@ -192,13 +184,6 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
 
     }
 
-   /* @Test need to fix this test as deref was adding optional field as required field and hence it was failing the raml validation
-    public void shouldValidateRamlForApiConsole() {
-        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
-        validationResults.forEach(validationResult -> System.out.println(validationResult));
-        assertTrue(validationResults.isEmpty());
-    }*/
-
     @Test
     public void shouldStartExtractionWhenFirstExtract() {
         parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
@@ -237,15 +222,15 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     @Test //need to fix the bug
     public void shouldProvideValidBlobUrlInCompletedMessageForBasePrice() throws UnsupportedEncodingException {
         deleteTestPrices(); //clearing up the price collection
-        buildTestPricesForBasePrice(nodeId);
+        buildTestPricesForBasePrice(NODE_ID);
         ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedMessage(extractName, basePriceUrl);
-        assertContentValuesForBasePrice(blobContent, nodeId);
+        assertContentValuesForBasePrice(blobContent, NODE_ID);
     }
 
     @Test //need to fix the bug
     public void shouldProvideValidBlobUrlInCompletedMessageForStorePrice() throws UnsupportedEncodingException {
         deleteTestPrices(); //clearing up the price collection
-        buildAdditionalTestFixtureForStorePrice(priceList_NodeId, storeNodeId);
+        buildAdditionalTestFixtureForStorePrice(PRICE_LIST_NODEID, STORE_NODE_ID);
         ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedMessage(extractName, storePriceRequestUrl);
         assertContentValues(blobContent);
     }
@@ -253,7 +238,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     @Test //need to fix the bug
     public void shouldProvideValidBlobUrlInCompletedMessageForStoreOrganizationPrice() throws UnsupportedEncodingException {
         deleteTestPrices(); //clearing up the price collection
-        buildAdditionalTestFixtureForStorePrice(nodeId, storeNodeId1);
+        buildAdditionalTestFixtureForStorePrice(NODE_ID, STORE_NODE_ID1);
         ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedMessage(extractName, storeOrganizationPriceRequestUrl);
         assertContentValues(blobContent);
     }
@@ -261,7 +246,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     @Test //need to fix the bug
     public void shouldProvideValidBlobUrlForMulitUomPriceInCompletedMessage() throws IOException, JSONException {
         deleteTestPrices(); //clearing up the price collection
-        buildTestFixtureForMultiUomPrice(nodeId, storeNodeId);
+        buildTestFixtureForMultiUomPrice(NODE_ID, STORE_NODE_ID);
         parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
         parallelPriceIntegrationTestHelper.startExtraction(retailRequestUrl);
         parallelPriceIntegrationTestHelper.waitForCompletion(extractName);
@@ -278,6 +263,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
             TimeUnit.SECONDS.sleep(130);
         } catch (InterruptedException e) {
             e.printStackTrace();
+            Thread.currentThread().interrupt();
         }
         verify(appender, atLeastOnce()).doAppend(captor.capture());
         final String expectedWarning = "DataExtract pods is Running";
@@ -309,7 +295,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     @Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessageWithTprDetails() throws IOException, JSONException {
         deleteTestPrices(); //clearing up the price collection
-        buildAdditionalTestFixtureForStorePrice(nodeId, storeNodeId1);
+        buildAdditionalTestFixtureForStorePrice(NODE_ID, STORE_NODE_ID1);
         String retailRequestUrlForTpr = baseUrl + port + "/api/prices/v1/dataextract/retail?nodeId=23&includeStorePrice=true";
         parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
         parallelPriceIntegrationTestHelper.startExtraction(retailRequestUrlForTpr);
@@ -381,10 +367,10 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
                 blobContent
                         .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
                         .extract().as(com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice[].class);
-        List<RetailPrice> retailPrices = retailPriceRepository.findAll();
-        retailPrices = retailPrices.stream().filter(retailPrice -> retailPrice.getPriceHierarchies().stream().filter(priceHierarchy -> StringUtils.equals(nodeId, priceHierarchy.getNodeId())).count() > 0).collect(Collectors.toList());
-        assertThat(retailPrices.size(), equalTo(prices.length));
-        for (RetailPrice retailPrice : retailPrices) {
+        List<RetailPrice> retailPriceValues = retailPriceRepository.findAll();
+        retailPriceValues = retailPriceValues.stream().filter(retailPrice -> retailPrice.getPriceHierarchies().stream().filter(priceHierarchy -> StringUtils.equals(nodeId, priceHierarchy.getNodeId())).count() > 0).collect(Collectors.toList());
+        assertThat(retailPriceValues.size(), equalTo(prices.length));
+        for (RetailPrice retailPrice : retailPriceValues) {
             com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrice, PriceEnums.PriceType.BASE_PRICE);
             assertTrue((asList(prices).contains(mappedPrice)));
         }

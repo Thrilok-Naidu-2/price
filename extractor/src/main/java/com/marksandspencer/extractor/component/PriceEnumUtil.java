@@ -5,6 +5,8 @@ import org.apache.commons.lang3.StringUtils;
 
 public class PriceEnumUtil {
 
+	private PriceEnumUtil(){}
+
 	public static PriceEnums.ConditionType parseConditionType(final String conditionType) {
 		if (StringUtils.isBlank(conditionType) || PriceConstants.conditionTypeMap.get(conditionType) == null) {
 			return PriceEnums.ConditionType.NOT_DEFINED;

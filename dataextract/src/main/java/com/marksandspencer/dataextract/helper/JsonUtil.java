@@ -16,6 +16,10 @@ import java.net.URL;
  */
 public class JsonUtil {
 
+    private JsonUtil() {
+        throw new IllegalStateException("Utility class");
+    }
+
     public static JsonNode getJsonFromHttpResponse(final HttpResponse response) throws IOException {
         final String resultString = getStringFromHttpResponse(response);
         return getJsonNodeFromString(resultString);

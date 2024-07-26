@@ -26,7 +26,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Disabled
-public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParallelPriceRetailDataextract {
+public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParallelPriceRetailDataextractTest {
 
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/retail?nodeId=1000";
 

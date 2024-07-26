@@ -49,7 +49,7 @@ public class DataAccessExceptionTest {
     private String collectionName = "Price_v14";
 
     @Test
-    @Disabled
+    @Disabled("Disabled test")
     public void shouldSaveOutOfSequencePriceWithOutPriceHierarchy() {
 
         DataAccessException ex = Assertions.assertThrows(DataAccessException.class, () -> {

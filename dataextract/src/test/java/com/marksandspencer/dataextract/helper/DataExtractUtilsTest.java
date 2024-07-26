@@ -131,7 +131,7 @@ public class DataExtractUtilsTest {
     }
 
     @Test
-    public void mergeFailsWithExceptionIfFileDoesNotExist() throws IOException {
+    public void mergeFailsWithExceptionIfFileDoesNotExist() throws Exception {
 
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
             String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
@@ -144,12 +144,10 @@ public class DataExtractUtilsTest {
     }
 
     @Test
-    @Disabled //TODO: fails on concourse only. Difficult to investigate why (no proper access to the log files atm) and the test is not that significant to spend too much time on it. Would be good to investigate the reason later when have better access to infra, but not high prio.
+    @Disabled ("TODO: fails on concourse only. Difficult to investigate why (no proper access to the log files atm) and the test is not that significant to spend too much time on it. Would be good to investigate the reason later when have better access to infra, but not high prio.")
     public void mergeFailsWithExceptionIfFileIsNotReadable() throws IOException {
-
         String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
         new File(tempfile1Path).setReadable(false);
-
         try {
             dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path));
             fail("IllegalArgumentException expected");

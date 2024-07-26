@@ -27,7 +27,7 @@ dependencies {
     implementation "org.springframework.kafka:spring-kafka"
     implementation "org.apache.commons:commons-collections4:4.4"
     implementation "com.google.code.gson:gson"
-    implementation "com.marksandspencer:common-utils:2.7.16"
+    implementation "com.marksandspencer:common-utils:2.7.18"
     implementation "com.thoughtworks.xstream:xstream:1.4.20"
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "org.springframework.boot:spring-boot-test"
@@ -36,17 +36,33 @@ dependencies {
 
     testImplementation "org.javers:javers-core:7.3.3"
     integrationTestImplementation "org.springframework.kafka:spring-kafka-test"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.16"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.18"
     acceptanceTestImplementation "org.springframework.kafka:spring-kafka-test"
-
 }
 
 bootJar {
     enabled = false
 }
 
-acceptanceTest {
+bootRun {
+    // This line loads all command line arguments into gradle
     systemProperties = System.properties
+    jvmArgs(
+
+            '--add-opens=java.base/java.net=ALL-UNNAMED',
+            '--add-opens=java.base/java.time=ALL-UNNAMED'
+    )
+}
+
+acceptanceTest {
+    onlyIf {
+        gradle.startParameter.taskNames.contains('acceptanceTest')
+    }
+    systemProperties = System.properties
+    jvmArgs(
+            '--add-opens=java.base/java.net=ALL-UNNAMED',
+            '--add-opens=java.base/java.time=ALL-UNNAMED'
+    )
     useJUnitPlatform()
     checkstyleAcceptanceTest.enabled = true
     check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
@@ -54,9 +70,33 @@ acceptanceTest {
 }
 
 integrationTest {
+    onlyIf {
+        gradle.startParameter.taskNames.contains('acceptanceTest')
+    }
     systemProperties = System.properties
+    jvmArgs(
+            '--add-opens=java.base/java.net=ALL-UNNAMED',
+            '--add-opens=java.base/java.time=ALL-UNNAMED'
+    )
     useJUnitPlatform()
     checkstyleIntegrationTest.enabled = true
     check.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
     integrationTest.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
+}
+
+
+tasks.named('sonarqube'){
+    configure {
+        dependsOn -= tasks.named('acceptanceTest')
+        dependsOn -= tasks.named('integrationTest')
+    }
+}
+
+gradle.taskGraph.whenReady { taskGraph ->
+    if (taskGraph.hasTask(':sonarqube')) {
+        tasks.sonarqube.configure {
+            dependsOn -= tasks.acceptanceTest
+            dependsOn -=tasks.integrationTest
+        }
+    }
 }

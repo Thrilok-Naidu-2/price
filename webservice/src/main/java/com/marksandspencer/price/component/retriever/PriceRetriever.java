@@ -10,6 +10,7 @@ import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
+import com.marksandspencer.price.exception.PriceRuntimeWebserviceException;
 import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
@@ -111,7 +112,7 @@ public abstract class PriceRetriever {
             final List<PriceByUnitOfPrice> filteredUnitOfPriceList = filteredHierarchies.get(0).getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
             if (filteredUnitOfPriceList.size() > 1) {
                 logger.error("More than one active unit of price found");
-                throw new RuntimeException("Internal Server Error");
+                throw new PriceRuntimeWebserviceException("Internal Server Error");
             } else if (!filteredUnitOfPriceList.isEmpty()) {
                 final List<PriceByCurrency> filteredPriceByCurrency = filteredUnitOfPriceList.get(0).getPriceByCurrency().stream().filter(priceByCurrency -> !priceByCurrency.getPriceInfoList().isEmpty()).collect(Collectors.toList());
                 if (filteredPriceByCurrency.isEmpty()) {
@@ -122,7 +123,7 @@ public abstract class PriceRetriever {
 
             }
         }
-        logger.info("isPriceAvailable" + isPriceAvailable);
+        logger.info("isPriceAvailable {}" , isPriceAvailable);
         return isPriceAvailable;
     }
 
@@ -138,10 +139,6 @@ public abstract class PriceRetriever {
             throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
 
         }
-        /* There's currently no need to go up a level for wholesale.
-		else if (shouldGetParentHierarchyPrices) {
-            filteredPrice = getParentHierarchyLevelPriceForWholeSalePrice(productId, nodeId);
-        }*/
         return wholesalePrice;
     }
 

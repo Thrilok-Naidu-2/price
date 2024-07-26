@@ -8,6 +8,8 @@ import com.marksandspencer.extractor.domain.kafka.I0882Message;
  */
 public class ParserUtils {
 
+	private ParserUtils() {}
+
 	private static boolean mdHeaderNotEmpty(final I0882Message message) {
 		return message.getPayload() != null
 				&& message.getPayload().getFranchiseDataSet() != null

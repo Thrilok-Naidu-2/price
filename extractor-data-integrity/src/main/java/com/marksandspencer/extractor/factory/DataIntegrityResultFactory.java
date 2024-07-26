@@ -9,6 +9,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DataIntegrityResultFactory {
+
+	private DataIntegrityResultFactory() {}
+
 	public static List<DataIntegrityResult> createDataIntegrityResultsListForI0020() {
 
 		List<DataIntegrityResult> dataIntegrityResults = new ArrayList<DataIntegrityResult>();

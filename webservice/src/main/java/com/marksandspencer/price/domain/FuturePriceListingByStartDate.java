@@ -56,28 +56,6 @@ public class FuturePriceListingByStartDate {
             + "where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM or I0165 Pricing/Article/BaseUOM. This derived UoM value is used to selectthe records in case multiple UoMs are present")
     private List<PriceInfo> priceInfoList;
 
-//    @JsonProperty
-//    @Field("currency")
-//    private String currency;
-//
-//    @JsonProperty
-//    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-//    @Field(value = "validFrom")
-//    private LocalDate validFrom;
-//
-//    @JsonProperty
-//    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-//    @Field(value = "validTo")
-//    private LocalDate validTo;
-//
-//    @JsonProperty
-//    @Field(value = "conditionType")
-//    private PriceEnums.ConditionType conditionType;
-//
-//    @JsonProperty
-//    @Field(value = "amount")
-//    private String amount;
-
     public String getProductId() {
         return productId;
     }
@@ -109,47 +87,6 @@ public class FuturePriceListingByStartDate {
     public void setNodeId(String nodeId) {
         this.nodeId = nodeId;
     }
-
-//    public LocalDate getValidFrom() {
-//        return validFrom;
-//    }
-//
-//    public void setValidFrom(final LocalDate validFrom) {
-//        this.validFrom = validFrom;
-//    }
-//
-//    public LocalDate getValidTo() {
-//        return validTo;
-//    }
-//
-//    public void setValidTo(final LocalDate validTo) {
-//        this.validTo = validTo;
-//    }
-//
-//    public PriceEnums.ConditionType getConditionType() {
-//        return conditionType;
-//    }
-//
-//    public void setConditionType(final PriceEnums.ConditionType conditionType) {
-//        this.conditionType = conditionType;
-//    }
-//
-//    public String getAmount() {
-//        return amount;
-//    }
-//
-//    public void setAmount(String amount) {
-//        this.amount = amount;
-//    }
-//
-//    public String getCurrency() {
-//        return currency;
-//    }
-//
-//    public void setCurrency(String currency) {
-//        this.currency = currency;
-//    }
-
 
     public String getCurrency() {
         return currency;
