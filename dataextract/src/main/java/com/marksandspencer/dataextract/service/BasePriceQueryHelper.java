@@ -6,22 +6,7 @@ import com.marksandspencer.dataextract.domain.PriceEnums;
  * This class is used to store all the common aggregation stages being used in price aggregation query.
  */
 public class BasePriceQueryHelper {
-    
-    private String mapVal = "'$map': {";
 
-    private String inVal = "'in': {";
-
-    private String gteDate = "'$gte': new ISODate('" ;
-
-    private String lteDate = "'$lte': new ISODate('";
-
-    private String priceHierarchies = "'priceHierarchies': {" ;
-
-    private String projectVal = "{'$project': {";
-
-    private String inputPriceHierarchy = "'input': '$priceHierarchies'," ;
-
-    
     private static final String EMPTY_STORE_PRICE_FILTER_STAGES = "{'$unwind':'$priceHierarchies'}#"
             + "{'$unwind':'$priceHierarchies.priceByCurrency'}#"
             + "{'$match':{'priceHierarchies.priceByCurrency.priceInfoList':{'$ne':[]}}}#"
@@ -44,10 +29,10 @@ public class BasePriceQueryHelper {
     public String mapPriceInfoList(PriceEnums.PriceType priceType) {
         String collectionFieldName = priceType.fieldName();
         return  "'priceInfoList': {"
-                + mapVal
+                + "'$map': {"
                 + "'input':'$$$this." + collectionFieldName + "',"
                 + "'as':'" + collectionFieldName + "',"
-                + inVal
+                + "'in': {"
                 + "'unitOfPrice': '$$$priceByUnitOfPriceList.unitOfPrice',"
                 + "'amount': '$$$" + collectionFieldName + ".amount',"
                 + "'conditionType': '$$$" + collectionFieldName + ".conditionType',"
@@ -78,17 +63,17 @@ public class BasePriceQueryHelper {
 
     public String mapPriceListByStartdate(String nodeId, String startDate, String endDate) {
         return "{" + "'$match' : {"
-                + priceHierarchies
+                + "'priceHierarchies': {"
                 + "'$elemMatch': {"
                 + "'nodeId': {$eq:'" + nodeId + "'},"
                 + "'$or': [{"
                 + "'priceByUnitOfPriceList.priceByCurrency.vkp0PriceInfoList.validFrom': {"
-                + gteDate + startDate + "'),"
-                + lteDate + endDate + "')"
+                + "'$gte': new ISODate('" + startDate + "'),"
+                + "'$lte': new ISODate('" + endDate + "')"
                 + "} },"
                 + "{'priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList.validFrom': {"
-                + gteDate + startDate + "'),"
-                + lteDate + endDate + "')"
+                + "'$gte': new ISODate('" + startDate + "'),"
+                + "'$lte': new ISODate('" + endDate + "')"
                 + "}"
                 + "}]"
                 + "}"
@@ -112,8 +97,8 @@ public class BasePriceQueryHelper {
                 + "{'$unwind': '$vkp0AndVka0PriceInfoList'}#"
                 + "{'$match': {"
                 + "'vkp0AndVka0PriceInfoList.validFrom': {"
-                + gteDate + startDate + "'),"
-                + lteDate + endDate + "')"
+                + "'$gte': new ISODate('" + startDate + "'),"
+                + "'$lte': new ISODate('" + endDate + "')"
                 + "}"
                 + "}}#"
                 + "{'$project':{"
@@ -133,24 +118,24 @@ public class BasePriceQueryHelper {
     public String mapPriceByCurrency(PriceEnums.PriceType priceType) {
         return  "'priceByCurrency': {"
                 + "'$arrayElemAt': [{"
-                + mapVal
+                + "'$map': {"
                 + "'input': {'$filter':{'input':'$$$priceHierarchies.priceByUnitOfPriceList','cond':{'$eq':['$$$this.active',true]}}},"
                 + "'as' :'priceByUnitOfPriceList',"
-                + inVal
-                + mapVal
+                + "'in': {"
+                + "'$map': {"
                 + "'input': '$$$priceByUnitOfPriceList.priceByCurrency',"
-                + inVal
+                + "'in': {"
                 + "'currency':'$$$this.currency',"
                 + mapPriceInfoList(priceType)
                 + "}}}}},0]}";
     }
 
     public String mapPriceHierarchy(PriceEnums.PriceType priceType) {
-        return  priceHierarchies
-                + mapVal
-                + inputPriceHierarchy
+        return  "'priceHierarchies': {"
+                + "'$map': {"
+                + "'input': '$priceHierarchies',"
                 + "'as': 'priceHierarchies',"
-                + inVal
+                + "'in': {"
                 + "'level': '$$$priceHierarchies.level',"
                 + "'nodeId': '$$$priceHierarchies.nodeId',"
                 + "'sapSiteCode': {'$cond':[{'$eq':['$$$priceHierarchies.level','STORE']},'$$$priceHierarchies.sapSiteCode','$$REMOVE']},"
@@ -159,26 +144,26 @@ public class BasePriceQueryHelper {
     }
 
     public String project(PriceEnums.PriceType priceType) {
-        return projectVal
+        return  "{'$project': {"
                 + "'productId': '$_id',"
                 + mapPriceHierarchy(priceType)
                 + "}}#";
     }
 
     public String filterPriceHierarchyUsingNodeId(String filterCondition) {
-        return projectVal
-                + priceHierarchies
+        return  "{'$project': {"
+                + "'priceHierarchies': {"
                 + "'$filter': {"
-                + inputPriceHierarchy
+                + "'input': '$priceHierarchies',"
                 + "'cond': " + filterCondition
                 + "}}}}#";
     }
 
     public String filterPriceHierarchyUsingNodeIdAndLastUpdatedDate(final String filterConditionForNodeId, final String lastUpdateDateEs) {
-        return projectVal
-                + priceHierarchies
+        return  "{'$project': {"
+                + "'priceHierarchies': {"
                 + "'$filter': {"
-                + inputPriceHierarchy
+                + "'input': '$priceHierarchies',"
                 + "'cond': {"
                 + "'$and': ["
                 + filterConditionForNodeId + ","

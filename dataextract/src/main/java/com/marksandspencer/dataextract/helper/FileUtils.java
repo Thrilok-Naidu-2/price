@@ -21,6 +21,7 @@ public class FileUtils {
 
     private FileUtils() {
     }
+
     public static URL getUrl(final String fileName) {
         return FileUtils.class.getClassLoader().getResource(fileName);
     }

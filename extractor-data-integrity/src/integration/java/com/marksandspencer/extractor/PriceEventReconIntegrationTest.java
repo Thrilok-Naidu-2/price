@@ -46,6 +46,7 @@ import java.util.concurrent.TimeUnit;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
+@Disabled("IT disabled")
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
@@ -125,7 +126,7 @@ public class PriceEventReconIntegrationTest {
         template = buildKafkaTemplate();
     }
 
-    @Disabled("IT disabled")
+
     @Test
     public void shouldSaveDataIntegrityResultWithMissingEvents() throws PriceExtractorException, InterruptedException {
         final String messageFromFile = FileUtils.readFile(i0882MessageForI0020);
