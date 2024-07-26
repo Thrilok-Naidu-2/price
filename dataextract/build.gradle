@@ -41,12 +41,13 @@ bootJar {
     enabled = false
 }
 
+integrationTest {
     systemProperties = System.properties
     useJUnitPlatform()
     checkstyleIntegrationTest.enabled = true
     check.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
     integrationTest.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
-
+}
 
 tasks.named('sonarqube'){
     configure {
