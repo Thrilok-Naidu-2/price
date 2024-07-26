@@ -153,9 +153,9 @@ public class PriceListFilterByDateRepository {
 						.and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.currency").as(CURRENCY)
 						.and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList")
 						.as("mergedPriceInfoList"),
-				project().and(NODEID_STR).as(NODE_ID)
-						.and(LEVEL_STR).as(LEVEL)
-						.and(CURRENCY_STR).as(CURRENCY)
+				project().and("$nodeId").as(NODE_ID)
+						.and("$level").as(LEVEL)
+						.and("$currency").as(CURRENCY)
 						.and(filter("$mergedPriceInfoList")
 								.as("mergedPriceInfo")
 								.by(BooleanOperators.And.and(
