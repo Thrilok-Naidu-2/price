@@ -46,7 +46,7 @@ bootJar {
     checkstyleIntegrationTest.enabled = true
     check.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
     integrationTest.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
-}
+
 
 tasks.named('sonarqube'){
     configure {
