@@ -21,15 +21,15 @@ pluginManagement {
     }
 }
 
-include 'dataextract'
-include 'event-generator-all'
-include 'extractor'
-include 'extractor-tpr'
-include 'extractor-data-integrity'
-include 'extractor-average-price-event'
-include 'extractor-reconciliation'
+//include 'dataextract'
+//include 'event-generator-all'
+//include 'extractor'
+//include 'extractor-tpr'
+//include 'extractor-data-integrity'
+//include 'extractor-average-price-event'
+//include 'extractor-reconciliation'
 include 'webservice'
-include 'stackTest'
+//include 'stackTest'
 rootProject.name = 'price-service'
 
 

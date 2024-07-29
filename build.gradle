@@ -1,12 +1,12 @@
 plugins {
     id "com.github.ManifestClasspath"                       version "0.1.0-RELEASE"
-    id "org.springframework.boot"                           version "2.7.18"
-    id "io.spring.dependency-management"                    version "1.1.3"
+    id "org.springframework.boot"                           version "3.3.2"
+    id "io.spring.dependency-management"                    version "1.1.6"
     id "com.marksandspencer.acceptance-test"                version "7.3.3"           apply false
     id "com.marksandspencer.integration-test"               version "7.3.3"           apply false
-    id "de.undercouch.download"                             version "5.5.0"           apply false
-    id "com.google.cloud.tools.jib"                         version "3.3.1"           apply false
-    id "org.sonarqube"                                      version "5.0.0.4638"      apply false
+    id "de.undercouch.download"                             version "5.6.0"           apply false
+    id "com.google.cloud.tools.jib"                         version "3.4.3"           apply false
+    id "org.sonarqube"                                      version "5.1.0.4882"      apply false
 }
 
 apply from: "gradle/utils.gradle"
@@ -51,6 +51,8 @@ configure(subprojects.findAll {!it.name.isEmpty()}) {
         configFile = rootProject.file("config/checkstyle/checkstyle.xml")
         // Change this boolean to see or not see violations in the console
         showViolations true
+        // This fails the checkstyle if there are any warnings
+        maxWarnings = 0
         // Change this to true to ignore warnings and continue the build, default:false
         ignoreFailures false
         // version of checkstyle to use. Gradle uses older version
