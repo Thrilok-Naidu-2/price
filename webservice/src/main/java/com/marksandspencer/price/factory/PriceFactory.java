@@ -14,6 +14,8 @@ import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -745,9 +747,9 @@ public class PriceFactory {
 
         priceListing.add(priceListingByStartDate1);
         priceListing.add(priceListingByStartDate2);
-
+        Pageable pageable = PageRequest.of(0, 10);
         final PageImpl<PriceListingByStartDate> pagePriceListings;
-        pagePriceListings = new PageImpl<>(priceListing);
+        pagePriceListings = new PageImpl<>(priceListing, pageable, 1);
 
         return pagePriceListings;
     }
