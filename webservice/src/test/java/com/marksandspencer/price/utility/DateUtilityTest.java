@@ -11,22 +11,22 @@ public class DateUtilityTest {
 
     @Test
     public void shouldGetTrueDateIsAfter() {
-        final LocalDate DATE_EARLY = LocalDate.parse("2017-05-08");
-        final LocalDate DATE_LATER = LocalDate.parse("2020-05-08");
-        assertTrue(DateUtility.dateIsAfterOrEqualsGivenDate(DATE_LATER, DATE_EARLY));
+        final LocalDate dateEarly = LocalDate.parse("2017-05-08");
+        final LocalDate dateLater = LocalDate.parse("2020-05-08");
+        assertTrue(DateUtility.dateIsAfterOrEqualsGivenDate(dateLater, dateEarly));
     }
 
     @Test
     public void shouldGetTrueDateIsSame() {
-        final LocalDate DATE = LocalDate.parse("2017-05-08");
-        assertTrue(DateUtility.dateIsAfterOrEqualsGivenDate(DATE, DATE));
+        final LocalDate date = LocalDate.parse("2017-05-08");
+        assertTrue(DateUtility.dateIsAfterOrEqualsGivenDate(date, date));
     }
 
     @Test
     public void shouldGetFalseDateIsNotAfter() {
-        final LocalDate DATE = LocalDate.parse("2020-05-08");
-        final LocalDate DATE_NOT_LATER = LocalDate.parse("2017-05-08");
-        assertFalse(DateUtility.dateIsAfterOrEqualsGivenDate(DATE_NOT_LATER, DATE));
+        final LocalDate date = LocalDate.parse("2020-05-08");
+        final LocalDate dateNotLater = LocalDate.parse("2017-05-08");
+        assertFalse(DateUtility.dateIsAfterOrEqualsGivenDate(dateNotLater, date));
     }
 
     @Test

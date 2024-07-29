@@ -63,7 +63,7 @@ public class WholeSalePriceControllerTest {
 
     private static final String PRODUCT_ID_2 = "5678";
 
-    private final List<String> PRODUCT_IDS = Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
+    private final List<String> productIds = Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
     private static final Price WHOLESALEPRICE_2 = PriceMapper.mapPrice(PriceFactory.getWholesalePrice(PRODUCT_ID_2));
 
@@ -156,7 +156,7 @@ public class WholeSalePriceControllerTest {
 
     @Test
     public void shouldGetWholesalePricesByProductIdsAndPriceHierarchy() {
-        when(wholesalePriceService.getWholesalePrices(PRODUCT_IDS, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null)).thenReturn(Arrays.asList(WHOLESALEPRICE, WHOLESALEPRICE_2));
+        when(wholesalePriceService.getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null)).thenReturn(Arrays.asList(WHOLESALEPRICE, WHOLESALEPRICE_2));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -171,7 +171,7 @@ public class WholeSalePriceControllerTest {
 
     @Test
     public void shouldGetWholesalePricesByProductIdsAndStartDateAndEndDatePriceHierarchy() {
-        when(wholesalePriceService.getWholesalePrices(PRODUCT_IDS, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(WHOLESALEPRICE, WHOLESALEPRICE_2));
+        when(wholesalePriceService.getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(WHOLESALEPRICE, WHOLESALEPRICE_2));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -188,7 +188,7 @@ public class WholeSalePriceControllerTest {
 
     @Test
     public void shouldGetWholesalePricesByProductIdsAndStartDateAndPriceHierarchy() {
-        when(wholesalePriceService.getWholesalePrices(PRODUCT_IDS, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, null)).thenReturn(Arrays.asList(WHOLESALEPRICE, WHOLESALEPRICE_2));
+        when(wholesalePriceService.getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, null)).thenReturn(Arrays.asList(WHOLESALEPRICE, WHOLESALEPRICE_2));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -204,7 +204,7 @@ public class WholeSalePriceControllerTest {
 
     @Test
     public void shouldGetWholesalePricesByProductIdsAndEndDateAndPriceHierarchy() {
-        when(wholesalePriceService.getWholesalePrices(PRODUCT_IDS, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, LocalDate.now())).thenReturn(Arrays.asList(WHOLESALEPRICE, WHOLESALEPRICE_2));
+        when(wholesalePriceService.getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, LocalDate.now())).thenReturn(Arrays.asList(WHOLESALEPRICE, WHOLESALEPRICE_2));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
