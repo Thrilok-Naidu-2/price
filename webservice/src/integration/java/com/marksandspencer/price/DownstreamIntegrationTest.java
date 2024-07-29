@@ -111,27 +111,27 @@ public class DownstreamIntegrationTest {
 
     private GlnToSapSiteCodeCache glnToSapSiteCodeCache = buildGlnToSapSiteCodeCache();
 
-    private final String PRODUCT_ID = "214234234";
+    private final String productId = "214234234";
 
-    private final String PRODUCT_ID_1 = "123400";
+    private final String productId1 = "123400";
 
-    private final String PRODUCT_ID_2 = "000000000060513926";
+    private final String productId2 = "000000000060513926";
 
-    private final String PRODUCT_ID_WITH_EMPTY_STORE_PRICE = "000000000060513927";
+    private final String productIdWithEmptyStorePrice = "000000000060513927";
 
     static final String CURRENT_PRICE_PRODUCT_ID = "000000000060513928";
 
-    private final String PRODUCT_ID_WITH_PRICE_AT_PRICELIST = "000000000060513929";
+    private final String productIdWithPriceAtPriceList = "000000000060513929";
 
-    private final String TEST_NODE_ID = "7777777777777";
+    private final String testNodeId = "7777777777777";
 
-    private final String TEST_NODE_ID_FOR_CURRENT_PRICE = "1300";
+    private final String testNodeIdForCurrentPrice = "1300";
 
-    private final String TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS = "5012068004376";
+    private final String testNodeIdForEmptyPriceInfos = "5012068004376";
 
-    private final String PRODUCT_ID_ZMSP = "987456321";
+    private final String productIdZmsp = "987456321";
 
-    private final String TEST_SAP_SITE_CODE = "7777";
+    private final String testSapSiteCode = "7777";
 
     private final String minPriceNodeId = "A9";
 
@@ -143,9 +143,9 @@ public class DownstreamIntegrationTest {
 
     private final String get404Price = "contract/raml/responses/get-current-price-404.schema.json";
 
-    private final String SLASH = "/";
+    private final String slash = "/";
 
-    private final String NODE_ID = Constant.whiteListPriceLists[0];
+    private final String nodeId = Constant.whiteListPriceLists[0];
 
     private static final String MESSAGE = "message";
 
@@ -158,7 +158,7 @@ public class DownstreamIntegrationTest {
     }
 
     private RetailPrice buildRetailPriceWithCurrentDate() {
-        RetailPrice retailPriceVal = PriceFactory.getStorePrice(PRODUCT_ID_2, TEST_NODE_ID);
+        RetailPrice retailPriceVal = PriceFactory.getStorePrice(productId2, testNodeId);
         retailPriceVal.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).setValidTo(Instant.ofEpochMilli(253398437395000L).atZone(ZoneId.systemDefault()).toLocalDate());
         return  retailPriceVal;
     }
@@ -168,7 +168,7 @@ public class DownstreamIntegrationTest {
     }
 
     private RetailPrice buildRetailPriceWithConditionTypeZmsp() {
-        return PriceFactory.getPriceWithConditionTypeZmsp(PRODUCT_ID_ZMSP);
+        return PriceFactory.getPriceWithConditionTypeZmsp(productIdZmsp);
     }
 
     private WholesalePrice buildWholeSalePrice() {
@@ -176,19 +176,19 @@ public class DownstreamIntegrationTest {
     }
 
     private RetailPrice buildStorePrice() {
-        return PriceFactory.getStorePrice(PRODUCT_ID, TEST_NODE_ID);
+        return PriceFactory.getStorePrice(productId, testNodeId);
     }
 
     private RetailPrice buildStorePriceWithEmptyPriceInfoList() {
-        return PriceFactory.getStorePriceWithEmptyPriceInfoList(PRODUCT_ID_WITH_EMPTY_STORE_PRICE, TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS);
+        return PriceFactory.getStorePriceWithEmptyPriceInfoList(productIdWithEmptyStorePrice, testNodeIdForEmptyPriceInfos);
     }
 
     private RetailPrice buildEmptyStorePriceAndPriceAtPriceList() {
-        return PriceFactory.getEmptyStorePriceAndPriceAtPriceList(PRODUCT_ID_WITH_PRICE_AT_PRICELIST, TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS);
+        return PriceFactory.getEmptyStorePriceAndPriceAtPriceList(productIdWithPriceAtPriceList, testNodeIdForEmptyPriceInfos);
     }
 
     private GlnToSapSiteCodeCache buildGlnToSapSiteCodeCache() {
-        return PriceFactory.getGlnToSapSiteCodeCache(TEST_NODE_ID, TEST_SAP_SITE_CODE);
+        return PriceFactory.getGlnToSapSiteCodeCache(testNodeId, testSapSiteCode);
     }
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
@@ -256,7 +256,7 @@ public class DownstreamIntegrationTest {
 
     @Test
     public void getsPriceByIdWhenEmptyStorePriceInfosExist() {
-        given().config(relaxedValidationConfig).get(path + V1 + PRODUCT_ID_WITH_PRICE_AT_PRICELIST)
+        given().config(relaxedValidationConfig).get(path + V1 + productIdWithPriceAtPriceList)
                 .then()
                 .statusCode(200)
                 .body(matchesJsonSchemaInClasspath(getPrice));
@@ -264,7 +264,7 @@ public class DownstreamIntegrationTest {
 
     @Test
     public void getsPriceByIdWhenOnlyEmptyStorePricesExist() {
-        given().config(relaxedValidationConfig).get(path + V1 + PRODUCT_ID_WITH_EMPTY_STORE_PRICE)
+        given().config(relaxedValidationConfig).get(path + V1 + productIdWithEmptyStorePrice)
                 .then()
                 .statusCode(404)
                 .body(matchesJsonSchemaInClasspath(get404Price));
@@ -280,7 +280,7 @@ public class DownstreamIntegrationTest {
 
     @Test
     public void getCurrentPrice() {
-        given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID + SLASH + TEST_NODE_ID + currentPriceDate)
+        given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + productId + slash + testNodeId + currentPriceDate)
                 .then()
                 .statusCode(200)
                 .body(matchesJsonSchemaInClasspath(getCurrentPrice));
@@ -288,7 +288,7 @@ public class DownstreamIntegrationTest {
 
     @Test
     public void getCurrentPriceWithoutDate() {
-        given().config(relaxedValidationConfig).get(path + V1 + currentServiceWithoutDateUri + PRODUCT_ID_2 + nodeValue + TEST_NODE_ID + currentPrice)
+        given().config(relaxedValidationConfig).get(path + V1 + currentServiceWithoutDateUri + productId2 + nodeValue + testNodeId + currentPrice)
                 .then()
                 .statusCode(200)
                 .body(matchesJsonSchemaInClasspath(getCurrentPrice));
@@ -296,7 +296,7 @@ public class DownstreamIntegrationTest {
 
     @Test
     public void getCurrentPriceWhenPriceInfoListIsEmpty() {
-        given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID_WITH_EMPTY_STORE_PRICE + SLASH + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate)
+        given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + productIdWithEmptyStorePrice + slash + testNodeIdForEmptyPriceInfos + currentPriceDate)
                 .then()
                 .statusCode(404)
                 .body(matchesJsonSchemaInClasspath(get404Price))
@@ -305,7 +305,7 @@ public class DownstreamIntegrationTest {
 
     @Test
     public void getLastRetailPriceWhenPriceInfoListIsEmpty() {
-        given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID_WITH_EMPTY_STORE_PRICE + SLASH + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate + lastRetailPrice)
+        given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + productIdWithEmptyStorePrice + slash + testNodeIdForEmptyPriceInfos + currentPriceDate + lastRetailPrice)
                 .then()
                 .statusCode(404)
                 .body(matchesJsonSchemaInClasspath(get404Price))
@@ -315,7 +315,7 @@ public class DownstreamIntegrationTest {
 
     @Test
     public void getCurrentPriceWhenNoStorePriceButPriceUpTheLevel() {
-        given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID_WITH_PRICE_AT_PRICELIST + SLASH + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate)
+        given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + productIdWithPriceAtPriceList + slash + testNodeIdForEmptyPriceInfos + currentPriceDate)
                 .then()
                 .statusCode(200)
                 .body(matchesJsonSchemaInClasspath(getCurrentPrice));
@@ -323,7 +323,7 @@ public class DownstreamIntegrationTest {
 
     @Test
     public void getLastRetailPriceWhenNoStorePriceButPriceUpTheLevel() {
-        given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID_WITH_PRICE_AT_PRICELIST + SLASH + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate + lastRetailPrice)
+        given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + productIdWithPriceAtPriceList + slash + testNodeIdForEmptyPriceInfos + currentPriceDate + lastRetailPrice)
                 .then()
                 .statusCode(200)
                 .body(matchesJsonSchemaInClasspath(getCurrentPrice));
@@ -332,7 +332,7 @@ public class DownstreamIntegrationTest {
 
     @Test
     public void getCurrentPriceWhenValidToMatchesToday() {
-        given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + CURRENT_PRICE_PRODUCT_ID + SLASH + TEST_NODE_ID_FOR_CURRENT_PRICE)
+        given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + CURRENT_PRICE_PRODUCT_ID + slash + testNodeIdForCurrentPrice)
                 .then()
                 .statusCode(200)
                 .body(matchesJsonSchemaInClasspath(getCurrentPrice));
@@ -345,7 +345,7 @@ public class DownstreamIntegrationTest {
                 .contentType(ContentType.JSON)
                 .body(BODY_POST_CURRENT_RETAIL_PRICE)
                 .when()
-                .post(path + V1 + currentServiceUri + TEST_LEVEL + SLASH + TEST_NODE_ID + currentPriceDate)
+                .post(path + V1 + currentServiceUri + TEST_LEVEL + slash + testNodeId + currentPriceDate)
                 .then()
                 .statusCode(200)
                 .body(matchesJsonSchemaInClasspath(postCurrentPrice));
@@ -358,7 +358,7 @@ public class DownstreamIntegrationTest {
                 .contentType(ContentType.JSON)
                 .body(BODY_POST_EMPTY_STORE_PRICE)
                 .when()
-                .post(path + V1 + currentServiceUri + TEST_LEVEL + SLASH + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate)
+                .post(path + V1 + currentServiceUri + TEST_LEVEL + slash + testNodeIdForEmptyPriceInfos + currentPriceDate)
                 .then()
                 .statusCode(200)
                 .body(matchesJsonSchemaInClasspath(postCurrentPrice))
@@ -372,7 +372,7 @@ public class DownstreamIntegrationTest {
                 .contentType(ContentType.JSON)
                 .body(BODY_POST_EMPTY_STORE_PRICE)
                 .when()
-                .post(path + V1 + currentServiceUri + TEST_LEVEL + SLASH + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate + lastRetailPrice)
+                .post(path + V1 + currentServiceUri + TEST_LEVEL + slash + testNodeIdForEmptyPriceInfos + currentPriceDate + lastRetailPrice)
                 .then()
                 .statusCode(200)
                 .body(matchesJsonSchemaInClasspath(postCurrentPrice))
@@ -386,7 +386,7 @@ public class DownstreamIntegrationTest {
                 .contentType(ContentType.JSON)
                 .body(BODY_POST_EMPTY_STORE_PRICE_WITH_PRICELIST_PRICE)
                 .when()
-                .post(path + V1 + currentServiceUri + TEST_LEVEL + SLASH + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate)
+                .post(path + V1 + currentServiceUri + TEST_LEVEL + slash + testNodeIdForEmptyPriceInfos + currentPriceDate)
                 .then()
                 .statusCode(200)
                 .body(matchesJsonSchemaInClasspath(postCurrentPrice));
@@ -399,7 +399,7 @@ public class DownstreamIntegrationTest {
                 .contentType(ContentType.JSON)
                 .body(BODY_POST_EMPTY_STORE_PRICE_WITH_PRICELIST_PRICE)
                 .when()
-                .post(path + V1 + currentServiceUri + TEST_LEVEL + SLASH + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate + lastRetailPrice)
+                .post(path + V1 + currentServiceUri + TEST_LEVEL + slash + testNodeIdForEmptyPriceInfos + currentPriceDate + lastRetailPrice)
                 .then()
                 .statusCode(200)
                 .body(matchesJsonSchemaInClasspath(postCurrentPrice));
@@ -425,7 +425,7 @@ public class DownstreamIntegrationTest {
         wholeSalePrice.getPriceHierarchies().get(0).setNodeId(Constant.whiteListPriceLists[0]);
         wholesalePriceRepository.save(wholeSalePrice);
 
-        given().config(relaxedValidationConfig).get(path + V1 + wholesalePriceUri + wholeSalePrice.getProductId() + SLASH + wholeSalePrice.getPriceHierarchies().get(0).getLevel() + SLASH + wholeSalePrice.getPriceHierarchies().get(0).getNodeId())
+        given().config(relaxedValidationConfig).get(path + V1 + wholesalePriceUri + wholeSalePrice.getProductId() + slash + wholeSalePrice.getPriceHierarchies().get(0).getLevel() + slash + wholeSalePrice.getPriceHierarchies().get(0).getNodeId())
 
                 .then()
                 .statusCode(200)
@@ -436,7 +436,7 @@ public class DownstreamIntegrationTest {
     public void validateNodeIdForStorePrice() {
         Response response = given()
                 .config(relaxedValidationConfig)
-                .get(path + V1 + PRODUCT_ID);
+                .get(path + V1 + productId);
         JsonPath jsonPathEvaluator = response.jsonPath();
         String nodeId = jsonPathEvaluator.get("priceHierarchies[0].nodeId");
         Assertions.assertTrue(nodeId.length() == 13);
@@ -445,15 +445,15 @@ public class DownstreamIntegrationTest {
 
     @Test
     public void postWholesalePrices() {
-        wholeSalePrice.getPriceHierarchies().get(0).setNodeId(NODE_ID);
+        wholeSalePrice.getPriceHierarchies().get(0).setNodeId(nodeId);
         wholesalePriceRepository.save(wholeSalePrice);
-        final String BODY_POST_WHOLESALE_PRICE = "{\"productIds\": [ \"" + PRODUCT_ID_1 + "\" ]}";
+        final String bodyPostWholeSalePrice = "{\"productIds\": [ \"" + productId1 + "\" ]}";
         given()
                 .config(relaxedValidationConfig)
                 .contentType(ContentType.JSON)
-                .body(BODY_POST_WHOLESALE_PRICE)
+                .body(bodyPostWholeSalePrice)
                 .when()
-                .post(path + V1 + wholesalePriceUri + "PRICELIST/" + NODE_ID)
+                .post(path + V1 + wholesalePriceUri + "PRICELIST/" + nodeId)
                 .then()
                 .statusCode(200)
                 .body(matchesJsonSchemaInClasspath("contract/raml/responses/post-wholesale-prices.schema.json"));

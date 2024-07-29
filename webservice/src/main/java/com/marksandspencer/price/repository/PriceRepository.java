@@ -1,6 +1,7 @@
 package com.marksandspencer.price.repository;
 
 import com.marksandspencer.price.domain.RetailPrice;
+import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
 import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.stereotype.Repository;
@@ -9,7 +10,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Repository
-public interface PriceRepository extends PagingAndSortingRepository<RetailPrice, String> {
+public interface PriceRepository extends PagingAndSortingRepository<RetailPrice, String>, MongoRepository<RetailPrice, String> {
 
     RetailPrice findByProductId(String productId);
 
