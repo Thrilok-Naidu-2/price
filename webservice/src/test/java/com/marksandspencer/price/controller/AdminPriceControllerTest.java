@@ -50,19 +50,19 @@ public class AdminPriceControllerTest {
 
     private static final AdminPrice defaultPrice = PriceFactory.getAdminPrice();
 
-	private static final MessageResponse labelTypePostSuccess = new MessageResponse("The label type of product with ID " + PRODUCT_ID + " has successfully been updated to " + LABEL_TYPE);
+    private static final MessageResponse labelTypePostSuccess = new MessageResponse("The label type of product with ID " + PRODUCT_ID + " has successfully been updated to " + LABEL_TYPE);
 
-	private static final String HEADER_CONTENT_TYPE = "CONTENT_TYPE";
+    private static final String HEADER_CONTENT_TYPE = "CONTENT_TYPE";
 
     private static final String PATH = "PATH";
 
-	private static final String BODY = "BODY";
+    private static final String BODY = "BODY";
 
-	private static final String STATUS_CODE = "STATUS_CODE";
+    private static final String STATUS_CODE = "STATUS_CODE";
 
-	private static final String SCHEMA = "SCHEMA";
+    private static final String SCHEMA = "SCHEMA";
 
-	private static final String POST_LABEL_TYPE_BODY_JSON = "{\"labelType\": \"J\"}";
+    private static final String POST_LABEL_TYPE_BODY_JSON = "{\"labelType\": \"J\"}";
 
     private final AdminPriceService adminPriceService = mock(AdminPriceServiceImpl.class);
 

@@ -2,9 +2,9 @@ package com.marksandspencer.price.component.retriever;
 
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
-import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 import com.marksandspencer.price.utility.CommonUtils;
 
 public class PriceListPriceRetriever extends PriceRetriever {

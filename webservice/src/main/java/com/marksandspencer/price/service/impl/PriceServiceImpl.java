@@ -29,11 +29,11 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.List;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Objects;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static com.marksandspencer.price.configuration.Constant.LAST_RETAIL_PRICE_NOT_FOUND;
@@ -220,14 +220,14 @@ public class PriceServiceImpl implements PriceService {
         if (price != null) {
             final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies().stream().map(priceHierarchy -> filterUnitOfPriceByEmptyPriceInfoList(priceHierarchy)).collect(Collectors.toList());
             if (logger.isInfoEnabled()) {
-                logger.info("Size of hier {}" , priceHierarchies.size());
+                logger.info("Size of hier {}", priceHierarchies.size());
             }
             for (PriceHierarchy priceHierarchy : priceHierarchies) {
-                logger.info("hier info {}" , priceHierarchy.getPriceByUnitOfPriceList());
+                logger.info("hier info {}", priceHierarchy.getPriceByUnitOfPriceList());
             }
             priceHierarchies.removeIf(priceHierarchy -> priceHierarchy.getPriceByUnitOfPriceList() == null);
             if (logger.isInfoEnabled()) {
-                logger.info("Size of hier after {}" , priceHierarchies.size());
+                logger.info("Size of hier after {}", priceHierarchies.size());
             }
             if (!priceHierarchies.isEmpty()) {
                 retailPrice.setPriceHierarchies(priceHierarchies);
@@ -235,7 +235,7 @@ public class PriceServiceImpl implements PriceService {
                 retailPrice = null;
             }
         }
-        logger.info("Retail price here ..{}" , retailPrice);
+        logger.info("Retail price here ..{}", retailPrice);
         return retailPrice;
     }
 

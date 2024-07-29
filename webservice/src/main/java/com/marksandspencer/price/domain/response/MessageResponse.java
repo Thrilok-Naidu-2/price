@@ -10,40 +10,40 @@ import com.fasterxml.jackson.annotation.JsonRootName;
 @JsonRootName(value = "message")
 public class MessageResponse {
 
-	/**
-	 * The message.
-	 */
-	@JsonProperty
-	private String message;
+    /**
+     * The message.
+     */
+    @JsonProperty
+    private String message;
 
-	public MessageResponse() {
-	}
+    public MessageResponse() {
+    }
 
-	/**
-	 * Constructor to create a message to send in a controller response.
-	 *
-	 * @param message
-	 * 		string representation of message to pass
-	 */
-	public MessageResponse(final String message) {
-		setMessage(message);
-	}
+    /**
+     * Constructor to create a message to send in a controller response.
+     *
+     * @param message
+     *         string representation of message to pass
+     */
+    public MessageResponse(final String message) {
+        setMessage(message);
+    }
 
-	//Getters and Setters
+    //Getters and Setters
 
-	public String getMessage() {
-		return message;
-	}
+    public String getMessage() {
+        return message;
+    }
 
-	public void setMessage(final String message) {
-		this.message = message;
-	}
+    public void setMessage(final String message) {
+        this.message = message;
+    }
 
-	@Override
-	public String toString() {
-		return "MessageResponse{"
-				+ "message='" + message + '\''
-				+ '}';
-	}
+    @Override
+    public String toString() {
+        return "MessageResponse{"
+                + "message='" + message + '\''
+                + '}';
+    }
 
 }

@@ -33,7 +33,9 @@ configure(subprojects.findAll {!it.name.isEmpty()}) {
     apply plugin: "org.springframework.boot"
     apply plugin: "io.spring.dependency-management"
 
-    sourceCompatibility = JavaVersion.VERSION_17
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+    }
 
     dependencies {
         implementation "org.springframework.boot:spring-boot-autoconfigure"
@@ -56,7 +58,7 @@ configure(subprojects.findAll {!it.name.isEmpty()}) {
         // Change this to true to ignore warnings and continue the build, default:false
         ignoreFailures false
         // version of checkstyle to use. Gradle uses older version
-        toolVersion "7.5.1"
+        toolVersion "10.12.4"
         // Use own project checkstyle config, is found at the default checkstyle path config/checkstyle/checkstyle.xml
     }
     checkstyleMain.enabled = true

@@ -11,17 +11,17 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(value = "/api/prices/v1/cache")
 public class CacheController {
 
-	private final CacheLoader cacheLoader;
+    private final CacheLoader cacheLoader;
 
-	@Autowired
-	public CacheController(CacheLoader cacheLoader) {
-		this.cacheLoader = cacheLoader;
-	}
+    @Autowired
+    public CacheController(CacheLoader cacheLoader) {
+        this.cacheLoader = cacheLoader;
+    }
 
-	@Operation(summary = "This endpoint allows to refresh the cache")
-	@RequestMapping(value = "/refresh", method = RequestMethod.PUT, produces = "application/json")
-	public void refresh() {
-		cacheLoader.refresh();
-	}
+    @Operation(summary = "This endpoint allows to refresh the cache")
+    @RequestMapping(value = "/refresh", method = RequestMethod.PUT, produces = "application/json")
+    public void refresh() {
+        cacheLoader.refresh();
+    }
 
 }

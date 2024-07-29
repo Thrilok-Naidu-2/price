@@ -1,14 +1,11 @@
 package com.marksandspencer.price.component;
 
 import com.marksandspencer.price.configuration.Constant;
-import com.marksandspencer.price.domain.RetailPrice;
-import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.PriceByCurrency;
 import com.marksandspencer.price.domain.PriceByUnitOfPrice;
 import com.marksandspencer.price.domain.PriceHierarchy;
-
-
-
+import com.marksandspencer.price.domain.RetailPrice;
+import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.exception.PriceRuntimeWebserviceException;
 import com.marksandspencer.price.repository.PriceRepository;

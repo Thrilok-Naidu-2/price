@@ -4,8 +4,8 @@ import com.github.fge.jsonschema.core.exceptions.ProcessingException;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.PriceEnums;
-import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.domain.ProductIds;
+import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.exception.ServerException;
 import com.marksandspencer.price.exception.ValidationException;
@@ -19,12 +19,11 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.RequestBody;
-
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -49,7 +48,7 @@ public class WholesalePriceController {
         this.postArticleRequestLimit = postArticleRequestLimit;
     }
 
-    private	String schemaPath = "/contract/raml/requests/request-productIds.schema.json";
+    private    String schemaPath = "/contract/raml/requests/request-productIds.schema.json";
 
     public WholesalePriceController(WholesalePriceService wholesalePriceService, PriceService priceService) {
         this.wholesalePriceService = wholesalePriceService;

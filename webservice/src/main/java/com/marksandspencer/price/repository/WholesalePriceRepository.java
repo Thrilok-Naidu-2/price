@@ -1,7 +1,6 @@
 package com.marksandspencer.price.repository;
 
 import com.marksandspencer.price.domain.WholesalePrice;
-
 import org.springframework.data.mongodb.repository.Query;
 import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.stereotype.Repository;
