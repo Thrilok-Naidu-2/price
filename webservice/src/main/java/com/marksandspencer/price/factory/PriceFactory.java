@@ -168,10 +168,10 @@ public class PriceFactory {
         return getStorePrice(productId, NODE_ID_STORE);
     }
 
-    public static RetailPrice getStorePrice(final String productId, String store_node_id) {
+    public static RetailPrice getStorePrice(final String productId, String storeNodeId) {
 
         List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
-        final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, store_node_id);
+        final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, storeNodeId);
 
         priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
         priceHierarchy.setSapSiteCode(Constant.STORE_ID_DEFAULT);
@@ -186,10 +186,10 @@ public class PriceFactory {
         return price;
     }
 
-    public static RetailPrice getStorePriceWithEmptyPriceInfoList(final String productId, String store_node_id) {
+    public static RetailPrice getStorePriceWithEmptyPriceInfoList(final String productId, String storeNodeId) {
 
         List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForEmptyPriceInfoList();
-        final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, store_node_id);
+        final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, storeNodeId);
 
         priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
         priceHierarchy.setSapSiteCode(Constant.STORE_ID_DEFAULT);
@@ -204,11 +204,11 @@ public class PriceFactory {
         return price;
     }
 
-    public static RetailPrice getEmptyStorePriceAndPriceAtPriceList(final String productId, String store_node_id) {
+    public static RetailPrice getEmptyStorePriceAndPriceAtPriceList(final String productId, String storeNodeId) {
 
         final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
         List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForEmptyPriceInfoList();
-        final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, store_node_id);
+        final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, storeNodeId);
 
         priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
         priceHierarchy.setSapSiteCode(Constant.STORE_ID_DEFAULT);
@@ -227,10 +227,10 @@ public class PriceFactory {
         return price;
     }
 
-    public static RetailPrice getBasicTprPrice(final String productId, String store_node_id) {
+    public static RetailPrice getBasicTprPrice(final String productId, String storeNodeId) {
 
         List<PriceByUnitOfPrice> priceByUnitOfPriceList = createTprPriceByUnitOfPriceForSingleCurrency();
-        final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, store_node_id);
+        final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, storeNodeId);
 
         priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
         priceHierarchy.setSapSiteCode(Constant.STORE_ID_DEFAULT);
@@ -295,10 +295,10 @@ public class PriceFactory {
         return price;
     }
 
-    public static RetailPrice getStorePriceWithMultipleCurrencies(final String productId, PriceEnums.Level level, String store_node_id) {
+    public static RetailPrice getStorePriceWithMultipleCurrencies(final String productId, PriceEnums.Level level, String storeNodeId) {
         List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
 
-        final PriceHierarchy priceHierarchy = createPriceHierarchy(level, store_node_id);
+        final PriceHierarchy priceHierarchy = createPriceHierarchy(level, storeNodeId);
         priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
         final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
@@ -775,15 +775,15 @@ public class PriceFactory {
         FuturePriceListingByStartDate priceListingByStartDate = new FuturePriceListingByStartDate();
 
         LocalDate startDate = LocalDate.of(2016, Month.AUGUST, 07);
-        LocalDate endDate = LocalDate.of(2017, Month.AUGUST, 07);
 
         priceListingByStartDate.setCurrency(CURRENCY);
-        List<com.marksandspencer.price.domain.mapper.objects.PriceInfo> priceInfos = new ArrayList<>();
         com.marksandspencer.price.domain.mapper.objects.PriceInfo priceInfo = new com.marksandspencer.price.domain.mapper.objects.PriceInfo();
         priceInfo.setAmount(AMOUNT);
         priceInfo.setValidFrom(startDate);
+        LocalDate endDate = LocalDate.of(2017, Month.AUGUST, 07);
         priceInfo.setValidTo(endDate);
         priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
+        List<com.marksandspencer.price.domain.mapper.objects.PriceInfo> priceInfos = new ArrayList<>();
         priceInfos.add(priceInfo);
         priceListingByStartDate.setProductId(PRODUCT1);
         priceListingByStartDate.setLevel(PriceEnums.Level.PRICELIST);
@@ -815,10 +815,10 @@ public class PriceFactory {
         return pagePriceListings;
     }
 
-    public static RetailPrice getFoodsLastRetailPrice(final String productId, String store_node_id) {
+    public static RetailPrice getFoodsLastRetailPrice(final String productId, String storeNodeId) {
 
         List<PriceByUnitOfPrice> priceByUnitOfPriceList = createFoodsLastRetailPriceByUnitOfPriceForSingleCurrency();
-        final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, store_node_id);
+        final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, storeNodeId);
         priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
         priceHierarchy.setSapSiteCode(Constant.STORE_ID_DEFAULT);
 

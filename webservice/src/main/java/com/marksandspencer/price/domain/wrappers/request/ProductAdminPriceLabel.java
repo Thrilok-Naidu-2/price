@@ -7,10 +7,10 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder( {
+@JsonPropertyOrder({
         "productId",
         "labelType"
-        })
+})
 public class ProductAdminPriceLabel {
 
     private String productId;

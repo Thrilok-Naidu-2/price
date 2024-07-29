@@ -28,12 +28,8 @@ public class AdminPriceRepositoryImpl implements AdminPriceRepository {
 
     public void updateAdminPrice(String productId, String labelType) {
         try {
-
-            MongoCollection<?> priceCollection =  mongoTemplate.getCollection(collectionName);
-
             final BasicDBObject queryDbo = new BasicDBObject();
             queryDbo.append("_id", productId);
-
             final BasicDBObject adminDbo = new BasicDBObject();
             final BasicDBObject adminRootDbo = new BasicDBObject();
             final BasicDBObject adminUpdateDbo = new BasicDBObject();
@@ -44,6 +40,7 @@ public class AdminPriceRepositoryImpl implements AdminPriceRepository {
             adminRootDbo.put("createdTimeStamp", lastUpdated);
             adminRootDbo.put("lastUpdatedNodeId", NODE_ID_NA);
             adminUpdateDbo.append("$set", adminRootDbo);
+            MongoCollection<?> priceCollection =  mongoTemplate.getCollection(collectionName);
             priceCollection.updateOne(queryDbo, adminUpdateDbo);
 
 

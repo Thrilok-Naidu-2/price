@@ -100,14 +100,18 @@ public class WholesalePriceImpl implements WholesalePriceService {
 
     private boolean hasValidPriceByUnitOfPrice(LocalDate startDate, LocalDate endDate, PriceHierarchy priceHierarchy) {
         for (PriceByUnitOfPrice priceByUnitOfPrice : priceHierarchy.getPriceByUnitOfPriceList()) {
-            if (hasValidPriceByCurrency(startDate, endDate, priceByUnitOfPrice)) return true;
+            if (hasValidPriceByCurrency(startDate, endDate, priceByUnitOfPrice)) {
+                return true;
+            }
         }
         return false;
     }
 
     private boolean hasValidPriceByCurrency(LocalDate startDate, LocalDate endDate, PriceByUnitOfPrice priceByUnitOfPrice) {
         for (PriceByCurrency priceByCurrency : priceByUnitOfPrice.getPriceByCurrency()) {
-            if (hasValidPriceInfo(startDate, endDate, priceByCurrency)) return true;
+            if (hasValidPriceInfo(startDate, endDate, priceByCurrency)) {
+                return true;
+            }
         }
         return false;
     }
@@ -144,14 +148,14 @@ public class WholesalePriceImpl implements WholesalePriceService {
             final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies().stream().map(priceHierarchy -> filterUnitOfPriceByEmptyPriceInfoList(priceHierarchy)).collect(Collectors.toList());
             //todo
             if (logger.isInfoEnabled()) {
-                logger.info("Size of hier{}" , priceHierarchies.size());
+                logger.info("Size of hier{}", priceHierarchies.size());
             }
             for (PriceHierarchy priceHierarchy : priceHierarchies) {
-                logger.info("hier info{}" , priceHierarchy.getPriceByUnitOfPriceList());
+                logger.info("hier info{}", priceHierarchy.getPriceByUnitOfPriceList());
             }
             priceHierarchies.removeIf(priceHierarchy -> priceHierarchy.getPriceByUnitOfPriceList() == null);
             if (logger.isInfoEnabled()) {
-                logger.info("Size of hier after{}" , priceHierarchies.size());
+                logger.info("Size of hier after{}", priceHierarchies.size());
             }
             if (!priceHierarchies.isEmpty()) {
                 wholesalePrice.setPriceHierarchies(priceHierarchies);
@@ -214,21 +218,21 @@ public class WholesalePriceImpl implements WholesalePriceService {
         List<PriceByUnitOfPrice> unitOfPriceList = priceHierarchy.getPriceByUnitOfPriceList().stream().map(priceByUnitOfPrice -> filterCurrencyByEmptyPriceInfoList(priceByUnitOfPrice)).collect(Collectors.toList());
         //tODO
         for (PriceByUnitOfPrice priceByUnitOfPrice : unitOfPriceList) {
-            logger.info("priceByUnitOfPrice{}" , priceByUnitOfPrice);
+            logger.info("priceByUnitOfPrice{}", priceByUnitOfPrice);
         }
         if (logger.isInfoEnabled()) {
-            logger.info("unitOfPriceList size before{}" , unitOfPriceList.size());
+            logger.info("unitOfPriceList size before{}", unitOfPriceList.size());
         }
         unitOfPriceList.removeIf(Objects::isNull);
         if (logger.isInfoEnabled()) {
-            logger.info("unitOfPriceList size after{}" , unitOfPriceList.size());
+            logger.info("unitOfPriceList size after{}", unitOfPriceList.size());
         }
         if (unitOfPriceList.isEmpty()) {
             unitOfPriceList = null;
         }
         priceHierarchy.setPriceByUnitOfPriceList(unitOfPriceList);
 
-        logger.info("filterUnitOfPriceByEmptyPriceInfoList{}" , priceHierarchy.getPriceByUnitOfPriceList());
+        logger.info("filterUnitOfPriceByEmptyPriceInfoList{}", priceHierarchy.getPriceByUnitOfPriceList());
         return priceHierarchy;
     }
 

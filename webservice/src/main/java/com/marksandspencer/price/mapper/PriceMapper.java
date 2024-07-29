@@ -31,7 +31,7 @@ public class PriceMapper {
             mappedPrice.setNodeId(nodeId);
             mappedPrice.setDate(today);
 
-            if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null &&  ! price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().isEmpty() ) {
+            if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null &&  ! price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().isEmpty()) {
 
                 PriceByUnitOfPrice priceByUnitOfPrice = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0);
                 mappedPrice.setUnitOfPrice(priceByUnitOfPrice.getUnitOfPrice());
@@ -48,7 +48,7 @@ public class PriceMapper {
                         priceByCurrency.setAmount(priceInfo.getAmount());
                         priceByCurrency.setUnitQty(String.valueOf(priceInfo.getUnitQty()));
                         priceByCurrency.setAverageAmount(priceInfo.getAverageAmount());
-                         priceByCurrency.setFoodsLastRetailPrice(priceInfo.getFoodsLastRetailPrice());
+                        priceByCurrency.setFoodsLastRetailPrice(priceInfo.getFoodsLastRetailPrice());
                         priceByCurrencyList.add(priceByCurrency);
                     }
                     mappedPrice.setPriceByCurrency(priceByCurrencyList);
@@ -245,7 +245,8 @@ public class PriceMapper {
                         lastRetailPriceByCurrency.setAverageAmount(priceInfo.getAverageAmount());
                         lastRetailPriceByCurrency.setFoodsLastRetailPrice((priceInfo.getFoodsLastRetailPrice()));
                         lastRetailPriceByCurrency.setLastRetailPrice(lastRetailPrice);
-                        lastRetailPriceByCurrencyList.add(lastRetailPriceByCurrency); }
+                        lastRetailPriceByCurrencyList.add(lastRetailPriceByCurrency);
+                    }
                     mappedPrice.setLastRetailPriceByCurrency(lastRetailPriceByCurrencyList);
                     mappedPrice.setMarkdownIndicator(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).isMarkdownIndicator());
                     mappedPrice.setPromotion(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).getPromotion());

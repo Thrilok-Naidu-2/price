@@ -18,7 +18,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder( {
+@JsonPropertyOrder({
         "productId",
         "assortmentListType",
         "nodeId",
@@ -118,10 +118,12 @@ public class  Price {
     }
 
     public String getFoodsLastRetailPrice() {
-        return foodsLastRetailPrice; }
+        return foodsLastRetailPrice;
+    }
 
     public void setFoodsLastRetailPrice(String foodsLastRetailPrice) {
-        this.foodsLastRetailPrice = foodsLastRetailPrice; }
+        this.foodsLastRetailPrice = foodsLastRetailPrice;
+    }
 
     public void setNodeId(String nodeId) {
         this.nodeId = nodeId;
@@ -194,9 +196,13 @@ public class  Price {
     @Override
     public boolean equals(Object o) {
 
-        if (this == o) return true;
+        if (this == o) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
 
         Price price = (Price) o;
 

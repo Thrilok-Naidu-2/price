@@ -40,9 +40,9 @@ public class DateUtility {
     }
 
     public static boolean dateIsAfterGivenDate(final LocalDate firstDate, final LocalDate secondDate) {
-        logger.info("firstDate  {} secondDate  {}" , firstDate, secondDate);
+        logger.info("firstDate  {} secondDate  {}", firstDate, secondDate);
 
-        logger.info("firstDate.isAfter(secondDate)  {}" , firstDate.isAfter(secondDate) );
+        logger.info("firstDate.isAfter(secondDate)  {}", firstDate.isAfter(secondDate));
         return firstDate.isAfter(secondDate);
     }
 
@@ -60,6 +60,7 @@ public class DateUtility {
 
     /**
      * Historical Range is defined as date in months and years pulled from config in the past from today's date.
+     *
      * @param date date passed for check against history range
      * @param months months history range value
      * @param years years history range value

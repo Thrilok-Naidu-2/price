@@ -2,7 +2,7 @@ package com.marksandspencer.price.exception;
 
 public class PriceRuntimeWebserviceException extends RuntimeException {
 
-    public PriceRuntimeWebserviceException(){
+    public PriceRuntimeWebserviceException() {
 
     }
 

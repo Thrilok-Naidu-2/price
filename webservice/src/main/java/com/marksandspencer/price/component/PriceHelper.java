@@ -91,7 +91,7 @@ public class PriceHelper {
 
     public String getOrganisationIdFromGln(final String nodeId) {
         List<GlnToOrganisationCache> cacheLoaderPriceListToOrganisationCacheList = cacheLoader.getGlnToOrganisationCacheList();
-        List<GlnToOrganisationCache> filteredPriceListToOrganisationCache = cacheLoaderPriceListToOrganisationCacheList.stream().filter(PriceListToOrganisation -> PriceListToOrganisation.getId().equals(nodeId)).collect(Collectors.toList());
+        List<GlnToOrganisationCache> filteredPriceListToOrganisationCache = cacheLoaderPriceListToOrganisationCacheList.stream().filter(priceListToOrganisation -> priceListToOrganisation.getId().equals(nodeId)).collect(Collectors.toList());
         if (filteredPriceListToOrganisationCache.isEmpty()) {
             throw new NoPriceFoundException("No Organisation Found for GLN" + nodeId);
         }
@@ -109,7 +109,7 @@ public class PriceHelper {
 
     public String getOrganisationIdFromPriceList(final String nodeId) {
         List<PriceListToOrganisationCache> cacheLoaderPriceListToOrganisationCacheList = cacheLoader.getPriceListToOrganisationCacheList();
-        List<PriceListToOrganisationCache> filteredPriceListToOrganisationCache = cacheLoaderPriceListToOrganisationCacheList.stream().filter(PriceListToOrganisation -> PriceListToOrganisation.getId().equals(nodeId)).collect(Collectors.toList());
+        List<PriceListToOrganisationCache> filteredPriceListToOrganisationCache = cacheLoaderPriceListToOrganisationCacheList.stream().filter(priceListToOrganisation -> priceListToOrganisation.getId().equals(nodeId)).collect(Collectors.toList());
         if (filteredPriceListToOrganisationCache.isEmpty()) {
             throw new NoPriceFoundException("No Organisation Found for PriceList" + nodeId);
         }
