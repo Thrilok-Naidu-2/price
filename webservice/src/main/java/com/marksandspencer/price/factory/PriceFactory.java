@@ -812,7 +812,8 @@ public class PriceFactory {
         priceListing.add(futurePriceByStartDate2);
 
         final PageImpl<FuturePriceListingByStartDate> pagePriceListings;
-        pagePriceListings = new PageImpl<>(priceListing);
+        Pageable pageable = PageRequest.of(0, 10);
+        pagePriceListings = new PageImpl<>(priceListing,pageable,1);
 
         return pagePriceListings;
     }
