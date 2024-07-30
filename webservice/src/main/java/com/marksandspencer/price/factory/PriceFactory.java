@@ -813,7 +813,7 @@ public class PriceFactory {
 
         final PageImpl<FuturePriceListingByStartDate> pagePriceListings;
         Pageable pageable = PageRequest.of(0, 10);
-        pagePriceListings = new PageImpl<>(priceListing,pageable,1);
+        pagePriceListings = new PageImpl<>(priceListing, pageable, 1);
 
         return pagePriceListings;
     }

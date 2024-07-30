@@ -134,7 +134,8 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
         HttpHeaders customHeader = new HttpHeaders();
         customHeader.setContentType(MediaType.APPLICATION_JSON);
         String errorRef = logError(ex);
-        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), customHeader, status);
+        HttpStatus httpStatus =  HttpStatus.valueOf(status.value());
+        return new ResponseEntity<>(new MessageResponse(httpStatus.getReasonPhrase() + COLON + errorRef), customHeader, status);
     }
 
     @Override
