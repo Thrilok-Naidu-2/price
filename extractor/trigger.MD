@@ -49,3 +49,4 @@
  * Trigger for pr
 * trigger for test pr
 * trigger - sb 2.7.18
+* Trigger - sonar changes
