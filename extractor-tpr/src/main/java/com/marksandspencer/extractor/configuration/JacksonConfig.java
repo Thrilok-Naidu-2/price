@@ -10,11 +10,11 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class JacksonConfig {
 
-	@Bean
-	public ObjectMapper objectMapper() {
-		return JsonMapper.builder()
-				.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-				.configure(MapperFeature.DEFAULT_VIEW_INCLUSION, true)
-				.build();
-	}
+    @Bean
+    public ObjectMapper objectMapper() {
+        return JsonMapper.builder()
+                .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
+                .configure(MapperFeature.DEFAULT_VIEW_INCLUSION, true)
+                .build();
+    }
 }

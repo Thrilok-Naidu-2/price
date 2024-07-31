@@ -4,11 +4,10 @@ public class KafkaException extends RuntimeException {
 
     private String errorCode;
 
-    public KafkaException(){
-
+    public KafkaException() {
     }
 
-    public KafkaException( final String message, String errorCode) {
+    public KafkaException(final String message, String errorCode) {
         super(message);
         this.errorCode = errorCode;
     }

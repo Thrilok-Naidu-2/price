@@ -1,30 +1,33 @@
 package com.marksandspencer.extractor.domain.event;
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.springframework.data.annotation.PersistenceConstructor;
 
 public class Timestamp {
 
-    private long t;
+    @JsonProperty("t")
+    private long time;
 
-    private int i;
+    @JsonProperty("i")
+    private int increment;
 
     @PersistenceConstructor
-    public Timestamp(long t, int i) {
-        this.t = t;
-        this.i = i;
+    public Timestamp(long time, int increment) {
+        this.time = time;
+        this.increment = increment;
     }
 
     private Timestamp() {
-        this.t = 0L;
-        this.i = 0;
+        this.time = 0L;
+        this.increment = 0;
     }
 
     public long getT() {
-        return t;
+        return time;
     }
 
     public int getI() {
-        return i;
+        return increment;
     }
 }

@@ -4,8 +4,8 @@ package com.marksandspencer.extractor.utils;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
-import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
+import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
@@ -22,7 +22,7 @@ public class PriceMessageCreator {
 
     private static final String PRODUCT_ID_2 = "000000000060109378";
 
-    public static Price createBareMinimumPriceMsg( boolean hierarchyWithoutExpectedGln) {
+    public static Price createBareMinimumPriceMsg(boolean hierarchyWithoutExpectedGln) {
         Price priceMsg = new Price();
         priceMsg.setProductId(PRODUCT_ID_1);
         priceMsg.setLastUpdatedNodeId("22");
@@ -68,7 +68,6 @@ public class PriceMessageCreator {
     }
 
     private static List<PriceByUnitOfPrice> createPriceByUnitOfPriceList(PriceEnums.Level level, String promotionId) {
-        List<PriceByUnitOfPrice> priceByUnitOfPrices = new ArrayList<>();
         PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
         priceByUnitOfPrice.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
         priceByUnitOfPrice.setActive(true);
@@ -77,24 +76,24 @@ public class PriceMessageCreator {
         } else if (level.equals(PriceEnums.Level.STORE)) {
             priceByUnitOfPrice.setPriceByCurrency(createPriceByCurrencyForStore(promotionId));
         }
+        List<PriceByUnitOfPrice> priceByUnitOfPrices = new ArrayList<>();
         priceByUnitOfPrices.add(priceByUnitOfPrice);
         return priceByUnitOfPrices;
 
     }
 
     private static List<PriceByCurrency> createPriceByCurrencyForStore(String promotionId) {
-        List<PriceByCurrency> priceByCurrencies = new ArrayList<>();
         PriceByCurrency priceByCurrency = new PriceByCurrency();
         priceByCurrency.setCurrency("EUR");
         priceByCurrency.setVkp0PriceInfoList(new ArrayList<PriceInfo>());
         priceByCurrency.setVka0PriceInfoList(createVka0PriceInfoList(promotionId));
         priceByCurrency.setMergedPriceInfoList(createVka0PriceInfoList(promotionId));
+        List<PriceByCurrency> priceByCurrencies = new ArrayList<>();
         priceByCurrencies.add(priceByCurrency);
         return priceByCurrencies;
     }
 
     private static List<PriceInfo> createVka0PriceInfoList(String promotionId) {
-        List<PriceInfo> vka0PriceInfo = new ArrayList<>();
         PriceInfo priceInfo1 = new PriceInfo();
         priceInfo1.setValidFrom(LocalDate.parse("2017-08-30"));
         priceInfo1.setValidTo(LocalDate.parse("2021-09-24"));
@@ -105,7 +104,7 @@ public class PriceMessageCreator {
         priceInfo1.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKA0);
         priceInfo1.setMarkdownIndicator(false);
         priceInfo1.setUnitQty(1);
-
+        List<PriceInfo> vka0PriceInfo = new ArrayList<>();
         vka0PriceInfo.add(priceInfo1);
         PriceInfo priceInfo2 = new PriceInfo();
         priceInfo2.setValidFrom(LocalDate.parse("2021-09-25"));
@@ -122,19 +121,18 @@ public class PriceMessageCreator {
     }
 
     private static List<PriceByCurrency> createPriceByCurrencyForRetail() {
-        List<PriceByCurrency> priceByCurrencies = new ArrayList<>();
         PriceByCurrency priceByCurrency = new PriceByCurrency();
         priceByCurrency.setCurrency("EUR");
         priceByCurrency.setVkp0PriceInfoList(createVkp0PriceInfoList());
         priceByCurrency.setVka0PriceInfoList(new ArrayList<PriceInfo>());
         priceByCurrency.setMergedPriceInfoList(createVkp0PriceInfoList());
+        List<PriceByCurrency> priceByCurrencies = new ArrayList<>();
         priceByCurrencies.add(priceByCurrency);
         return priceByCurrencies;
 
     }
 
     private static List<PriceInfo> createVkp0PriceInfoList() {
-        List<PriceInfo> vkp0PriceInfo = new ArrayList<>();
         PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(LocalDate.parse("2016-12-30"));
         priceInfo.setValidTo(LocalDate.parse("9999-12-31"));
@@ -144,6 +142,7 @@ public class PriceMessageCreator {
         priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
         priceInfo.setMarkdownIndicator(false);
         priceInfo.setUnitQty(1);
+        List<PriceInfo> vkp0PriceInfo = new ArrayList<>();
         vkp0PriceInfo.add(priceInfo);
         return vkp0PriceInfo;
 
@@ -171,13 +170,13 @@ public class PriceMessageCreator {
 
 
     public static List<GlnToSapSiteCodeCache> createBareMinimumGlnToSapSiteCodeData() {
-        List<GlnToSapSiteCodeCache> glnToSapSiteCodeCaches = new ArrayList<>();
         GlnToSapSiteCodeCache glnToSapSiteCodeCache1 = new GlnToSapSiteCodeCache();
         glnToSapSiteCodeCache1.setId("5012068011848");
         glnToSapSiteCodeCache1.setValue("1184");
         GlnToSapSiteCodeCache glnToSapSiteCodeCache2 = new GlnToSapSiteCodeCache();
         glnToSapSiteCodeCache2.setId("5012068014535");
         glnToSapSiteCodeCache2.setValue("1453");
+        List<GlnToSapSiteCodeCache> glnToSapSiteCodeCaches = new ArrayList<>();
         glnToSapSiteCodeCaches.add(glnToSapSiteCodeCache1);
         glnToSapSiteCodeCaches.add(glnToSapSiteCodeCache2);
         return glnToSapSiteCodeCaches;
@@ -185,19 +184,19 @@ public class PriceMessageCreator {
     }
 
     public static List<GlnToSapSiteCodeCache> createBareMinimumInValidGlnToSapSiteCodeData() {
-        List<GlnToSapSiteCodeCache> glnToSapSiteCodeCaches = new ArrayList<>();
         GlnToSapSiteCodeCache glnToSapSiteCodeCache1 = new GlnToSapSiteCodeCache();
         glnToSapSiteCodeCache1.setId("5012068011855");
         glnToSapSiteCodeCache1.setValue("1186");
         GlnToSapSiteCodeCache glnToSapSiteCodeCache2 = new GlnToSapSiteCodeCache();
         glnToSapSiteCodeCache2.setId("5012068014539");
         glnToSapSiteCodeCache2.setValue("1457");
+        List<GlnToSapSiteCodeCache> glnToSapSiteCodeCaches = new ArrayList<>();
         glnToSapSiteCodeCaches.add(glnToSapSiteCodeCache1);
         glnToSapSiteCodeCaches.add(glnToSapSiteCodeCache2);
         return glnToSapSiteCodeCaches;
     }
 
-    public static Price createBareMinimumPriceMsgWithTwoPriceByCurrency( boolean hierarchyWithoutExpectedGln) {
+    public static Price createBareMinimumPriceMsgWithTwoPriceByCurrency(boolean hierarchyWithoutExpectedGln) {
         Price priceMsg = new Price();
         priceMsg.setProductId(PRODUCT_ID_2);
         priceMsg.setLastUpdatedNodeId("23");
@@ -233,7 +232,6 @@ public class PriceMessageCreator {
     }
 
     private static List<PriceByUnitOfPrice> createPriceByUnitOfPriceListWithTwoPriceByCurrency(PriceEnums.Level level, String promotionId) {
-        List<PriceByUnitOfPrice> priceByUnitOfPrices = new ArrayList<>();
         PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
         priceByUnitOfPrice.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
         priceByUnitOfPrice.setActive(true);
@@ -242,18 +240,19 @@ public class PriceMessageCreator {
         } else if (level.equals(PriceEnums.Level.STORE)) {
             priceByUnitOfPrice.setPriceByCurrency(createPriceByCurrencyForStoreTwoPriceByCurrency(promotionId));
         }
+        List<PriceByUnitOfPrice> priceByUnitOfPrices = new ArrayList<>();
         priceByUnitOfPrices.add(priceByUnitOfPrice);
         return priceByUnitOfPrices;
 
     }
 
     private static List<PriceByCurrency> createPriceByCurrencyForStoreTwoPriceByCurrency(String promotionId) {
-        List<PriceByCurrency> priceByCurrencies = new ArrayList<>();
         PriceByCurrency priceByCurrency1 = new PriceByCurrency();
         priceByCurrency1.setCurrency("EUR");
         priceByCurrency1.setVkp0PriceInfoList(new ArrayList<PriceInfo>());
         priceByCurrency1.setVka0PriceInfoList(createVka0PriceInfoListTwoPriceByCurrency(promotionId));
         priceByCurrency1.setMergedPriceInfoList(createVka0PriceInfoListTwoPriceByCurrency(promotionId));
+        List<PriceByCurrency> priceByCurrencies = new ArrayList<>();
         priceByCurrencies.add(priceByCurrency1);
 
         PriceByCurrency priceByCurrency2 = new PriceByCurrency();
@@ -266,7 +265,6 @@ public class PriceMessageCreator {
     }
 
     private static List<PriceInfo> createVka0PriceInfoListTwoPriceByCurrency(String promotionId) {
-        List<PriceInfo> vka0PriceInfo = new ArrayList<>();
         PriceInfo priceInfo1 = new PriceInfo();
         priceInfo1.setValidFrom(LocalDate.parse("2017-08-30"));
         priceInfo1.setValidTo(LocalDate.parse("2021-09-24"));
@@ -277,7 +275,7 @@ public class PriceMessageCreator {
         priceInfo1.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKA0);
         priceInfo1.setMarkdownIndicator(false);
         priceInfo1.setUnitQty(1);
-
+        List<PriceInfo> vka0PriceInfo = new ArrayList<>();
         vka0PriceInfo.add(priceInfo1);
         PriceInfo priceInfo2 = new PriceInfo();
         priceInfo2.setValidFrom(LocalDate.parse("2021-09-25"));
