@@ -1,15 +1,14 @@
 package com.marksandspencer.extractor;
 
 
-import com.marksandspencer.extractor.exception.PriceExtractorException;
-import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.PriceReconciliationData;
+import com.marksandspencer.extractor.exception.PriceExtractorException;
 import com.marksandspencer.extractor.factory.PriceReconciliationDataFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceDataIntegrityRepository;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
-
 import org.json.simple.parser.ParseException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -30,7 +29,6 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
-
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;

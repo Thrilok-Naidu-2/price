@@ -27,7 +27,7 @@ pluginManagement {
 include 'extractor-tpr'
 //include 'extractor-data-integrity'
 //include 'extractor-average-price-event'
-//include 'extractor-reconciliation'
+include 'extractor-reconciliation'
 include 'webservice'
 //include 'stackTest'
 rootProject.name = 'price-service'

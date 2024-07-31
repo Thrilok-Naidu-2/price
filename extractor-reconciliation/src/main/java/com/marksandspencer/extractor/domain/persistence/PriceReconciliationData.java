@@ -102,8 +102,12 @@ public class PriceReconciliationData {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         PriceReconciliationData priceReconciliationData = (PriceReconciliationData) o;
         return new EqualsBuilder()
                 .append(idocNumber, priceReconciliationData.idocNumber)

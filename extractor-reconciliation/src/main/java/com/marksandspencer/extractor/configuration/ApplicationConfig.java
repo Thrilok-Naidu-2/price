@@ -39,18 +39,18 @@ public class ApplicationConfig {
 
     @Bean
     public XStream genericPriceMessage() {
-        XStream xStream = XStreamFactory.buildXStream(GenericPriceMessage.class);
-        xStream.addPermission(NoTypePermission.NONE); //forbid everything
-        xStream.allowTypes(new Class[] {GenericPriceMessage.class, GenericPriceMessage.AssortmentList.class});
-        return xStream;
+        XStream xstream = XStreamFactory.buildXStream(GenericPriceMessage.class);
+        xstream.addPermission(NoTypePermission.NONE); //forbid everything
+        xstream.allowTypes(new Class[] {GenericPriceMessage.class, GenericPriceMessage.AssortmentList.class});
+        return xstream;
     }
 
     @Bean
     public XStream i0165Message() {
-        XStream xStream = XStreamFactory.buildXStream(I0165Message.class);
-        xStream.addPermission(NoTypePermission.NONE); //forbid everything
-        xStream.allowTypes(new Class[] {I0165Message.class, I0165Message.Article.class});
-        return xStream;
+        XStream xstream = XStreamFactory.buildXStream(I0165Message.class);
+        xstream.addPermission(NoTypePermission.NONE); //forbid everything
+        xstream.allowTypes(new Class[] {I0165Message.class, I0165Message.Article.class});
+        return xstream;
     }
 
 }

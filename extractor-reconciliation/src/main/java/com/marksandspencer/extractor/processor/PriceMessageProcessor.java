@@ -56,13 +56,13 @@ public class PriceMessageProcessor {
     }
 
     public PriceMessage getMessage(final ConsumerRecord<?, ?> priceRecord) {
-        PriceMessage message = null;
         MDC.put("transactionId", UUID.randomUUID().toString());
         MDC.put("offset", Objects.toString(Long.valueOf(priceRecord.offset())));
         MDC.put("topic", priceRecord.topic());
 
         logger.info("Reading message from Kafka");
         final String xmlMessage = (String) priceRecord.value();
+        PriceMessage message = null;
         message = unmarshaller.unmarshal(xmlMessage, priceRecord.topic());
         logger.info("Message successfully read from Kafka");
 
@@ -77,9 +77,9 @@ public class PriceMessageProcessor {
             MDC.put("messageId", messageId);
             logger.info("Parsing message");
         }
-        String iDocNumber = message.getIdocNumber() ;
-        if (null != iDocNumber && ! iDocNumber.isEmpty()) {
-            MDC.put("iDocNumber", iDocNumber);
+        String idocNumber = message.getIdocNumber();
+        if (null != idocNumber && ! idocNumber.isEmpty()) {
+            MDC.put("iDocNumber", idocNumber);
         } else {
             logger.warn("Parsing message. No IDoc number found");
         }

@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.exception;
 
 public class PriceRuntimeExtractorException extends RuntimeException {
 
-    public PriceRuntimeExtractorException(){
+    public PriceRuntimeExtractorException() {
 
     }
 
