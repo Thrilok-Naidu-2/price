@@ -7,27 +7,27 @@ import org.springframework.data.annotation.PersistenceConstructor;
 public class Timestamp {
 
     @JsonProperty("t")
-    private long time;
+    private long t;
 
     @JsonProperty("i")
-    private int increment;
+    private int i;
 
     @PersistenceConstructor
-    public Timestamp(long time, int increment) {
-        this.time = time;
-        this.increment = increment;
+    public Timestamp(long t, int i) {
+        this.t = t;
+        this.i = i;
     }
 
     private Timestamp() {
-        this.time = 0L;
-        this.increment = 0;
+        this.t = 0L;
+        this.i = 0;
     }
 
     public long getT() {
-        return time;
+        return t;
     }
 
     public int getI() {
-        return increment;
+        return i;
     }
 }
