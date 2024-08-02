@@ -87,26 +87,26 @@ public class PriceFactory {
         return priceHierarchy;
     }
 
-    private static List<PriceByUnitOfPrice> createPriceByUnitOfPrice(String currency, String Idoc) {
-        List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
+    private static List<PriceByUnitOfPrice> createPriceByUnitOfPrice(String currency, String idoc) {
         PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
         priceByUnitOfPrice.setActive(true);
         priceByUnitOfPrice.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
-        priceByUnitOfPrice.setPriceByCurrency(createPriceByCurrencyList(currency, Idoc));
+        priceByUnitOfPrice.setPriceByCurrency(createPriceByCurrencyList(currency, idoc));
+        List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
         priceByUnitOfPriceList.add(priceByUnitOfPrice);
         return priceByUnitOfPriceList;
     }
 
 
-    private static List<PriceByCurrency> createPriceByCurrencyList(String currency, String Idoc) {
+    private static List<PriceByCurrency> createPriceByCurrencyList(String currency, String idoc) {
         final PriceByCurrency priceByCurrency = new PriceByCurrency();
-        priceByCurrency.setPriceInfoList(Arrays.asList(createMergedPriceInfoList(Idoc)));
+        priceByCurrency.setPriceInfoList(Arrays.asList(createMergedPriceInfoList(idoc)));
         priceByCurrency.setCurrency(currency);
         return Arrays.asList(priceByCurrency);
     }
 
 
-    private static PriceInfo createMergedPriceInfoList(String Idoc) {
+    private static PriceInfo createMergedPriceInfoList(String idoc) {
         //Setting up the generic values for these fields irrespective of the actual test input as we don't assert these filed values
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("1000");
@@ -116,14 +116,14 @@ public class PriceFactory {
         priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
         priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
         priceInfo.setMarkdownIndicator(false);
-        priceInfo.setReconciliationData(createReconciliationData(Idoc));
+        priceInfo.setReconciliationData(createReconciliationData(idoc));
         return priceInfo;
     }
 
-    private static ReconciliationData createReconciliationData(String Idoc) {
+    private static ReconciliationData createReconciliationData(String idoc) {
         //Except Idoc Setting up the generic values for LastUpdated and MessageId irrespective of the actual test input as we don't assert these filed values
         final ReconciliationData reconciliationData = new ReconciliationData();
-        reconciliationData.setIdocNumber(Idoc);
+        reconciliationData.setIdocNumber(idoc);
         reconciliationData.setLastUpdated(createdTS);
         reconciliationData.setMessageId(MESSAGE_ID);
         return reconciliationData;

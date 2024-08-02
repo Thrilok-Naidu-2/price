@@ -3,8 +3,8 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.PriceEnums;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
-import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.factory.PriceFactory;
+import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.jupiter.api.Test;
 

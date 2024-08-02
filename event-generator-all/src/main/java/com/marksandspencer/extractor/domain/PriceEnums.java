@@ -67,7 +67,8 @@ public class PriceEnums {
         }
 
         Level(final String value) {
-            this.value = value;        }
+            this.value = value;
+        }
 
         @JsonCreator
         public static Level fromValue(final String value) {

@@ -2,18 +2,16 @@ package com.marksandspencer.extractor.factory;
 
 
 import com.marksandspencer.extractor.domain.PriceEnums;
-import com.marksandspencer.extractor.domain.kafka.ReconciliationData;
-import com.marksandspencer.extractor.domain.kafka.PriceInfo;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.kafka.Price;
 import com.marksandspencer.extractor.domain.kafka.PriceByCurrency;
 import com.marksandspencer.extractor.domain.kafka.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.kafka.PriceHierarchy;
+import com.marksandspencer.extractor.domain.kafka.PriceInfo;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
-
+import com.marksandspencer.extractor.domain.kafka.ReconciliationData;
 import com.marksandspencer.utils.datetime.InstantUtils;
 import org.bson.Document;
-
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -173,7 +171,6 @@ public class PriceFactory {
         priceHierarchy.setLastUpdated(InstantUtils.fromIsoDateTime(lastUpdated));
         priceHierarchy.setLevel(level);
         priceHierarchy.setNodeId(nodeId);
-        List<PriceByUnitOfPrice> priceByUnitOfPrices = new ArrayList<>();
         PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
         priceByUnitOfPrice.setActive(true);
         priceByUnitOfPrice.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
@@ -181,6 +178,7 @@ public class PriceFactory {
 
 
         priceByUnitOfPrice.setPriceByCurrency(priceByCurrencies);
+        List<PriceByUnitOfPrice> priceByUnitOfPrices = new ArrayList<>();
         priceByUnitOfPrices.add(priceByUnitOfPrice);
         priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPrices);
         return priceHierarchy;

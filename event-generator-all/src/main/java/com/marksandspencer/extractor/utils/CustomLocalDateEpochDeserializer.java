@@ -7,15 +7,14 @@ import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.JsonNode;
 
 import java.io.IOException;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
-import java.time.Instant;
 
 
 public class CustomLocalDateEpochDeserializer extends JsonDeserializer<LocalDate> {
     public CustomLocalDateEpochDeserializer() {
-        /** constructor
-         **/
+
     }
 
     public LocalDate deserialize(JsonParser p, DeserializationContext ctxt) throws IOException, JsonProcessingException {

@@ -16,7 +16,7 @@ import java.util.List;
         "nodeId",
         "sapSiteCode",
         "priceByCurrency"
-		})
+        })
 public class PriceHierarchy {
 
     @JsonProperty
@@ -75,9 +75,13 @@ public class PriceHierarchy {
 
     @Override
     public boolean equals(final Object o) {
-        if (this == o) return true;
+        if (this == o) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
 
         final PriceHierarchy price = (PriceHierarchy) o;
 
