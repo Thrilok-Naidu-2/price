@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.domain.kafka;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
@@ -85,7 +84,6 @@ public class PriceInfo {
     private String tprDescription;
 
     @JsonProperty
-    @JsonIgnore
     private ReconciliationData reconciliationData;
 
     public LocalDate getValidFrom() {
@@ -216,7 +214,6 @@ public class PriceInfo {
         this.tprDescription = tprDescription;
     }
 
-    @JsonIgnore
     public ReconciliationData getReconciliationData() {
         return reconciliationData;
     }

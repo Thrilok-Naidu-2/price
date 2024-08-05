@@ -10,7 +10,6 @@ import java.util.List;
 
 public class PriceByUnitOfPrice {
 
-    @JsonIgnore
     @JsonProperty
     private Boolean active;
 

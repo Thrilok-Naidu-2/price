@@ -1,7 +1,5 @@
 package com.marksandspencer.extractor.domain.kafka;
 
-
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.marksandspencer.extractor.domain.PriceEnums;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -19,11 +17,9 @@ public class PriceHierarchy {
     private String nodeId;
 
     @JsonProperty
-    @JsonIgnore
     private Instant lastUpdated;
 
     @JsonProperty
-    @JsonIgnore
     private Instant lastUpdatedEs;
 
     @JsonProperty
