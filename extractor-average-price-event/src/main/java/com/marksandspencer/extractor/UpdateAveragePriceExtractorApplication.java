@@ -12,7 +12,7 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 @EnableMongoAuditing
 public class UpdateAveragePriceExtractorApplication {
 
-	public static void main(final String[] args) {
-		SpringApplication.run(UpdateAveragePriceExtractorApplication.class, args);
-	}
+    public static void main(final String[] args) {
+        SpringApplication.run(UpdateAveragePriceExtractorApplication.class, args);
+    }
 }

@@ -26,6 +26,7 @@ dependencies {
     implementation "com.marksandspencer:common-utils:3.3.2"
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation 'com.fasterxml.jackson.core:jackson-annotations:2.17.2'
+    implementation "io.prometheus:simpleclient:0.16.0"
     runtimeOnly "org.aspectj:aspectjweaver:1.9.22.1"
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 

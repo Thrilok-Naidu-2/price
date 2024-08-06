@@ -13,94 +13,98 @@ import static java.util.Arrays.stream;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-		"labelType"
-		})
+        "labelType"
+        })
 public class AdminPrice {
 
-	@JsonProperty(defaultValue = "")
-	@Field(value = "labelType")
-	private String labelType;
+    @JsonProperty(defaultValue = "")
+    @Field(value = "labelType")
+    private String labelType;
 
 
-	public Instant getLastUpdatedTimeStamp() {
-		return lastUpdatedTimeStamp;
-	}
+    public Instant getLastUpdatedTimeStamp() {
+        return lastUpdatedTimeStamp;
+    }
 
-	public void setLastUpdatedTimeStamp(Instant lastUpdatedTimeStamp) {
-		this.lastUpdatedTimeStamp = lastUpdatedTimeStamp;
-	}
+    public void setLastUpdatedTimeStamp(Instant lastUpdatedTimeStamp) {
+        this.lastUpdatedTimeStamp = lastUpdatedTimeStamp;
+    }
 
-	@JsonProperty
-	private Instant lastUpdatedTimeStamp;
+    @JsonProperty
+    private Instant lastUpdatedTimeStamp;
 
-	public String getLabelType() {
-		return labelType;
-	}
+    public String getLabelType() {
+        return labelType;
+    }
 
-	public void setLabelType(final String labelType) {
-		if (labelTypeIsValid(labelType)) {
-			this.labelType = labelType;
-		}
-	}
+    public void setLabelType(final String labelType) {
+        if (labelTypeIsValid(labelType)) {
+            this.labelType = labelType;
+        }
+    }
 
-	private boolean labelTypeIsValid(final String labelType) {
-		LabelType.fromValue(labelType);
-		return true;
-	}
+    private boolean labelTypeIsValid(final String labelType) {
+        LabelType.fromValue(labelType);
+        return true;
+    }
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) return true;
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) {
+            return true;
+        }
 
-		if (o == null || getClass() != o.getClass()) return false;
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
 
-		final AdminPrice adminPrice = (AdminPrice) o;
+        final AdminPrice adminPrice = (AdminPrice) o;
 
-		return new EqualsBuilder()
-				.append(labelType, adminPrice.labelType)
-				.isEquals();
-	}
+        return new EqualsBuilder()
+                .append(labelType, adminPrice.labelType)
+                .isEquals();
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(labelType)
-				.toHashCode();
-	}
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(labelType)
+                .toHashCode();
+    }
 
-	@Override
-	public String toString() {
-		return "adminProduct{"
-				+ "labelType=" + labelType
-				+ "}";
-	}
+    @Override
+    public String toString() {
+        return "adminProduct{"
+                + "labelType=" + labelType
+                + "}";
+    }
 
-	public enum LabelType {
-		J("J"),
-		N("N"),
-		EMPTY("");
+    public enum LabelType {
+        J("J"),
+        N("N"),
+        EMPTY("");
 
-		private final String value;
+        private final String value;
 
-		LabelType(final String value) {
-			this.value = value;
-		}
+        LabelType(final String value) {
+            this.value = value;
+        }
 
-		public String getValue() {
-			return value;
-		}
+        public String getValue() {
+            return value;
+        }
 
-		@Override
-		public String toString() {
-			return this.value;
-		}
+        @Override
+        public String toString() {
+            return this.value;
+        }
 
-		public static LabelType fromValue(final String value) {
-			return stream(LabelType.values()).filter(type -> type.getValue().equals(value)).findFirst().orElse(null);
-		}
+        public static LabelType fromValue(final String value) {
+            return stream(LabelType.values()).filter(type -> type.getValue().equals(value)).findFirst().orElse(null);
+        }
 
-		public static boolean isValid(final String value) {
-			return fromValue(value) != null;
-		}
-	}
+        public static boolean isValid(final String value) {
+            return fromValue(value) != null;
+        }
+    }
 }
