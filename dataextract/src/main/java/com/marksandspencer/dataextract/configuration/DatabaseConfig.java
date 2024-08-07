@@ -5,14 +5,14 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import javax.annotation.PostConstruct;
 import java.util.HashMap;
 import java.util.Map;
+import javax.annotation.PostConstruct;
 
+import static com.marksandspencer.dataextract.domain.PriceEnums.Group.COSTPRICE;
 import static com.marksandspencer.dataextract.domain.PriceEnums.Group.MINIMUM_SELLING_PRICE;
 import static com.marksandspencer.dataextract.domain.PriceEnums.Group.RETAIL;
 import static com.marksandspencer.dataextract.domain.PriceEnums.Group.WHOLESALE;
-import static com.marksandspencer.dataextract.domain.PriceEnums.Group.COSTPRICE;
 
 @Configuration
 public class DatabaseConfig {

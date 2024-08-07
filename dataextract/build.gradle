@@ -20,20 +20,26 @@ jar {
 
 dependencies {
 
+    implementation "ch.qos.logback:logback-access:1.4.14"
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "org.springframework.boot:spring-boot-starter-web"
-    implementation "com.marksandspencer:common-utils:2.7.18"
+    implementation "com.marksandspencer:common-utils:3.3.2"
+    implementation "io.prometheus:simpleclient:0.16.0"
 
     implementation "com.marksandspencer:blob-framework:1.0.8"
     implementation "ch.qos.logback:logback-access"
 
-    implementation "commons-io:commons-io:2.5"
-    testImplementation "joda-time:joda-time:2.12.5"
+    implementation "commons-io:commons-io:2.16.1"
+    testImplementation "joda-time:joda-time:2.12.7"
 
+    integrationTestImplementation "org.skyscreamer:jsonassert:1.5.0"
     integrationTestImplementation "io.rest-assured:json-schema-validator"
     integrationTestImplementation "io.rest-assured:rest-assured"
-    integrationTestImplementation "com.marksandspencer:common-test-utils:2.7.18"
-    integrationTestImplementation "org.json:json:20210307"
+    integrationTestImplementation ("com.marksandspencer:common-test-utils:3.3.2") {
+        exclude group: 'io.confluent.ksql', module: 'ksqldb-api-client'
+        exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
+    }
+    integrationTestImplementation "org.json:json:20240303"
 
 }
 
@@ -42,6 +48,9 @@ bootJar {
 }
 
 integrationTest {
+    onlyIf {
+        gradle.startParameter.taskNames.contains('integrationTest')
+    }
     systemProperties = System.properties
     useJUnitPlatform()
     checkstyleIntegrationTest.enabled = true

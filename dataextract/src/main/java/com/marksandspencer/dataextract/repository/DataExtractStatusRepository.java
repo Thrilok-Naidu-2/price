@@ -12,5 +12,5 @@ public interface DataExtractStatusRepository extends MongoRepository<DataExtract
 
     DataExtractStatus findByExtractNameAndExtractStatus(String extractName, ExtractStatus extractStatus);
 
-    DataExtractStatus findByExtractNameAndExtractUrl(String extractName , String extractUrl);
+    DataExtractStatus findByExtractNameAndExtractUrl(String extractName, String extractUrl);
 }

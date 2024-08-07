@@ -49,14 +49,14 @@ public class ParallelPriceQueryHelperTest {
     public void testQueryForRetailMergedPricePriceListIdAndStoreId() {
         String actualQuery = whenPriceListIdAndStoreIdQueryMethodInvoked();
         String expectedQuery = QueryFactory.getQueryForPriceListIdAndStoreId(priceListIdWithQuotes);
-        thenAsserDbQueryIsAsExpected(expectedQuery , actualQuery);
+        thenAsserDbQueryIsAsExpected(expectedQuery, actualQuery);
     }
 
     @Test
     public void testQueryForCostPrice() {
         String actualQuery = whenCostPriceMethodInvoked();
         String expectedQuery = QueryFactory.getCostPriceQuery();
-        thenAsserDbQueryIsAsExpected(expectedQuery , actualQuery);
+        thenAsserDbQueryIsAsExpected(expectedQuery, actualQuery);
     }
 
     private void thenAsserDbQueryIsAsExpected(String expectedQuery, String actualQuery) {

@@ -109,8 +109,8 @@ public class DataExtractHelperTest {
     @BeforeEach
     public void setUp() {
         priceRequest = new PriceRequest();
-        dataextractEnvironmentVariables = new HashMap<String , String>();
-        dataExtractStatus = new DataExtractStatus("parallelPriceList" , null , null  , null, null, transactionId);
+        dataextractEnvironmentVariables = new HashMap<String, String>();
+        dataExtractStatus = new DataExtractStatus("parallelPriceList", null, null, null, null, transactionId);
         setUpCollections();
     }
 
@@ -141,7 +141,7 @@ public class DataExtractHelperTest {
     }
 
     private void givenEnvironmentVariables() {
-        ReflectionTestUtils.setField(dataExtractHelper , "collections" , collections );
+        ReflectionTestUtils.setField(dataExtractHelper, "collections", collections);
     }
 
     private void whenPopulateAciVariables(PriceRequest priceRequest) {
@@ -170,12 +170,12 @@ public class DataExtractHelperTest {
         when(kafkaConfig.getConcurrency()).thenReturn(concurrency);
         when(kafkaConfig.getEventsTopic()).thenReturn(eventsTopic);
 
-        dataextractEnvironmentVariables = dataExtractHelper.populateDataExtractEnvironmentVariables(priceRequest , "1001", "x-transaction-id", transactionId);
+        dataextractEnvironmentVariables = dataExtractHelper.populateDataExtractEnvironmentVariables(priceRequest, "1001", "x-transaction-id", transactionId);
     }
 
 
 
-    private void thenAssertIfVariablesAreCorrectlyPopulated(Map<String , String> map) {
+    private void thenAssertIfVariablesAreCorrectlyPopulated(Map<String, String> map) {
         assertThat(map, IsMapContaining.hasEntry("username", dbUsername));
         assertThat(map, IsMapContaining.hasEntry("password", dbPassword));
         assertThat(map, IsMapContaining.hasEntry("database", dbName));
