@@ -67,8 +67,12 @@ public class FilteredPriceEvent {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         FilteredPriceEvent priceReconciliationData = (FilteredPriceEvent) o;
         return new EqualsBuilder()
                 .append(idocNumber, priceReconciliationData.idocNumber)

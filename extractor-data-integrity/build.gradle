@@ -31,21 +31,21 @@ dependencies {
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "org.springframework.kafka:spring-kafka"
     implementation "com.google.code.gson:gson"
-    implementation "com.google.guava:guava:31.1-jre"
-    implementation "com.marksandspencer:common-utils:2.7.18"
-    implementation "com.thoughtworks.xstream:xstream:1.4.20"
+    implementation "com.google.guava:guava:33.2.1-jre"
+    implementation "com.marksandspencer:common-utils:3.3.2"
+    implementation "io.prometheus:simpleclient:0.16.0"
 
-    implementation ("io.confluent.ksql:ksqldb-api-client:7.2.5") {
+    implementation ("io.confluent.ksql:ksqldb-api-client:7.7.0") {
         exclude group: "org.slf4j", module: "slf4j-api"
         exclude group: "org.slf4j", module: "slf4j-log4j12" }
-    implementation ("io.confluent.ksql:ksqldb-udf:7.2.5") {
+    implementation ("io.confluent.ksql:ksqldb-udf:7.7.0") {
         exclude group: "org.slf4j", module: "slf4j-api"
         exclude group: "org.slf4j", module: "slf4j-log4j12" }
 
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
     integrationTestImplementation "org.springframework.kafka:spring-kafka-test"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.18"
-    integrationTestImplementation "com.marksandspencer:common-test-utils:2.7.18"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:3.3.2"
+    integrationTestImplementation "com.marksandspencer:common-test-utils:3.3.2"
 }
 
 bootJar {

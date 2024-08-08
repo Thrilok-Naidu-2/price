@@ -131,12 +131,9 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
     }
 
     private void reconcileIDocDetails(final I0882Message.MdInterface mdInterface, Instant startTime, Instant endTime, DataIntegrityResult dataIntegrityResult) {
-        Map<String, String> idocNumberPerSiteInSapMap = new HashMap<>();
-        Map<String, String> idocNumberPerNodeIdInMongoMap = new HashMap<>();
         List<String> idocsListFromMongo = new ArrayList<>();
         List<FilteredEventsQueryResultSet> missingRetailPriceEvents = new ArrayList<>();
-        var wrapper = new Object()
-        {
+        var wrapper = new Object() {
             long actualEventCount = 0;
             long countOfFoodsUpdate = 0;
             long countOfCandHUpdate = 0;
@@ -159,17 +156,17 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
             }
         }
         Map<String, List<Assortment>> filteredEventIdocs = new HashMap<>();
-        logger.info("filteredeventsQueryResultSetList size: {}" , filteredeventsQueryResultSetList.size());
+        logger.info("filteredeventsQueryResultSetList size: {}", filteredeventsQueryResultSetList.size());
         if (!filteredeventsQueryResultSetList.isEmpty()) {
             filteredEventIdocs = filteredeventsQueryResultSetList.stream().collect(Collectors.toMap(FilteredPriceEvent::getIdocNumber, FilteredPriceEvent::getAssortmentList));
-            logger.info("filteredEventIdocs size: {}" , filteredEventIdocs.size());
+            logger.info("filteredEventIdocs size: {}", filteredEventIdocs.size());
         }
 
         if (shouldEnableEventStreamRecon && interfaceFiltersForEvents.contains(mdInterface.getInterfaceName())) {
             if (!CollectionUtils.isEmpty(priceQueryResultSetListRecon)) {
-                logger.info("shouldEnableEventStreamRecon- priceQueryResultSetListRecon size: {}" , priceQueryResultSetListRecon.size());
+                logger.info("shouldEnableEventStreamRecon- priceQueryResultSetListRecon size: {}", priceQueryResultSetListRecon.size());
                 Map<String, List<Assortment>> finalFilteredEventIdocs = filteredEventIdocs;
-                logger.info("finalFilteredEventIdocs size:{}" , finalFilteredEventIdocs.size());
+                logger.info("finalFilteredEventIdocs size:{}", finalFilteredEventIdocs.size());
                 Map<String, List<String>> streamDataMap = priceFullDocEventPullQuery.getRetailPriceFullDocEvents(mdInterface.getInterfaceName());
                 priceQueryResultSetListRecon.stream().forEach(eventCandidate -> {
 
@@ -178,12 +175,12 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                     List<String> productIdsOfTypeCandH = new ArrayList<>();
                     List<String> productIdsOfTypeFoods = new ArrayList<>();
                     List<String> productIdsOfTypeOutlet = new ArrayList<>();
-                    /**
-                     * Since we are converting the data fetched from our recon collection to PriceQueryResultSet
-                     * we are getting the index of the productId at a given point and for the given index we fetch
-                     * the data from the assortmentListType in this way can segregate the productId's for their corresponding
-                     * assortmentListType
-                     **/
+
+                    //Since we are converting the data fetched from our recon collection to PriceQueryResultSet
+                    //we are getting the index of the productId at a given point and for the given index we fetch
+                    //the data from the assortmentListType in this way can segregate the productId's for their corresponding
+                    //assortmentListType
+
                     eventCandidate.getProductId().forEach(productId -> {
                         PriceEnums.AssortmentListType assortmentListType = eventCandidate.getAssortmentListType().get(eventCandidate.getProductId().indexOf(productId));
                         if (PriceEnums.AssortmentListType.ClothingAndHome.equals(assortmentListType)) {
@@ -198,11 +195,11 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                     List<String> filteredProducts = new ArrayList<>();
                     List<Assortment> filteredAssortmentList = finalFilteredEventIdocs.get(eventCandidate.getIdocNumber());
                     if (!CollectionUtils.isEmpty(filteredAssortmentList)) {
-                        logger.debug("filteredAssortmentList size for the price idoc:{}" , filteredAssortmentList.size());
+                        logger.debug("filteredAssortmentList size for the price idoc:{}", filteredAssortmentList.size());
                         filteredProducts = filteredAssortmentList.stream()
                                 .map(Assortment::getArticleNo).collect(Collectors.toList());
                     }
-                    logger.debug("filteredProducts for the price idoc:{}" , filteredProducts);
+                    logger.debug("filteredProducts for the price idoc:{}", filteredProducts);
                     List<String> missingEventProductIds = new ArrayList<>(eventCandidate.getProductId());
                     missingEventProductIds.removeAll(filteredProducts);
 
@@ -229,26 +226,26 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                                 wrapper.countOfOutletUpdate += (productIdsOfTypeOutlet.size() - differences.size());
                             }
                         }
-                        logger.debug("missingEventProductIds for the price idoc:{}" , missingEventProductIds);
+                        logger.debug("missingEventProductIds for the price idoc:{}", missingEventProductIds);
 
                         if (!CollectionUtils.isEmpty(missingEventProductIds)) {
                             wrapper.actualEventCount += expectedEventCount - missingEventProductIds.size();
                             missingRetailPriceEvents.addAll(getMissingEventInfo(eventCandidate, missingEventProductIds));
                         } else {
-                            wrapper.actualEventCount += expectedEventCount ;
+                            wrapper.actualEventCount += expectedEventCount;
                         }
 
                     }
                     MDC.remove(PRICE_IDOC);
                 });
             }
-            logger.info("missingRetailPriceEvents size: {}" , missingRetailPriceEvents.size());
+            logger.info("missingRetailPriceEvents size: {}", missingRetailPriceEvents.size());
         }
 
         List<String> missingIdocsInMongo = new ArrayList<>(idocsListFromSap);
-        logger.info("missingIdocsInMongo {}" , missingIdocsInMongo.size());
+        logger.info("missingIdocsInMongo {}", missingIdocsInMongo.size());
         missingIdocsInMongo.removeAll(idocsListFromMongo);
-        logger.info("missingIdocsInMongo : {}" , missingIdocsInMongo.size());
+        logger.info("missingIdocsInMongo : {}", missingIdocsInMongo.size());
         dataIntegrityResult.setiDocCountInMongo(idocsListFromMongo.size());
         dataIntegrityResult.setiDocCountInSap(DataReconciliationHelper.getLongForString(mdInterface.getIdocCount()));
         if (mdInterface.getMdPriceStatusList() != null) {
@@ -258,14 +255,16 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
             dataIntegrityResult.setConditionTypeInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getConditionType()).distinct().collect(Collectors.toList()));
             dataIntegrityResult.setUomInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getUom()).distinct().collect(Collectors.toList()));
         } else {
-            logger.warn("Z1MD_PRICE_STATS : missing in the manifest file with CorrelationId - {}" , MDC.get("correlationid"));
+            logger.warn("Z1MD_PRICE_STATS : missing in the manifest file with CorrelationId - {}", MDC.get("correlationid"));
         }
         MDC.remove("correlationid");
         dataIntegrityResult.setPrcDircCountInSap(DataReconciliationHelper.getLongForString(mdInterface.getPriceDirectCount()));
         dataIntegrityResult.setPriceModifiedCountInSap(DataReconciliationHelper.getLongForString(mdInterface.getPriceModifiedCount()));
         dataIntegrityResult.setMissingIdocsInEs(missingIdocsInMongo);
-        logger.info("dataIntegrityResult.getMissingIdocsInEs() {}" , dataIntegrityResult.getMissingIdocsInEs());
+        logger.info("dataIntegrityResult.getMissingIdocsInEs() {}", dataIntegrityResult.getMissingIdocsInEs());
         dataIntegrityResult.setAdditionalIDocsInMongo(Arrays.asList("0"));
+        Map<String, String> idocNumberPerSiteInSapMap = new HashMap<>();
+        Map<String, String> idocNumberPerNodeIdInMongoMap = new HashMap<>();
         dataIntegrityResult.setiDocNumberPerSiteInSap(sortByValue(idocNumberPerSiteInSapMap));
         priceQueryResultSetListRecon.stream().forEach(result -> putDataIniDocNumberPerSiteNumInMongoMap(result, idocNumberPerNodeIdInMongoMap));
         dataIntegrityResult.setiDocNumberPerNodeIdInMongo(sortByValue(idocNumberPerNodeIdInMongoMap));
@@ -285,8 +284,8 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
             missingEvent.setNodeId(eventCandidate.getNodeId().get(0));
             missingEvent.setLastUpdated(DateUtils.parseLocalDateToInstant(eventCandidate.getLastUpdated()));
             return missingEvent; }).collect(Collectors.toList());
-        logger.debug("eventCandidate idoc: {}" , eventCandidate.getIdocNumber());
-        logger.debug("getMissingEventInfo size: {}" , missingEvents.size());
+        logger.debug("eventCandidate idoc: {}", eventCandidate.getIdocNumber());
+        logger.debug("getMissingEventInfo size: {}", missingEvents.size());
         return missingEvents;
     }
 
@@ -298,22 +297,22 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         return sortedMap;
     }
 
-    private void groupByUom(String k, Map<String, String> iDocUomMap, Map<String, Map<String, Integer>> iDocCountPerUomPerSiteInMongoMap) {
-        Map<String, Integer> iDocCountPerUom = new HashMap<>();
-        for (String uom : iDocUomMap.values()) {
-            if (iDocCountPerUom.containsKey(uom)) {
-                iDocCountPerUom.put(uom, iDocCountPerUom.get(uom) + 1);
+    private void groupByUom(String k, Map<String, String> idocUomMap, Map<String, Map<String, Integer>> idocCountPerUomPerSiteInMongoMap) {
+        Map<String, Integer> idocCountPerUom = new HashMap<>();
+        for (String uom : idocUomMap.values()) {
+            if (idocCountPerUom.containsKey(uom)) {
+                idocCountPerUom.put(uom, idocCountPerUom.get(uom) + 1);
             } else {
-                iDocCountPerUom.put(uom, 1);
+                idocCountPerUom.put(uom, 1);
             }
         }
-        iDocCountPerUomPerSiteInMongoMap.put(k, iDocCountPerUom);
+        idocCountPerUomPerSiteInMongoMap.put(k, idocCountPerUom);
     }
 
 
-    private void putDataIniDocNumberPerSiteNumInMongoMap(PriceQueryResultSet result, Map<String, String> iDocNumberPerSiteInMongoMap) {
-        if (null != result.getIdocNumber() && !(iDocNumberPerSiteInMongoMap.containsKey(result.getIdocNumber()))) {
-            iDocNumberPerSiteInMongoMap.put(result.getIdocNumber(), result.getNodeId().get(0));
+    private void putDataIniDocNumberPerSiteNumInMongoMap(PriceQueryResultSet result, Map<String, String> idocNumberPerSiteInMongoMap) {
+        if (null != result.getIdocNumber() && !(idocNumberPerSiteInMongoMap.containsKey(result.getIdocNumber()))) {
+            idocNumberPerSiteInMongoMap.put(result.getIdocNumber(), result.getNodeId().get(0));
         }
     }
 

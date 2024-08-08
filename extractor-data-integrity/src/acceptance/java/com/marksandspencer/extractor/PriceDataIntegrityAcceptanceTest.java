@@ -4,11 +4,6 @@ import com.marksandspencer.extractor.domain.enums.InterfaceType;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.price.Assortment;
 import com.marksandspencer.extractor.domain.persistence.price.FilteredPriceEvent;
-import com.marksandspencer.extractor.exception.PriceExtractorException;
-import com.marksandspencer.extractor.repository.DataIntegrityRepository;
-import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
-import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.price.Price;
 import com.marksandspencer.extractor.domain.persistence.price.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.price.PriceByUnitOfPrice;
@@ -17,10 +12,15 @@ import com.marksandspencer.extractor.domain.persistence.price.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.price.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.price.ReconciliationData;
 import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
+import com.marksandspencer.extractor.exception.PriceExtractorException;
+import com.marksandspencer.extractor.repository.DataIntegrityRepository;
+import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.helper.price.DataReconciliationHelper;
-import org.junit.jupiter.api.BeforeEach;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
@@ -33,9 +33,9 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -147,11 +147,11 @@ public class PriceDataIntegrityAcceptanceTest {
     }
 
     private static List<PriceByUnitOfPrice> createPriceByUnitOfPrice() {
-        List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
         PriceByUnitOfPrice priceByUnitOfPrice =  new PriceByUnitOfPrice();
         priceByUnitOfPrice.setActive(true);
         priceByUnitOfPrice.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
         priceByUnitOfPrice.setPriceByCurrency(createPriceByCurrencyList());
+        List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
         priceByUnitOfPriceList.add(priceByUnitOfPrice);
         return priceByUnitOfPriceList;
     }
@@ -190,12 +190,12 @@ public class PriceDataIntegrityAcceptanceTest {
         FilteredPriceEvent filteredPriceEvent = new FilteredPriceEvent();
         filteredPriceEvent.setIdocNumber(IDOC_NO);
         filteredPriceEvent.setLastUpdatedSource(lastUpdated);
-        List<Assortment> assortmentList = new ArrayList<>();
         Assortment assortment = new Assortment();
         assortment.setArticleNo("000000022492453111");
         assortment.setSiteNo("Z205");
         assortment.setNodeId("05");
         assortment.setFilteredReason("Product missing price info");
+        List<Assortment> assortmentList = new ArrayList<>();
         assortmentList.add(assortment);
         filteredPriceEvent.setAssortmentList(assortmentList);
         filteredPriceEvent.setLastUpdatedEs(lastUpdated);

@@ -8,8 +8,8 @@ import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
 import com.marksandspencer.extractor.repository.PriceReconRepository;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
 import com.marksandspencer.helper.price.DataReconciliationHelper;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -77,7 +77,6 @@ public class PriceDataIntegrityProcessorTest {
 
     private List<FilteredPriceEvent> createFilteredPriceEvent() {
 
-        List<FilteredPriceEvent> filteredPriceEventList = new ArrayList<>();
         FilteredPriceEvent filteredPriceEvent = new FilteredPriceEvent();
         filteredPriceEvent.setIdocNumber("0000001261206817");
         Assortment assortment = new Assortment();
@@ -87,7 +86,8 @@ public class PriceDataIntegrityProcessorTest {
         List<Assortment> assortmentList = new ArrayList<>();
         assortmentList.add(assortment);
         filteredPriceEvent.setAssortmentList(assortmentList);
-//        filteredPriceEvent.setLastUpdatedSource();
+        //filteredPriceEvent.setLastUpdatedSource();
+        List<FilteredPriceEvent> filteredPriceEventList = new ArrayList<>();
         filteredPriceEventList.add(filteredPriceEvent);
         return filteredPriceEventList;
     }

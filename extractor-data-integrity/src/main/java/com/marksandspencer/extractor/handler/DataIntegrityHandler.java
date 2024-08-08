@@ -15,51 +15,51 @@ import java.util.List;
 @Component
 public class DataIntegrityHandler {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 
-	private DataIntegrityRepository dataIntegrityRepository;
+    private DataIntegrityRepository dataIntegrityRepository;
 
 
-	private I0882Parser i0882Parser;
+    private I0882Parser i0882Parser;
 
-	@Autowired
-	public DataIntegrityHandler(final DataIntegrityRepository dataIntegrityRepository, final I0882Parser i0882Parser) {
-		this.dataIntegrityRepository = dataIntegrityRepository;
-		this.i0882Parser = i0882Parser;
-	}
+    @Autowired
+    public DataIntegrityHandler(final DataIntegrityRepository dataIntegrityRepository, final I0882Parser i0882Parser) {
+        this.dataIntegrityRepository = dataIntegrityRepository;
+        this.i0882Parser = i0882Parser;
+    }
 
-	public void processMessage(final I0882Message message) {
-		final List<DataIntegrityResult> results = getDataIntegrityResultsFromMessage(message);
+    public void processMessage(final I0882Message message) {
+        final List<DataIntegrityResult> results = getDataIntegrityResultsFromMessage(message);
 
-		results.forEach( result -> {
-			if (null != result) {
-				processDataIntegrityResult(result);
-			}
-		});
+        results.forEach(result -> {
+            if (null != result) {
+                processDataIntegrityResult(result);
+            }
+        });
 
-	}
+    }
 
-	public List<DataIntegrityResult> getDataIntegrityResultsFromMessage(final I0882Message message) {
-		List<DataIntegrityResult> dataIntegrityResults = new ArrayList<DataIntegrityResult>();
-		try {
-			dataIntegrityResults = i0882Parser.parseMessageToDataIntegrityResult(message);
-			logger.info("Successfully parsed record for saving");
-		} catch (Exception e) {
-			logger.warn("Unsuccessfully parsed record for saving", e);
-		}
-		return dataIntegrityResults;
-	}
+    public List<DataIntegrityResult> getDataIntegrityResultsFromMessage(final I0882Message message) {
+        List<DataIntegrityResult> dataIntegrityResults = new ArrayList<DataIntegrityResult>();
+        try {
+            dataIntegrityResults = i0882Parser.parseMessageToDataIntegrityResult(message);
+            logger.info("Successfully parsed record for saving");
+        } catch (Exception e) {
+            logger.warn("Unsuccessfully parsed record for saving", e);
+        }
+        return dataIntegrityResults;
+    }
 
-	private void processDataIntegrityResult(final DataIntegrityResult result) {
-		try {
-			logger.debug("The document to be saved : {}" , result);
-			dataIntegrityRepository.save(result);
-			logger.info("Successfully saved record");
-		} catch (Exception e) {
-			logger.error("Save Failed", e);
-		}
-	}
+    private void processDataIntegrityResult(final DataIntegrityResult result) {
+        try {
+            logger.debug("The document to be saved : {}", result);
+            dataIntegrityRepository.save(result);
+            logger.info("Successfully saved record");
+        } catch (Exception e) {
+            logger.error("Save Failed", e);
+        }
+    }
 
 }
 

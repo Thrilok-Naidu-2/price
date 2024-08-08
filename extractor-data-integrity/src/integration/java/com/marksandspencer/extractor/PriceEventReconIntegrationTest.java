@@ -10,16 +10,17 @@ import com.marksandspencer.extractor.kafka.ksql.PriceFullDocEventPullQuery;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.extractor.repository.PriceReconRepository;
 import com.marksandspencer.utils.files.FileUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import io.confluent.ksql.api.client.Client;
 import io.confluent.ksql.api.client.KsqlObject;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -33,7 +34,6 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.junit.jupiter.api.Disabled;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -139,7 +139,7 @@ public class PriceEventReconIntegrationTest {
     private void assertPriceEventReconData() {
         Set<FilteredEventsQueryResultSet> actualMissingEvents = new HashSet<>(dataIntegrityResults.get(0).getMissingEventsinEs());
         Set<FilteredEventsQueryResultSet> expectedMissingEvents = PriceEventReconDataFactory.getExpectedMissingEvents();
-        logger.info("Expected missing events : {}" , expectedMissingEvents);
+        logger.info("Expected missing events : {}", expectedMissingEvents);
         assertThat(actualMissingEvents.equals(expectedMissingEvents));
     }
 

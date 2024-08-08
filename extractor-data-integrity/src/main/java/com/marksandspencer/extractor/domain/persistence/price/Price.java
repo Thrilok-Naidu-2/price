@@ -63,9 +63,12 @@ public class Price {
 
     @Override
     public boolean equals(final Object o) {
-        if (this == o) return true;
-
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
 
         final Price price = (Price) o;
 
@@ -81,7 +84,7 @@ public class Price {
         return new HashCodeBuilder(17, 37)
                 .append(productId)
                 .append(priceHierarchies)
-                .append(createdTimeStamp	)
+                .append(createdTimeStamp)
                 .toHashCode();
     }
 }

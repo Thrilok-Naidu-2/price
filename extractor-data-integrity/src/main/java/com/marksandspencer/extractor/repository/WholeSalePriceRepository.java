@@ -6,5 +6,5 @@ import org.springframework.stereotype.Repository;
 
 
 @Repository
-public interface WholeSalePriceRepository  extends MongoRepository<WholeSalePrice, String> , PriceRepositoryDistinct {
+public interface WholeSalePriceRepository  extends MongoRepository<WholeSalePrice, String>, PriceRepositoryDistinct {
 }
