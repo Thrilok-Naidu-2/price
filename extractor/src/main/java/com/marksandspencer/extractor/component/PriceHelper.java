@@ -86,8 +86,8 @@ public class PriceHelper {
         Collections.sort(updatedMergedPriceInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
     }
 
-	/* Filters prices earlier to the given vkp0 price and adds those to a list and adds other prices to a different list.
-	 This will stop the earlier prices being processed again and will add them unchanged. */
+    /* Filters prices earlier to the given vkp0 price and adds those to a list and adds other prices to a different list.
+     This will stop the earlier prices being processed again and will add them unchanged. */
 
     private List<PriceInfo> filterPastDates(final List<PriceInfo> priceInfoList, PriceInfo priceInfo) {
         List<PriceInfo> pastDatesList = new ArrayList<>();

@@ -20,56 +20,56 @@ import static org.mockito.Mockito.verify;
 
 @Disabled
 @TestPropertySource(properties = {
-		"spring.kafka.listeningInterface=i2789"
-		})
+        "spring.kafka.listeningInterface=i2789"
+        })
 public class NotOutOfSequenceScenariosTest extends AbstractPriceAcceptanceTest {
 
 
-	private static final String BASE_DIRECTORY = "outOfSequence";
+    private static final String BASE_DIRECTORY = "outOfSequence";
 
-	private static final String SUB_DIRECTORY = "/json";
+    private static final String SUB_DIRECTORY = "/json";
 
-	private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_NEW_PRODUCT = BASE_DIRECTORY + SUB_DIRECTORY + "/sample-price-out-of-sequence-new-product.json";
+    private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_NEW_PRODUCT = BASE_DIRECTORY + SUB_DIRECTORY + "/sample-price-out-of-sequence-new-product.json";
 
-	private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_DIFFERENT_HIERARCHY = BASE_DIRECTORY + SUB_DIRECTORY +  "/sample-price-out-of-sequence-message-different-hierarchy.json";
+    private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_DIFFERENT_HIERARCHY = BASE_DIRECTORY + SUB_DIRECTORY +  "/sample-price-out-of-sequence-message-different-hierarchy.json";
 
-	private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST1 = BASE_DIRECTORY + SUB_DIRECTORY + "/sample-price-out-of-sequence-pricelist1.json";
+    private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST1 = BASE_DIRECTORY + SUB_DIRECTORY + "/sample-price-out-of-sequence-pricelist1.json";
 
-	@Mock
-	private OutOfSequencePriceUpdateProcessor outOfSequencePriceUpdateProcessor;
+    @Mock
+    private OutOfSequencePriceUpdateProcessor outOfSequencePriceUpdateProcessor;
 
-	private final Map<String, List<String>> messages = new HashMap<>();
-
-
-	@BeforeEach
-	public void setup() throws Exception {
-		mockPriceData();
-	}
+    private final Map<String, List<String>> messages = new HashMap<>();
 
 
-	@Test
-	public void shouldNotProcessBrandNewProductAsOos() throws Exception {
-		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_NEW_PRODUCT);
-		processMessages();
-		verify(outOfSequencePriceUpdateProcessor, times(0)).processOutOfSequencePrices(any(), any());
-	}
+    @BeforeEach
+    public void setup() throws Exception {
+        mockPriceData();
+    }
 
-	@Test
-	public void shouldNotProcessProductWithNewNodeIdAsOos() throws Exception {
-		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_DIFFERENT_HIERARCHY);
-		processMessages();
-		verify(outOfSequencePriceUpdateProcessor, times(0)).processOutOfSequencePrices(any(), any());
-	}
 
-	@Test
-	public void shouldNotProcessProductWithNodeIdWithFutureTimestampAsOos() throws Exception {
-		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST1);
-		processMessages();
-		verify(outOfSequencePriceUpdateProcessor, times(0)).processOutOfSequencePrices(any(), any());
-	}
+    @Test
+    public void shouldNotProcessBrandNewProductAsOos() throws Exception {
+        addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_NEW_PRODUCT);
+        processMessages();
+        verify(outOfSequencePriceUpdateProcessor, times(0)).processOutOfSequencePrices(any(), any());
+    }
 
-	private void mockPriceData() {
-		Price price = OutOfSequencePriceFactory.buildExistingPrice();
-		priceRepository.save(price);
-	}
+    @Test
+    public void shouldNotProcessProductWithNewNodeIdAsOos() throws Exception {
+        addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_DIFFERENT_HIERARCHY);
+        processMessages();
+        verify(outOfSequencePriceUpdateProcessor, times(0)).processOutOfSequencePrices(any(), any());
+    }
+
+    @Test
+    public void shouldNotProcessProductWithNodeIdWithFutureTimestampAsOos() throws Exception {
+        addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST1);
+        processMessages();
+        verify(outOfSequencePriceUpdateProcessor, times(0)).processOutOfSequencePrices(any(), any());
+    }
+
+    private void mockPriceData() {
+        Price price = OutOfSequencePriceFactory.buildExistingPrice();
+        priceRepository.save(price);
+    }
 }

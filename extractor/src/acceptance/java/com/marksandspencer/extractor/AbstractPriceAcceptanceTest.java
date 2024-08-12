@@ -1,18 +1,18 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.FilteredPriceEvents;
-import com.marksandspencer.extractor.exception.PriceExtractorException;
-import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
-import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.exception.PriceExtractorException;
 import com.marksandspencer.extractor.factory.CacheLoaderFactory;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.messages.I0165PriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
+import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
 import com.marksandspencer.extractor.repository.PriceRepository;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
@@ -26,8 +26,8 @@ import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
 import org.javers.core.metamodel.clazz.EntityDefinition;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -117,9 +117,9 @@ public abstract class AbstractPriceAcceptanceTest {
     @RegisterExtension
     public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
-    private final String TEST_NODE_ID = PriceValues.GLN;
+    private final String test_node_id = PriceValues.GLN;
 
-    private final String TEST_SAP_SITE_CODE = PriceValues.STORE_ID;
+    private final String test_sap_site_code = PriceValues.STORE_ID;
 
     @BeforeAll
     public static void setUpBeforeClass() throws PriceExtractorException {
@@ -286,7 +286,7 @@ public abstract class AbstractPriceAcceptanceTest {
     }
 
     private GlnToSapSiteCodeCache buildGlnToSapSiteCodeCache() {
-        return PriceFactory.getGlnToSapSiteCodeCache(TEST_NODE_ID, TEST_SAP_SITE_CODE);
+        return PriceFactory.getGlnToSapSiteCodeCache(test_node_id, test_sap_site_code);
     }
 
 }

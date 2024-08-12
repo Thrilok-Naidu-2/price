@@ -8,13 +8,12 @@ import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.security.NoTypePermission;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableScheduling;
-
-import javax.validation.constraints.NotNull;
 
 
 @EnableScheduling
@@ -51,19 +50,19 @@ public class ApplicationConfig  {
 
     @Bean
     public XStream genericPriceMessage() {
-        XStream xStream = XStreamFactory.buildXStream(GenericPriceMessage.class);
-        xStream.addPermission(NoTypePermission.NONE); //forbid everything
-        xStream.allowTypes(new Class[] {GenericPriceMessage.class, GenericPriceMessage.AssortmentList.class, GenericPriceMessage.Uom.class,
+        XStream xstream = XStreamFactory.buildXStream(GenericPriceMessage.class);
+        xstream.addPermission(NoTypePermission.NONE); //forbid everything
+        xstream.allowTypes(new Class[] {GenericPriceMessage.class, GenericPriceMessage.AssortmentList.class, GenericPriceMessage.Uom.class,
                                         GenericPriceMessage.Condition.class, GenericPriceMessage.ConditionValue.class, I0020Message.class, I0036Message.class});
-        return xStream;
+        return xstream;
     }
 
     @Bean
     public XStream i0165Message() {
-        XStream xStream = XStreamFactory.buildXStream(I0165Message.class);
-        xStream.addPermission(NoTypePermission.NONE); //forbid everything
-        xStream.allowTypes(new Class[] {I0165Message.class, I0165Message.Article.class, I0165Message.Uom.class, I0165Message.Promotion.class, I0165Message.Price.class});
-        return xStream;
+        XStream xstream = XStreamFactory.buildXStream(I0165Message.class);
+        xstream.addPermission(NoTypePermission.NONE); //forbid everything
+        xstream.allowTypes(new Class[] {I0165Message.class, I0165Message.Article.class, I0165Message.Uom.class, I0165Message.Promotion.class, I0165Message.Price.class});
+        return xstream;
     }
 
 

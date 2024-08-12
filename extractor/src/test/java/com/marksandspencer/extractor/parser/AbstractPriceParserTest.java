@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.CacheLoaderFactory;
 import com.marksandspencer.extractor.factory.PriceValues;
-import com.marksandspencer.extractor.processor.FilteredPriceEventUpdateProcessor;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.utils.middleware.service.M031Service;
@@ -35,9 +34,6 @@ public abstract class AbstractPriceParserTest {
     @Mock
     private CacheLoader cacheLoader;
 
-    @Mock
-    private FilteredPriceEventUpdateProcessor filteredPriceEventUpdateProcessor;
-
     private Price expected;
 
     protected List<Price> actual;
@@ -50,8 +46,8 @@ public abstract class AbstractPriceParserTest {
         MockitoAnnotations.openMocks(this);
         setupM032Service();
         setupM031Service();
-		glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
-		setupCacheLoader();
+        glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
+        setupCacheLoader();
 
     }
 
@@ -67,9 +63,9 @@ public abstract class AbstractPriceParserTest {
 
     private void setupCacheLoader() throws Exception {
         when(cacheLoader.getProductCatchweightCacheList()).thenReturn(CacheLoaderFactory.getProductCatchweight());
-		when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(glnToSapSiteCodeCache);
+        when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(glnToSapSiteCodeCache);
 
-	}
+    }
 
     protected void expect(final Price expected) {
         this.expected = expected;

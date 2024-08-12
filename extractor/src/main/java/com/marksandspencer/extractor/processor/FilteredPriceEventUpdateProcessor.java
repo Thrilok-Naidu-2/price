@@ -10,12 +10,12 @@ import org.springframework.stereotype.Component;
 @Component
 public class FilteredPriceEventUpdateProcessor {
 
-	@Autowired
-	private FilteredPriceEventsRepositoryImpl filteredPriceEventsRepositoryImpl;
+    @Autowired
+    private FilteredPriceEventsRepositoryImpl filteredPriceEventsRepositoryImpl;
 
-	public void saveFilteredPriceEventsData(FilteredPriceEvents filteredPriceEvents) {
-		filteredPriceEventsRepositoryImpl.updateAssortmentList(filteredPriceEvents);
+    public void saveFilteredPriceEventsData(FilteredPriceEvents filteredPriceEvents) {
+        filteredPriceEventsRepositoryImpl.updateAssortmentList(filteredPriceEvents);
 
-	}
+    }
 
 }

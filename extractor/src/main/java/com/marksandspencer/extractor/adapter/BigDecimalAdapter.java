@@ -14,7 +14,7 @@ public class BigDecimalAdapter extends TypeAdapter<BigDecimal> {
         if (value == null) {
             out.nullValue();
         } else {
-            String bigDecimal = " \"" + value.toString() + "\"" ;
+            String bigDecimal = " \"" + value.toString() + "\"";
             out.jsonValue(bigDecimal);
         }
     }

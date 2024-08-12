@@ -15,8 +15,8 @@ import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.exception.PriceRuntimeExtractorException;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.service.M031Service;
-import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -35,247 +35,247 @@ import java.util.stream.Collectors;
 @Qualifier("RetailPriceJson")
 public class RetailPriceJsonParser<T extends BasePriceMessage> implements BaseGenericPriceParser<T> {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	protected CacheLoader cacheLoader;
+    protected CacheLoader cacheLoader;
 
-	@Autowired
-	private M031Service m031Service;
+    @Autowired
+    private M031Service m031Service;
 
-	public RetailPriceJsonParser(final CacheLoader cacheLoader1) {
-		this.cacheLoader = cacheLoader1;
-	}
+    public RetailPriceJsonParser(final CacheLoader cacheLoader1) {
+        this.cacheLoader = cacheLoader1;
+    }
 
-	public List<Price> parse(final T message, String topic, long offset) {
-		I2789Message i2789Message = (I2789Message) message;
-		final List<Price> priceList = new ArrayList<>();
+    public List<Price> parse(final T message, String topic, long offset) {
+        I2789Message i2789Message = (I2789Message) message;
+        final List<Price> priceList = new ArrayList<>();
 
-		final Payload payload = i2789Message.getPayload();
-		if ((payload.getPrice() == null)) {
-			logger.info(" Payload does not contain any price information.");
-		}
+        final Payload payload = i2789Message.getPayload();
+        if ((payload.getPrice() == null)) {
+            logger.info(" Payload does not contain any price information.");
+        }
 
-		Instant createdTimeStamp = i2789Message.getCreatedAt();
-		String messageId = i2789Message.getMessageId();
-		String iDocNumber = i2789Message.getIdocNumber();
-		String fullNodeId = payload.getPrice().getNodeId();
-		String nodeId = null;
-		try {
-			nodeId = getNodeId(fullNodeId);
-		} catch (Exception exception) {
-			throw new PriceRuntimeExtractorException("Exception While getting priceList/nodeId from M031 ", exception);
-		}
-		if (nodeId != null) {
-			try {
-				ReconciliationData reconciliationData = new ReconciliationData();
-				reconciliationData.setLastUpdated(createdTimeStamp);
-				reconciliationData.setMessageId(messageId);
-				reconciliationData.setIdocNumber(iDocNumber);
-				Price price = createPrice(payload.getPrice(), nodeId, reconciliationData);
-				if (isPriceWithPriceInfos(price)) {
-					priceList.add(price);
-				} else {
-					logger.warn("Product missing price info [productId= {}" , price.getProductId());
-				}
+        Instant createdTimeStamp = i2789Message.getCreatedAt();
+        String messageId = i2789Message.getMessageId();
+        String idocNumber = i2789Message.getIdocNumber();
+        String fullNodeId = payload.getPrice().getNodeId();
+        String nodeId = null;
+        try {
+            nodeId = getNodeId(fullNodeId);
+        } catch (Exception exception) {
+            throw new PriceRuntimeExtractorException("Exception While getting priceList/nodeId from M031 ", exception);
+        }
+        if (nodeId != null) {
+            try {
+                ReconciliationData reconciliationData = new ReconciliationData();
+                reconciliationData.setLastUpdated(createdTimeStamp);
+                reconciliationData.setMessageId(messageId);
+                reconciliationData.setIdocNumber(idocNumber);
+                Price price = createPrice(payload.getPrice(), nodeId, reconciliationData);
+                if (isPriceWithPriceInfos(price)) {
+                    priceList.add(price);
+                } else {
+                    logger.warn("Product missing price info [productId= {}", price.getProductId());
+                }
 
-			} catch (Exception exception) {
-				logger.error("Exception while creating price or setting price attributes : {} " , exception.getMessage());
-			}
-		}
-		return priceList;
-	}
-
-
-	private Price createPrice(final Payload.Price priceMessage, final String nodeId, final ReconciliationData reconciliationData) {
-		final Price price = new Price();
-		price.setProductId(priceMessage.getProductId());
-		MDC.put("productID", priceMessage.getProductId());
-		price.setCreatedTimeStamp(reconciliationData.getLastUpdated());
-		boolean isCatchweightProduct = isCatchWeight(priceMessage.getCatchweightType());
-		final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(priceMessage, nodeId, reconciliationData, isCatchweightProduct);
-		price.setPriceHierarchies(priceHierarchies);
-		return price;
-	}
-
-	private boolean isCatchWeight(PriceEnums.CatchweightFromSap catchweightFromSap) {
-		return PriceEnums.CatchweightFromSap.CW.equals(catchweightFromSap);
-	}
-
-	private List<PriceHierarchy> createPriceHierarchy(final Payload.Price priceMessage, String nodeId, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
-		final List<PriceHierarchy> priceHierarchies = new ArrayList<>();
-		final PriceHierarchy priceHierarchy = new PriceHierarchy();
-		priceHierarchy.setNodeId(nodeId);
-		MDC.put("nodeId", priceMessage.getNodeId());
-		priceHierarchy.setLastUpdated(reconciliationData.getLastUpdated());
-		final PriceEnums.Level priceLevel = priceMessage.getLevel();
+            } catch (Exception exception) {
+                logger.error("Exception while creating price or setting price attributes : {} ", exception.getMessage());
+            }
+        }
+        return priceList;
+    }
 
 
-		if (priceLevel == PriceEnums.Level.STORE) {
-			String sapSiteCode = StringUtils.right(nodeId, 4);
-			priceHierarchy.setSapSiteCode(sapSiteCode);
-		}
+    private Price createPrice(final Payload.Price priceMessage, final String nodeId, final ReconciliationData reconciliationData) {
+        final Price price = new Price();
+        price.setProductId(priceMessage.getProductId());
+        MDC.put("productID", priceMessage.getProductId());
+        price.setCreatedTimeStamp(reconciliationData.getLastUpdated());
+        boolean isCatchweightProduct = isCatchWeight(priceMessage.getCatchweightType());
+        final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(priceMessage, nodeId, reconciliationData, isCatchweightProduct);
+        price.setPriceHierarchies(priceHierarchies);
+        return price;
+    }
 
-		priceHierarchy.setLevel(priceLevel);
+    private boolean isCatchWeight(PriceEnums.CatchweightFromSap catchweightFromSap) {
+        return PriceEnums.CatchweightFromSap.CW.equals(catchweightFromSap);
+    }
 
-		final PriceEnums.UnitOfPrice baseUom = priceMessage.getBaseTradeItemFormat();
-
-		final List<Payload.PriceByCurrency> priceByCurrencies = priceMessage.getPriceByCurrency();
-
-		final String activeUom = getActiveUom(baseUom, isCatchweightProduct);
-		List<PriceEnums.UnitOfPrice> unitOfPrices = priceByCurrencies.stream().map(priceByCurrency -> priceByCurrency.getPriceInfo().getUnitOfPrice()).distinct().collect(Collectors.toList());
-
-		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = unitOfPrices.stream().filter(this::isPricedUom)
-				.map(uom -> createPriceByUnitOfPrice(priceMessage, uom, activeUom, reconciliationData, isCatchweightProduct)).filter(priceByUnitOfPrice -> priceByUnitOfPrice != null).collect(Collectors.toList());
-
-		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
-
-		priceHierarchies.add(priceHierarchy);
-		return priceHierarchies;
-	}
-
-	private boolean isPriceByUnitOfPriceWithPriceInfos(final PriceByUnitOfPrice priceByUnitOfPrice) {
-		return priceByUnitOfPrice != null && priceByUnitOfPrice.getPriceByCurrency().stream().anyMatch(priceByCurrency -> isPriceByCurrencyWithPriceInfos(priceByCurrency));
-	}
-
-	private boolean isPriceByCurrencyWithPriceInfos(final PriceByCurrency priceByCurrency) {
-		return priceByCurrency != null && (!CollectionUtils.isEmpty(priceByCurrency.getVkp0PriceInfoList()) || !CollectionUtils.isEmpty(priceByCurrency.getVka0PriceInfoList()));
-	}
+    private List<PriceHierarchy> createPriceHierarchy(final Payload.Price priceMessage, String nodeId, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
+        final List<PriceHierarchy> priceHierarchies = new ArrayList<>();
+        final PriceHierarchy priceHierarchy = new PriceHierarchy();
+        priceHierarchy.setNodeId(nodeId);
+        MDC.put("nodeId", priceMessage.getNodeId());
+        priceHierarchy.setLastUpdated(reconciliationData.getLastUpdated());
+        final PriceEnums.Level priceLevel = priceMessage.getLevel();
 
 
-	private boolean isPricedUom(final PriceEnums.UnitOfPrice uom) {
-		return uom.toString().equalsIgnoreCase(PriceEnums.UnitOfPrice.KGM.toString()) || uom.toString().equalsIgnoreCase(PriceEnums.UnitOfPrice.EA.toString()) || uom.toString().equalsIgnoreCase(PriceEnums.UnitOfPrice.LTR.toString());
-	}
+        if (priceLevel == PriceEnums.Level.STORE) {
+            String sapSiteCode = StringUtils.right(nodeId, 4);
+            priceHierarchy.setSapSiteCode(sapSiteCode);
+        }
 
-	private String getActiveUom(PriceEnums.UnitOfPrice baseUom, boolean isCatchweightProduct) {
-		return isCatchweightProduct ? PriceEnums.UnitOfPrice.KGM.toString() : baseUom.toString();
-	}
+        priceHierarchy.setLevel(priceLevel);
 
-	private List<PriceByCurrency> createPriceByCurrencyList(final PriceEnums.UnitOfPrice unitOfPrice, final Payload.Price price, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
-		final List<String> currencies = getCurrenciesFromPriceByCurrency(price);
-		final List<PriceByCurrency> priceByCurrencyList = currencies.stream().map(currency -> createPriceByCurrency(unitOfPrice, currency, price.getPriceByCurrency(), reconciliationData, isCatchweightProduct)).collect(Collectors.toList());
-		return priceByCurrencyList;
-	}
+        final PriceEnums.UnitOfPrice baseUom = priceMessage.getBaseTradeItemFormat();
 
-	private List<String> getCurrenciesFromPriceByCurrency(final Payload.Price price) {
-		final List<String> currencies = new ArrayList<>();
+        final List<Payload.PriceByCurrency> priceByCurrencies = priceMessage.getPriceByCurrency();
 
-		final List<Payload.PriceByCurrency> priceByCurrencies = price.getPriceByCurrency();
-		if (priceByCurrencies != null) {
-			currencies.addAll(priceByCurrencies.stream()
-					.map(priceByCurrency -> priceByCurrency.getCurrency())
-					.distinct()
-					.collect(Collectors.toList())
-			);
-		}
-		return currencies;
-	}
+        final String activeUom = getActiveUom(baseUom, isCatchweightProduct);
+        List<PriceEnums.UnitOfPrice> unitOfPrices = priceByCurrencies.stream().map(priceByCurrency -> priceByCurrency.getPriceInfo().getUnitOfPrice()).distinct().collect(Collectors.toList());
 
-	private PriceByCurrency createPriceByCurrency(final PriceEnums.UnitOfPrice unitOfPrice, final String currency, final List<Payload.PriceByCurrency> priceByCurrencies, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
-		final PriceByCurrency priceByCurrency = new PriceByCurrency();
-		priceByCurrency.setCurrency(currency);
-		final List<PriceInfo> priceInfoList = priceByCurrencies.stream().filter(priceByCurrency1 -> priceByCurrency1.getCurrency().equalsIgnoreCase(currency))
-				.map(priceByCurrency1 -> createPriceInfo(unitOfPrice, priceByCurrency1, reconciliationData)).filter(priceInfo -> priceInfo.getValidFrom() != null).collect(Collectors.toList());
+        final List<PriceByUnitOfPrice> priceByUnitOfPriceList = unitOfPrices.stream().filter(this::isPricedUom)
+                .map(uom -> createPriceByUnitOfPrice(priceMessage, uom, activeUom, reconciliationData, isCatchweightProduct)).filter(priceByUnitOfPrice -> priceByUnitOfPrice != null).collect(Collectors.toList());
 
-		List<PriceInfo> vkp0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKP0)).collect(Collectors.toList());
-		List<PriceInfo> vka0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKA0)).collect(Collectors.toList());
-		List<PriceInfo> zmspPriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.ZMSP)).collect(Collectors.toList());
+        priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
-		if (!zmspPriceInfoList.isEmpty()) {
-			priceByCurrency.setVkp0PriceInfoList(zmspPriceInfoList);
-			priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
-		} else {
-			priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
-			priceByCurrency.setVkp0PriceInfoList(vkp0PriceInfoList);
-		}
-		return priceByCurrency;
-	}
+        priceHierarchies.add(priceHierarchy);
+        return priceHierarchies;
+    }
 
-	private PriceByUnitOfPrice createPriceByUnitOfPrice(final Payload.Price price, final PriceEnums.UnitOfPrice uom, final String activeUom, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
+    private boolean isPriceByUnitOfPriceWithPriceInfos(final PriceByUnitOfPrice priceByUnitOfPrice) {
+        return priceByUnitOfPrice != null && priceByUnitOfPrice.getPriceByCurrency().stream().anyMatch(priceByCurrency -> isPriceByCurrencyWithPriceInfos(priceByCurrency));
+    }
 
-		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
-		priceByUnitOfPrice.setUnitOfPrice(uom);
-
-		final boolean active = uom.toString().equalsIgnoreCase(activeUom);
-		priceByUnitOfPrice.setActive(active);
-
-		final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList(uom, price, reconciliationData, isCatchweightProduct);
-
-		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
-
-		if (isPriceByUnitOfPriceWithPriceInfos(priceByUnitOfPrice)) {
-			return priceByUnitOfPrice;
-		} else {
-			return null;
-		}
-	}
+    private boolean isPriceByCurrencyWithPriceInfos(final PriceByCurrency priceByCurrency) {
+        return priceByCurrency != null && (!CollectionUtils.isEmpty(priceByCurrency.getVkp0PriceInfoList()) || !CollectionUtils.isEmpty(priceByCurrency.getVka0PriceInfoList()));
+    }
 
 
-	private PriceInfo createPriceInfo(final PriceEnums.UnitOfPrice unitOfPrice, final Payload.PriceByCurrency priceByCurrency, final ReconciliationData reconciliationData) {
-		PriceInfo priceInfo = new PriceInfo();
-		boolean markdownIndicator = false;
+    private boolean isPricedUom(final PriceEnums.UnitOfPrice uom) {
+        return uom.toString().equalsIgnoreCase(PriceEnums.UnitOfPrice.KGM.toString()) || uom.toString().equalsIgnoreCase(PriceEnums.UnitOfPrice.EA.toString()) || uom.toString().equalsIgnoreCase(PriceEnums.UnitOfPrice.LTR.toString());
+    }
 
-		Payload.PriceInfo priceInfoMsg = priceByCurrency.getPriceInfo();
-		try {
-			if (priceInfoMsg != null) {
+    private String getActiveUom(PriceEnums.UnitOfPrice baseUom, boolean isCatchweightProduct) {
+        return isCatchweightProduct ? PriceEnums.UnitOfPrice.KGM.toString() : baseUom.toString();
+    }
 
-				if (priceInfoMsg.getUnitOfPrice().equals(unitOfPrice)) {
+    private List<PriceByCurrency> createPriceByCurrencyList(final PriceEnums.UnitOfPrice unitOfPrice, final Payload.Price price, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
+        final List<String> currencies = getCurrenciesFromPriceByCurrency(price);
+        final List<PriceByCurrency> priceByCurrencyList = currencies.stream().map(currency -> createPriceByCurrency(unitOfPrice, currency, price.getPriceByCurrency(), reconciliationData, isCatchweightProduct)).collect(Collectors.toList());
+        return priceByCurrencyList;
+    }
 
-					String conditionTypeSapJson = PriceEnums.ConditionTypeSapJson.valueOf(priceInfoMsg.getConditionType().toString()).toString();
-					priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(conditionTypeSapJson));
+    private List<String> getCurrenciesFromPriceByCurrency(final Payload.Price price) {
+        final List<String> currencies = new ArrayList<>();
 
-					priceInfo.setConditionType(priceInfoMsg.getConditionType());
-					priceInfo.setAmount(new BigDecimal(priceInfoMsg.getAmount()));
-					priceInfo.setUnitQty(Integer.parseInt(priceInfoMsg.getUnitQty()));
-					priceInfo.setValidFrom(parseDate(priceInfoMsg.getValidFrom()));
-					priceInfo.setValidTo(parseDate(priceInfoMsg.getValidTo()));
-					priceInfo.setReconciliationData(reconciliationData);
-					priceInfo.setMarkdownIndicator(priceInfoMsg.getMarkdownIndicator());
-					priceInfo.setPromotion(priceInfoMsg.getPromotion());
-					priceInfo.setPromotionDescription(priceInfoMsg.getPromotionDescription());
-					String foodsLastRetailPriceStr = priceInfoMsg.getFoodsLastRetailPrice();
-					if (foodsLastRetailPriceStr != null ) {
-						priceInfo.setFoodsLastRetailPrice(new BigDecimal(foodsLastRetailPriceStr));
+        final List<Payload.PriceByCurrency> priceByCurrencies = price.getPriceByCurrency();
+        if (priceByCurrencies != null) {
+            currencies.addAll(priceByCurrencies.stream()
+                    .map(priceByCurrency -> priceByCurrency.getCurrency())
+                    .distinct()
+                    .collect(Collectors.toList())
+            );
+        }
+        return currencies;
+    }
 
-					}
-					priceInfo.setTprType(priceInfoMsg.getTprType());
-					priceInfo.setTprDescription(priceInfoMsg.getTprDescription());
-					priceInfo.setAverageAmount(priceInfoMsg.getAverageAmount());
-				}
-			} else {
-				logger.warn("No price infos found for priceByCurrency: {}" , priceByCurrency);
-			}
+    private PriceByCurrency createPriceByCurrency(final PriceEnums.UnitOfPrice unitOfPrice, final String currency, final List<Payload.PriceByCurrency> priceByCurrencies, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
+        final PriceByCurrency priceByCurrency = new PriceByCurrency();
+        priceByCurrency.setCurrency(currency);
+        final List<PriceInfo> priceInfoList = priceByCurrencies.stream().filter(priceByCurrency1 -> priceByCurrency1.getCurrency().equalsIgnoreCase(currency))
+                .map(priceByCurrency1 -> createPriceInfo(unitOfPrice, priceByCurrency1, reconciliationData)).filter(priceInfo -> priceInfo.getValidFrom() != null).collect(Collectors.toList());
 
-		} catch (Exception exception) {
-			throw new PriceRuntimeExtractorException("Exception While creating price info from uomCondition : " + exception);
-		}
-		return priceInfo;
-	}
+        List<PriceInfo> vkp0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKP0)).collect(Collectors.toList());
+        List<PriceInfo> vka0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKA0)).collect(Collectors.toList());
+        List<PriceInfo> zmspPriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.ZMSP)).collect(Collectors.toList());
 
-	private boolean isPriceWithPriceInfos(final Price price) {
-		return price != null && isPriceHierarchyListWithPriceInfos(price.getPriceHierarchies());
-	}
+        if (!zmspPriceInfoList.isEmpty()) {
+            priceByCurrency.setVkp0PriceInfoList(zmspPriceInfoList);
+            priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
+        } else {
+            priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
+            priceByCurrency.setVkp0PriceInfoList(vkp0PriceInfoList);
+        }
+        return priceByCurrency;
+    }
 
-	private boolean isPriceHierarchyListWithPriceInfos(final List<PriceHierarchy> priceHierarchyList) {
-		return priceHierarchyList != null && priceHierarchyList.stream().anyMatch(priceHierarchy -> isPriceHierarchyWithPriceInfos(priceHierarchy));
-	}
+    private PriceByUnitOfPrice createPriceByUnitOfPrice(final Payload.Price price, final PriceEnums.UnitOfPrice uom, final String activeUom, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
 
-	private boolean isPriceHierarchyWithPriceInfos(final PriceHierarchy priceHierarchy) {
-		return priceHierarchy != null && isPriceByUnitOfPriceListWithPriceInfos(priceHierarchy.getPriceByUnitOfPriceList());
-	}
+        final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
+        priceByUnitOfPrice.setUnitOfPrice(uom);
 
-	private boolean isPriceByUnitOfPriceListWithPriceInfos(final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
-		return priceByUnitOfPriceList != null && priceByUnitOfPriceList.stream().anyMatch(priceByUnitOfPrice -> isPriceByUnitOfPriceWithPriceInfos(priceByUnitOfPrice));
-	}
+        final boolean active = uom.toString().equalsIgnoreCase(activeUom);
+        priceByUnitOfPrice.setActive(active);
 
-	public String getNodeId(final String nodeId) throws Exception {
-		return m031Service.getPriceListFromSiteRef(nodeId);
-	}
+        final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList(uom, price, reconciliationData, isCatchweightProduct);
 
-	protected LocalDate parseDate(final String date) {
-		return LocalDate.parse(date);
-	}
+        priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 
-	protected String getIdocNumber(final PriceMessage priceMessage) {
-		return priceMessage.getIdocNumber();
-	}
+        if (isPriceByUnitOfPriceWithPriceInfos(priceByUnitOfPrice)) {
+            return priceByUnitOfPrice;
+        } else {
+            return null;
+        }
+    }
+
+
+    private PriceInfo createPriceInfo(final PriceEnums.UnitOfPrice unitOfPrice, final Payload.PriceByCurrency priceByCurrency, final ReconciliationData reconciliationData) {
+        PriceInfo priceInfo = new PriceInfo();
+        boolean markdownIndicator = false;
+
+        Payload.PriceInfo priceInfoMsg = priceByCurrency.getPriceInfo();
+        try {
+            if (priceInfoMsg != null) {
+
+                if (priceInfoMsg.getUnitOfPrice().equals(unitOfPrice)) {
+
+                    String conditionTypeSapJson = PriceEnums.ConditionTypeSapJson.valueOf(priceInfoMsg.getConditionType().toString()).toString();
+                    priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(conditionTypeSapJson));
+
+                    priceInfo.setConditionType(priceInfoMsg.getConditionType());
+                    priceInfo.setAmount(new BigDecimal(priceInfoMsg.getAmount()));
+                    priceInfo.setUnitQty(Integer.parseInt(priceInfoMsg.getUnitQty()));
+                    priceInfo.setValidFrom(parseDate(priceInfoMsg.getValidFrom()));
+                    priceInfo.setValidTo(parseDate(priceInfoMsg.getValidTo()));
+                    priceInfo.setReconciliationData(reconciliationData);
+                    priceInfo.setMarkdownIndicator(priceInfoMsg.getMarkdownIndicator());
+                    priceInfo.setPromotion(priceInfoMsg.getPromotion());
+                    priceInfo.setPromotionDescription(priceInfoMsg.getPromotionDescription());
+                    String foodsLastRetailPriceStr = priceInfoMsg.getFoodsLastRetailPrice();
+                    if (foodsLastRetailPriceStr != null) {
+                        priceInfo.setFoodsLastRetailPrice(new BigDecimal(foodsLastRetailPriceStr));
+
+                    }
+                    priceInfo.setTprType(priceInfoMsg.getTprType());
+                    priceInfo.setTprDescription(priceInfoMsg.getTprDescription());
+                    priceInfo.setAverageAmount(priceInfoMsg.getAverageAmount());
+                }
+            } else {
+                logger.warn("No price infos found for priceByCurrency: {}", priceByCurrency);
+            }
+
+        } catch (Exception exception) {
+            throw new PriceRuntimeExtractorException("Exception While creating price info from uomCondition : " + exception);
+        }
+        return priceInfo;
+    }
+
+    private boolean isPriceWithPriceInfos(final Price price) {
+        return price != null && isPriceHierarchyListWithPriceInfos(price.getPriceHierarchies());
+    }
+
+    private boolean isPriceHierarchyListWithPriceInfos(final List<PriceHierarchy> priceHierarchyList) {
+        return priceHierarchyList != null && priceHierarchyList.stream().anyMatch(priceHierarchy -> isPriceHierarchyWithPriceInfos(priceHierarchy));
+    }
+
+    private boolean isPriceHierarchyWithPriceInfos(final PriceHierarchy priceHierarchy) {
+        return priceHierarchy != null && isPriceByUnitOfPriceListWithPriceInfos(priceHierarchy.getPriceByUnitOfPriceList());
+    }
+
+    private boolean isPriceByUnitOfPriceListWithPriceInfos(final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
+        return priceByUnitOfPriceList != null && priceByUnitOfPriceList.stream().anyMatch(priceByUnitOfPrice -> isPriceByUnitOfPriceWithPriceInfos(priceByUnitOfPrice));
+    }
+
+    public String getNodeId(final String nodeId) throws Exception {
+        return m031Service.getPriceListFromSiteRef(nodeId);
+    }
+
+    protected LocalDate parseDate(final String date) {
+        return LocalDate.parse(date);
+    }
+
+    protected String getIdocNumber(final PriceMessage priceMessage) {
+        return priceMessage.getIdocNumber();
+    }
 }

@@ -6,14 +6,14 @@ import java.util.List;
 
 public interface BasePriceMessage {
 
-	String getPriceList();
+    String getPriceList();
 
-	String getMessageId();
+    String getMessageId();
 
-	List<? extends PricedArticle> getPricedArticles();
+    List<? extends PricedArticle> getPricedArticles();
 
-	Instant getCreatedAt();
+    Instant getCreatedAt();
 
-	String getIdocNumber();
+    String getIdocNumber();
 
 }

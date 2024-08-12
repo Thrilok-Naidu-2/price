@@ -48,17 +48,17 @@ public class StorePriceParserTest extends AbstractPriceParserTest {
     }
 
 
-	@Test
-	public void shouldReturnAveragePriceForStoreMessage() {
+    @Test
+    public void shouldReturnAveragePriceForStoreMessage() {
 
-		usingMessage(i0165MessageAssembly.assembleDataForAverageAmount());
+        usingMessage(i0165MessageAssembly.assembleDataForAverageAmount());
 
-		expect(StorePriceFactory.buildPriceWithAverageAmount());
+        expect(StorePriceFactory.buildPriceWithAverageAmount());
 
-		parseMessage();
+        parseMessage();
 
-		assertActualIsAsExpected();
-	}
+        assertActualIsAsExpected();
+    }
 
     protected void usingMessage(final I0165Message message) {
         this.message = message;

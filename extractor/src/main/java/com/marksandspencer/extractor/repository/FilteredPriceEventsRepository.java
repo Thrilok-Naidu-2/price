@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface FilteredPriceEventsRepository extends MongoRepository<FilteredPriceEvents, String> {
 
-	FilteredPriceEvents findByIdocNumber(String idocNumber);
+    FilteredPriceEvents findByIdocNumber(String idocNumber);
 
 
 }

@@ -56,7 +56,6 @@ public class I0165PriceFactory {
     }
 
     private static List<PriceInfo> buildMergedPriceInfoList() {
-        List<PriceInfo> priceInfoList = new ArrayList<>();
         PriceInfo priceInfo = new PriceInfo();
 
         priceInfo.setValidFrom(VALID_FROM_DATE_FEB_22);
@@ -69,6 +68,7 @@ public class I0165PriceFactory {
         priceInfo.setReconciliationData(reconciliationDataVka0());
         priceInfo.setPromotion(PriceValues.PROMOTION);
         priceInfo.setPromotionDescription(PROMO_DESC);
+        List<PriceInfo> priceInfoList = new ArrayList<>();
         priceInfoList.add(priceInfo);
         priceInfo.setTprType(PriceValues.TPR_TYPE);
         priceInfo.setTprDescription(PriceValues.TPR_DESC);
@@ -87,7 +87,6 @@ public class I0165PriceFactory {
     }
 
     private static List<PriceInfo> buildVka0PriceInfoList() {
-        List<PriceInfo> priceInfoList = new ArrayList<>();
         PriceInfo priceInfo = new PriceInfo();
 
         priceInfo.setValidFrom(VALID_FROM_DATE_FEB_22);
@@ -102,19 +101,19 @@ public class I0165PriceFactory {
         priceInfo.setPromotionDescription(PROMO_DESC);
         priceInfo.setTprType(PriceValues.TPR_TYPE);
         priceInfo.setTprDescription(PriceValues.TPR_DESC);
+        List<PriceInfo> priceInfoList = new ArrayList<>();
         priceInfoList.add(priceInfo);
 
         return priceInfoList;
     }
 
     private static List<PriceByCurrency> buildPriceByCurrency() {
-        List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
         PriceByCurrency priceByCurrency = new PriceByCurrency();
 
         priceByCurrency.setCurrency(CURRENCY);
         priceByCurrency.setVka0PriceInfoList(buildVka0PriceInfoList());
         priceByCurrency.setMergedPriceInfoList(buildMergedPriceInfoList());
-
+        List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
         priceByCurrencyList.add(priceByCurrency);
 
         return priceByCurrencyList;
