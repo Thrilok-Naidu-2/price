@@ -141,7 +141,7 @@ public class OutOfSequenceJsonPriceIntegrationTest {
     }
 
     private void processMessage(String topic) throws Exception {
-        for (String messageFromFile:priceMessage) {
+        for (String messageFromFile : priceMessage) {
             putMessageOnKafka(topic, messageFromFile);
             listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
             listener.resetLatch();

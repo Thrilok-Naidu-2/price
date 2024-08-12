@@ -25,7 +25,7 @@ dependencies {
     implementation "org.springframework.boot:spring-boot-starter-web"
     implementation "com.marksandspencer:common-utils:3.3.2"
     implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
-    implementation 'org.springdoc:springdoc-openapi-webmvc-core:1.8.0'
+    implementation "org.springdoc:springdoc-openapi-starter-webmvc-api:2.6.0"
 
     testImplementation "io.rest-assured:json-schema-validator"
     testImplementation "io.rest-assured:spring-mock-mvc"

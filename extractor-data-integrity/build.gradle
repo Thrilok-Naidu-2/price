@@ -27,6 +27,7 @@ repositories {
 }
 
 dependencies {
+    implementation "ch.qos.logback:logback-access:1.4.14"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "org.springframework.kafka:spring-kafka"
@@ -38,6 +39,7 @@ dependencies {
     implementation ("io.confluent.ksql:ksqldb-api-client:7.7.0") {
         exclude group: "org.slf4j", module: "slf4j-api"
         exclude group: "org.slf4j", module: "slf4j-log4j12" }
+
     implementation ("io.confluent.ksql:ksqldb-udf:7.7.0") {
         exclude group: "org.slf4j", module: "slf4j-api"
         exclude group: "org.slf4j", module: "slf4j-log4j12" }
