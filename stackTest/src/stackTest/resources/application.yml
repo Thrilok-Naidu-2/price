@@ -4,19 +4,33 @@ spring:
   data:
     mongodb:
       collectionName: retail-price-v6
-      wholesalePriceCollectionName: Price_Wholesale_v20
+      wholesalePriceCollectionName: wholesale-price-v1
+  kafka:
+    bootstrap-servers: lkc-38p82m-g3m1vp.northeurope.azure.glb.confluent.cloud:9092
+    sourceTopic: gts-integ-intsvcs-a2645-i0020_retail_price-fromsap_dev
+    destinationTopic: gts-es-ds-a2030-retail_price-full_doc_events_dev
+    wholesaleSourceTopic: gts-es-ds-a2030-i0036-wholesale_price_dev
+    wholesaleDestinationTopic: gts-es-ds-a2030-wholesale_price-full_doc_events_dev
+    group: stackTest-consumer
+    concurrency: 2
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: 1
+      compression-type: gzip
+      buffer-memory: 33554432
+      properties:
+        max.request.size: 25000000
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
+        jaas:
+          config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
+wait:
+  time: 15
 price:
   endpoint: https://price-service-eun.ies.apps.mnscorpdev.net
-mq:
-  sSLCipherSuite: TLS_RSA_WITH_AES_256_CBC_SHA256
-  host: a2esa101-dev.ets.apps.mnscorpdev.net
-  queue-manager: A2ESA101
-  channel: ETS.APP.SVRCONN
-  receive-timeout: 10000
-  port: 9414
-  username: admin
-  queue: MS_AZ.PRODPRC_CDF_I020.ERQ
-  wholesalequeue: MS_AZ.WHLSL_PRC_CDF_I0036.ERQ
-wait:
-  time: 60
-
+stackTest:
+  deploymentNames: price-service-extractor-i0020-v2-n,price-service-extractor-i0036-n,price-service-event-generator-v1-i0036-n,price-service-event-generator-v1-i0020-i0165-n,price-service-webservice-n

@@ -53,7 +53,18 @@ bootJar {
     enabled = false
 }
 
+test {
+    onlyIf {
+        gradle.startParameter.taskNames.contains('test')
+    }
+    systemProperties = System.properties
+    useJUnitPlatform()
+}
+
 integrationTest {
+    onlyIf {
+        gradle.startParameter.taskNames.contains('integrationTest')
+    }
     systemProperties = System.properties
     useJUnitPlatform()
     checkstyleIntegrationTest.enabled = true
@@ -76,6 +87,7 @@ acceptanceTest {
 
 tasks.named('sonarqube'){
     configure {
+        dependsOn -= tasks.named('test')
         dependsOn -= tasks.named('acceptanceTest')
         dependsOn -= tasks.named('integrationTest')
     }
@@ -84,6 +96,7 @@ tasks.named('sonarqube'){
 gradle.taskGraph.whenReady { taskGraph ->
     if (taskGraph.hasTask(':sonarqube')) {
         tasks.sonarqube.configure {
+            dependsOn -= tasks.test
             dependsOn -= tasks.acceptanceTest
             dependsOn -=tasks.integrationTest
         }

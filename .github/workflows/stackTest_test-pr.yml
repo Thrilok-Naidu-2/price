@@ -25,7 +25,7 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0016
-          secret_keys: stacktest-credentials,stacktest-keystore
+          secret_keys: stacktest-credentials
       - name: Azure Common Key vault secrets
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
@@ -34,7 +34,7 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
-          secret_keys: pat-github
+          secret_keys: aks-kubeconfig-dev0001-esi-dev,pat-github
       - name: Stack test prep
         run: |
           echo "${{env.stacktest-keystore}}" | base64 --decode > /tmp/keystore.jks
@@ -92,10 +92,10 @@ jobs:
           secret_keys: pat-github,snyk-token
 
       - uses: actions/checkout@v1
-      - name: Set up JDK 17
+      - name: Set up JDK 11
         uses: actions/setup-java@v3
         with:
-          java-version: '17'
+          java-version: '11'
           distribution: 'adopt'
 
       - name: Snyk SCA Scanning
