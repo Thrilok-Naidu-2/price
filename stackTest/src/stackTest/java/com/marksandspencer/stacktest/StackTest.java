@@ -36,8 +36,6 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
-import javax.xml.parsers.ParserConfigurationException;
-import javax.xml.transform.TransformerException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.time.Instant;
@@ -45,6 +43,8 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.transform.TransformerException;
 
 import static com.marksandspencer.stacktest.helper.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.stacktest.helper.FileUtils.getJsonFromFile;
@@ -128,7 +128,7 @@ public class StackTest {
     }
 
     @Autowired
-    private Consumer<String,String> consumer;
+    private Consumer<String, String> consumer;
 
     @Value("${spring.kafka.sourceTopic}")
     private String sourceTopic;
@@ -145,7 +145,7 @@ public class StackTest {
     @BeforeAll
     public static void setUpEnvVars() throws IOException, InterruptedException {
         //If you have java version lower than 11.0.8 comment the podStatusCheck() function to avoid SSL error at runtime in local
-        kubePodStatusCheck.podStatusCheck(KubeConfig.loadKubeConfig(new FileReader(System.getenv("DEV_KUBE_CONFIG_PATH"))),deploymentNames,namespace);
+        kubePodStatusCheck.podStatusCheck(KubeConfig.loadKubeConfig(new FileReader(System.getenv("DEV_KUBE_CONFIG_PATH"))), deploymentNames, namespace);
     }
 
     @BeforeEach
@@ -167,7 +167,7 @@ public class StackTest {
         assertExpectedNotInDatabase();
 
         putMessageToKafka();
-        pollKafkaTopicAndAssertEventData(eventsOutputCheck.checkForEventOutput(consumer,destinationTopic,5,15000,true));
+        pollKafkaTopicAndAssertEventData(eventsOutputCheck.checkForEventOutput(consumer, destinationTopic, 5, 15000, true));
         pollRequests(PATH_ID + expectedId);
 
         assertResponseAsExpected();
@@ -175,7 +175,7 @@ public class StackTest {
 
     private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedPriceEvent) throws InterruptedException, IOException {
         assertNotNull(receivedPriceEvent.records(new TopicPartition(destinationTopic, 0)).get(0), "Product Event not sent");
-        PriceEvent priceEventData = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(destinationTopic, 0)).get(0).value(),PriceEvent.class);
+        PriceEvent priceEventData = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(destinationTopic, 0)).get(0).value(), PriceEvent.class);
         assertEventData(priceEventData);
     }
 
@@ -186,7 +186,7 @@ public class StackTest {
 
     private void putMessageToKafka() throws ExecutionException, InterruptedException, TransformerException {
         try {
-            ProducerRecord<String, String> producerRecord = new ProducerRecord<>(sourceTopic,0,null, serialize(document));
+            ProducerRecord<String, String> producerRecord = new ProducerRecord<>(sourceTopic, 0, null, serialize(document));
             Future<SendResult<String, String>> record = kafkaTemplate.send(producerRecord);
             kafkaTemplate.flush();
         } catch (Exception exception) {
@@ -203,7 +203,7 @@ public class StackTest {
         assertExpectedNotInWholesaleDatabase();
 
         putWholesaleMessageToKafka();
-        pollKafkaTopicAndAssertEventDataForWholesale(eventsOutputCheck.checkForEventOutput(consumer,wholesaleDestinationTopic,5,15000,true));
+        pollKafkaTopicAndAssertEventDataForWholesale(eventsOutputCheck.checkForEventOutput(consumer, wholesaleDestinationTopic, 5, 15000, true));
         pollRequests(PATH_ID + expectedId + "/PRICELIST/88");
 
         assertResponseAsExpected();
@@ -220,7 +220,7 @@ public class StackTest {
 
     private void putWholesaleMessageToKafka() throws ExecutionException, InterruptedException, TransformerException {
         try {
-            ProducerRecord<String, String> producerRecord = new ProducerRecord<>(wholesalesourceTopic,0,null, serialize(document));
+            ProducerRecord<String, String> producerRecord = new ProducerRecord<>(wholesalesourceTopic, 0, null, serialize(document));
             Future<SendResult<String, String>> record = kafkaTemplate.send(producerRecord);
             kafkaTemplate.flush();
         } catch (Exception exception) {
@@ -230,7 +230,7 @@ public class StackTest {
 
     private void pollKafkaTopicAndAssertEventDataForWholesale(final ConsumerRecords<String, String> receivedPriceEvent) throws InterruptedException, IOException {
         assertNotNull(receivedPriceEvent.records(new TopicPartition(wholesaleDestinationTopic, 0)).get(0), "Product Event not sent");
-        PriceEvent priceEventData = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(wholesaleDestinationTopic, 0)).get(0).value(),PriceEvent.class);
+        PriceEvent priceEventData = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(wholesaleDestinationTopic, 0)).get(0).value(), PriceEvent.class);
         assertEventData(priceEventData);
     }
 
