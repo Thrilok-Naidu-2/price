@@ -23,21 +23,19 @@ jar {
 
 dependencies {
 
-    implementation "ch.qos.logback:logback-access:1.4.14"
+    implementation "ch.qos.logback.access:common:2.0.3"
     implementation "com.fasterxml.jackson.core:jackson-annotations"
-    implementation "com.fasterxml.jackson.core:jackson-databind"
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework.kafka:spring-kafka"
 
-    implementation "com.marksandspencer:common-utils:3.3.2"
-    implementation "com.thoughtworks.xstream:xstream:1.4.20"
+    implementation "com.marksandspencer:common-utils:3.3.3"
 
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
     acceptanceTestImplementation "io.rest-assured:json-schema-validator"
     acceptanceTestImplementation "io.rest-assured:rest-assured"
-    acceptanceTestImplementation ("com.marksandspencer:common-test-utils:3.3.2")  {
+    acceptanceTestImplementation ("com.marksandspencer:common-test-utils:3.3.3")  {
         exclude group: 'io.confluent.ksql', module: 'ksqldb-api-client'
         exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
     }

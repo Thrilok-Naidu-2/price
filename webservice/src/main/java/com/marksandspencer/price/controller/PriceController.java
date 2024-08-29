@@ -1,7 +1,6 @@
 package com.marksandspencer.price.controller;
 
-import com.github.fge.jsonschema.core.exceptions.ProcessingException;
-import com.github.fge.jsonschema.core.report.ProcessingReport;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
 import com.marksandspencer.price.domain.PriceEnums;
@@ -9,11 +8,11 @@ import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.domain.response.MessageResponse;
-import com.marksandspencer.price.exception.ServerException;
 import com.marksandspencer.price.exception.ValidationException;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.utility.DateUtility;
-import com.marksandspencer.utils.json.util.ValidationJsonUtils;
+import com.marksandspencer.utils.json.util.JsonValidationUtils;
+import com.networknt.schema.ValidationMessage;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.v3.oas.annotations.Operation;
@@ -30,9 +29,9 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
 
 @RestController
 @RequestMapping(value = "/api/prices", produces = {"application/json"})
@@ -57,7 +56,9 @@ public class PriceController {
 
     private Integer maximumPageSizeForPrice = 100;
 
-    private    String schemaPath = "/contract/raml/requests/request-productIds.schema.json";
+    private static final String SCHEMA_PATH = "contract/raml/requests/";
+
+    private static final String SCHEMA_NAME = "request-productIds.schema.json";
 
     public PriceController(PriceService priceService) {
         this.priceService = priceService;
@@ -223,13 +224,10 @@ public class PriceController {
     }
 
     private void validateSearchRequest(ProductIds productIds) {
-        try {
-            final ProcessingReport report = ValidationJsonUtils.getJsonValidationReport(productIds, "resource:" + schemaPath);
-            if (!report.isSuccess()) {
-                throw new ValidationException(report.toString());
-            }
-        } catch (final IOException | ProcessingException e) {
-            throw new ServerException("Unable to load json schema");
+        JsonValidationUtils jsonValidationUtils = new JsonValidationUtils(SCHEMA_PATH, new ObjectMapper());
+        Set<ValidationMessage> validationMessages = jsonValidationUtils.validateObjectAgainstSchema(productIds, SCHEMA_NAME);
+        if (validationMessages.size() != 0) {
+            throw new ValidationException(validationMessages.toString());
         }
     }
 

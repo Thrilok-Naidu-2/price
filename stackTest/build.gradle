@@ -43,10 +43,10 @@ dependencies {
     stackTestImplementation "org.springframework.boot:spring-boot-starter-web"
     stackTestImplementation "org.springframework.kafka:spring-kafka"
 
-    stackTestImplementation "com.marksandspencer:common-utils:3.3.2"
-    stackTestImplementation "io.github.hakky54:sslcontext-kickstart:7.4.11"
-    stackTestImplementation "org.apache.httpcomponents:httpclient:4.5.6"
-    stackTestImplementation ("com.marksandspencer:common-test-utils:3.3.2") {
+    stackTestImplementation "com.marksandspencer:common-utils:3.3.3"
+    stackTestImplementation "io.github.hakky54:sslcontext-kickstart:8.3.6"
+    stackTestImplementation "org.apache.httpcomponents.client5:httpclient5:5.3.1"
+    stackTestImplementation ("com.marksandspencer:common-test-utils:3.3.3") {
         exclude group: 'io.confluent.ksql', module: 'ksqldb-api-client'
         exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
     }

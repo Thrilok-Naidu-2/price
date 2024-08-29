@@ -122,7 +122,7 @@ public class AcceptanceTest {
 
     private static final String BODY_POST_MALFORMED_PRODUCTID_JSON = "{\"labelType\": }\"X\"}";
 
-    private static final String ERROR_MSG_MALFORMEDJSON = "error: object has missing required properties ([\"productIds\"])";
+    private static final String ERROR_MSG_MALFORMEDJSON = "[$: required property 'productIds' not found]";
 
     private static final String ERROR_MSG_INVALIDJSON = "JSON parse error: Unexpected character ('}' (code 125))";
 
@@ -438,11 +438,16 @@ public class AcceptanceTest {
     public void shouldThrowValidationExceptionForInvalidJsonFields() {
 
         final String pathVal = baseUrl + port + priceServiceUri + "retailPrice" + SLASH_SYMB + LEVEL_STR + SLASH_SYMB + nodeId01;
-        given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+        given().config(relaxedValidationConfig)
+                .contentType(ContentType.JSON)
                 .body(BODY_POST_INVALID_PRODUCTID_JSON)
-                .post(pathVal).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST)
+                .post(pathVal)
+                .then()
+                .contentType(ContentType.JSON)
+                .statusCode(HttpStatus.SC_BAD_REQUEST)
                 .body(MESSAGE_STR, containsString(ERROR_MSG_MALFORMEDJSON))
-                .and().body(MESSAGE_STR, containsString(INFO_REFERENCE));
+                .and()
+                .body(MESSAGE_STR, containsString(INFO_REFERENCE));
     }
 
     @Test
