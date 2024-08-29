@@ -18,7 +18,7 @@ jar {
 }
 
 dependencies {
-    implementation "ch.qos.logback.access:common:2.0.3"
+    implementation "ch.qos.logback:logback-access:1.5.7"
     implementation "org.apache.commons:commons-lang3"
     implementation "com.google.code.gson:gson"
     implementation "com.marksandspencer:common-extractor-events:3.3.3"
