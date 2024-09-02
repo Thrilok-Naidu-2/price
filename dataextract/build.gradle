@@ -32,7 +32,6 @@ dependencies {
     implementation "io.prometheus:simpleclient:0.16.0"
 
     implementation "com.marksandspencer:blob-framework:1.0.8"
-    implementation "ch.qos.logback:logback-access"
 
     implementation "commons-io:commons-io:2.16.1"
     testImplementation "joda-time:joda-time:2.12.7"
