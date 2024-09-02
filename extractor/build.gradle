@@ -19,8 +19,6 @@ jar {
 }
 
 dependencies {
-
-    implementation "ch.qos.logback:logback-access:1.5.7"
     implementation "com.fasterxml.jackson.core:jackson-annotations"
     implementation "com.fasterxml.jackson.core:jackson-databind"
     implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310"
@@ -41,6 +39,10 @@ dependencies {
         exclude group: 'io.confluent.ksql', module: 'ksqldb-api-client'
         exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
     }
+
+    //Synk transitive dependency fix
+    implementation "org.mozilla:rhino:1.7.12"
+    implementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
 }
 
 bootJar {

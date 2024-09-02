@@ -27,7 +27,6 @@ repositories {
 }
 
 dependencies {
-    implementation "ch.qos.logback:logback-access:1.5.7"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "org.springframework.kafka:spring-kafka"
@@ -47,6 +46,10 @@ dependencies {
     integrationTestImplementation "org.springframework.kafka:spring-kafka-test"
     acceptanceTestImplementation "com.marksandspencer:common-test-utils:3.3.3"
     integrationTestImplementation "com.marksandspencer:common-test-utils:3.3.3"
+
+    //Synk transitive dependency fix
+    implementation "org.mozilla:rhino:1.7.12"
+    implementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
 }
 
 bootJar {

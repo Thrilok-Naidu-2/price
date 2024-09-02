@@ -24,7 +24,7 @@
             <customFields>{"app": "price-service-dataextract"}</customFields>
         </encoder>
         <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
-            <evaluator class="ch.qos.logback.access.net.URLEvaluator">
+            <evaluator class="ch.qos.logback.access.common.net.URLEvaluator">
                 <URL>/actuator</URL>
             </evaluator>
             <onMismatch>NEUTRAL</onMismatch>

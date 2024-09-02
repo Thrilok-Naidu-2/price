@@ -22,7 +22,6 @@ jar {
 }
 
 dependencies {
-    implementation "ch.qos.logback:logback-access:1.5.7"
     implementation "com.fasterxml.jackson.core:jackson-annotations"
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "org.apache.commons:commons-lang3"
@@ -38,6 +37,10 @@ dependencies {
         exclude group: 'io.confluent.ksql', module: 'ksqldb-api-client'
         exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
     }
+
+    //Synk transitive dependency fix
+    implementation "org.mozilla:rhino:1.7.12"
+    implementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
 }
 
 bootJar {
