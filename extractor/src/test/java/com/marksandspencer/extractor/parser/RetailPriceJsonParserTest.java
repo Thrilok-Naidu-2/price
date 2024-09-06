@@ -12,47 +12,47 @@ import org.mockito.quality.Strictness;
 @MockitoSettings(strictness = Strictness.LENIENT) //TODO Refactor the tests so as to remove the 'LINIENT' strictness
 public class RetailPriceJsonParserTest extends AbstractRetailPriceParserTest {
 
-	private I0020MessageAssembly i0020MessageAssembly = new I0020MessageAssembly();
+    private I0020MessageAssembly i0020MessageAssembly = new I0020MessageAssembly();
 
-	@Test
-	public void shouldReturnPriceForOrganisationMessage() throws Exception {
-		usingMessage(i0020MessageAssembly.assembleOrganisationData());
+    @Test
+    public void shouldReturnPriceForOrganisationMessage() throws Exception {
+        usingMessage(i0020MessageAssembly.assembleOrganisationData());
 
-		expect(OrganisationPriceFactory.buildPriceWithoutMergedPriceInfo());
+        expect(OrganisationPriceFactory.buildPriceWithoutMergedPriceInfo());
 
-		parseMessage();
+        parseMessage();
 
-		assertActualIsAsExpected();
-	}
+        assertActualIsAsExpected();
+    }
 
-	@Test
-	public void shouldReturnPricesForPriceListMessageWithFullPriceAndMarkdownPrice() throws Exception {
-		usingMessage(i0020MessageAssembly.assembleDataWithFullPriceAndMarkdown());
+    @Test
+    public void shouldReturnPricesForPriceListMessageWithFullPriceAndMarkdownPrice() throws Exception {
+        usingMessage(i0020MessageAssembly.assembleDataWithFullPriceAndMarkdown());
 
-		expect(PriceListPriceFactory.buildPriceWithTprWithoutMergedPriceInfo());
+        expect(PriceListPriceFactory.buildPriceWithTprWithoutMergedPriceInfo());
 
-		parseMessage();
-		assertActualIsAsExpected();
-	}
+        parseMessage();
+        assertActualIsAsExpected();
+    }
 
-	@Test
-	public void shouldReturnPriceForPriceListMessageWithFullPrice() throws Exception {
-		usingMessage(i0020MessageAssembly.assemblePriceListData());
+    @Test
+    public void shouldReturnPriceForPriceListMessageWithFullPrice() throws Exception {
+        usingMessage(i0020MessageAssembly.assemblePriceListData());
 
-		expect(PriceListPriceFactory.buildPriceWithoutMergedPriceInfo());
+        expect(PriceListPriceFactory.buildPriceWithoutMergedPriceInfo());
 
-		parseMessage();
-		assertActualIsAsExpected();
-	}
+        parseMessage();
+        assertActualIsAsExpected();
+    }
 
-	@Test
-	public void shouldReturnPriceForOrganisationMessageWithMultipleCurrencies() throws Exception {
-		usingMessage(i0020MessageAssembly.assembleOrganisationDataWithMultipleCurrencies());
+    @Test
+    public void shouldReturnPriceForOrganisationMessageWithMultipleCurrencies() throws Exception {
+        usingMessage(i0020MessageAssembly.assembleOrganisationDataWithMultipleCurrencies());
 
-		expect(OrganisationPriceFactory.buildMulticurrencyPriceWithoutMergedPriceInfo());
+        expect(OrganisationPriceFactory.buildMulticurrencyPriceWithoutMergedPriceInfo());
 
-		parseMessage();
-		assertActualIsAsExpected();
-	}
+        parseMessage();
+        assertActualIsAsExpected();
+    }
 
 }

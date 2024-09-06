@@ -2,13 +2,12 @@ package com.marksandspencer.price.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
-
 import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.util.List;
@@ -19,12 +18,12 @@ import java.util.List;
         "assortmentListType",
         "priceHierarchies",
         "adminPrice"
-		})
+        })
 
 public abstract class Price {
 
-	@JsonProperty
-	@Id
+    @JsonProperty
+    @Id
     @Field(value = "_id")
     @Schema(description = "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. This is taken from the I0020 AssortmentList/ArticleNo or I0165 Pricing/ArticleNo")
     private String productId;
@@ -89,9 +88,13 @@ public abstract class Price {
 
     @Override
     public boolean equals(final Object o) {
-        if (this == o) return true;
+        if (this == o) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
 
         final Price price = (Price) o;
 

@@ -5,17 +5,17 @@ import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceByCurrency;
 import com.marksandspencer.price.domain.PriceByUnitOfPrice;
+import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceHierarchy;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
-import com.marksandspencer.price.domain.PriceEnums;
-import com.marksandspencer.price.domain.PriceListingByStartDate;
+import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.exception.PriceRuntimeWebserviceException;
 import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
 import com.marksandspencer.price.utility.CommonUtils;
-import com.marksandspencer.price.exception.NoPriceFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -123,7 +123,7 @@ public abstract class PriceRetriever {
 
             }
         }
-        logger.info("isPriceAvailable {}" , isPriceAvailable);
+        logger.info("isPriceAvailable {}", isPriceAvailable);
         return isPriceAvailable;
     }
 

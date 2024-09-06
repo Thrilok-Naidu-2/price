@@ -16,79 +16,79 @@ import org.springframework.context.annotation.Configuration;
 @EnableCaching
 @Configuration
 @ComponentScan(value = {"com.marksandspencer.utils.middleware", "com.marksandspencer.extractor",
-		"com.marksandspencer.utils.xstream"})
+        "com.marksandspencer.utils.xstream"})
 public class ApplicationConfig {
 
-	@Value("${spring.data.mongodb.priceCollectionName}")
-	private String priceCollectionName;
+    @Value("${spring.data.mongodb.priceCollectionName}")
+    private String priceCollectionName;
 
-	@Value("${spring.data.mongodb.wholeSalePriceCollectionName}")
-	private String wholeSalePriceCollectionName;
+    @Value("${spring.data.mongodb.wholeSalePriceCollectionName}")
+    private String wholeSalePriceCollectionName;
 
-	@Value("${spring.data.mongodb.priceDataIntegrityCollectionName}")
-	private String priceDataIntegrityCollectionName;
+    @Value("${spring.data.mongodb.priceDataIntegrityCollectionName}")
+    private String priceDataIntegrityCollectionName;
 
-	@Value("${spring.data.mongodb.priceDataIntegrityResultCollectionName}")
-	private String priceDataIntegrityResultCollectionName;
+    @Value("${spring.data.mongodb.priceDataIntegrityResultCollectionName}")
+    private String priceDataIntegrityResultCollectionName;
 
-	@Value("${spring.data.mongodb.filteredPriceEventsCollectionName}")
-	private String filteredPriceEventsCollectionName;
+    @Value("${spring.data.mongodb.filteredPriceEventsCollectionName}")
+    private String filteredPriceEventsCollectionName;
 
-	@Bean
-	public XStream i0882XStream() {
-		XStream xStream = XStreamFactory.buildXStream(I0882Message.class);
-		xStream.addPermission(NoTypePermission.NONE); //forbid everything
-		xStream.allowTypes(new Class[] {I0882Message.class});
-		return  xStream;
-	}
+    @Bean
+    public XStream i0882XStream() {
+        XStream xstream = XStreamFactory.buildXStream(I0882Message.class);
+        xstream.addPermission(NoTypePermission.NONE); //forbid everything
+        xstream.allowTypes(new Class[] {I0882Message.class});
+        return  xstream;
+    }
 
-	@Bean
-	public CollectorRegistry collectorRegistry() {
-		return CollectorRegistry.defaultRegistry;
-	}
+    @Bean
+    public CollectorRegistry collectorRegistry() {
+        return CollectorRegistry.defaultRegistry;
+    }
 
-	@Bean
-	ValidationJsonUtils validationJsonUtils() {
-		return new ValidationJsonUtils("resource:data-integrity.schema.json");
-	}
+    @Bean
+    ValidationJsonUtils validationJsonUtils() {
+        return new ValidationJsonUtils("resource:data-integrity.schema.json");
+    }
 
-	public String getPriceCollectionName() {
-		return priceCollectionName;
-	}
+    public String getPriceCollectionName() {
+        return priceCollectionName;
+    }
 
-	public void setPriceCollectionName(String priceCollectionName) {
-		this.priceCollectionName = priceCollectionName;
-	}
+    public void setPriceCollectionName(String priceCollectionName) {
+        this.priceCollectionName = priceCollectionName;
+    }
 
-	public String getWholeSalePriceCollectionName() {
-		return wholeSalePriceCollectionName;
-	}
+    public String getWholeSalePriceCollectionName() {
+        return wholeSalePriceCollectionName;
+    }
 
-	public void setWholesalePriceCollectionName(String wholeSalePriceCollectionName) {
-		this.wholeSalePriceCollectionName = wholeSalePriceCollectionName;
-	}
+    public void setWholesalePriceCollectionName(String wholeSalePriceCollectionName) {
+        this.wholeSalePriceCollectionName = wholeSalePriceCollectionName;
+    }
 
-	public String getPriceDataIntegrityCollectionName() {
-		return priceDataIntegrityCollectionName;
-	}
+    public String getPriceDataIntegrityCollectionName() {
+        return priceDataIntegrityCollectionName;
+    }
 
-	public void setPriceDataIntegrityCollectionName(String priceDataIntegrityCollectionName) {
-		this.priceDataIntegrityCollectionName = priceDataIntegrityCollectionName;
-	}
+    public void setPriceDataIntegrityCollectionName(String priceDataIntegrityCollectionName) {
+        this.priceDataIntegrityCollectionName = priceDataIntegrityCollectionName;
+    }
 
-	public String getPriceDataIntegrityResultCollectionName() {
-		return priceDataIntegrityResultCollectionName;
-	}
+    public String getPriceDataIntegrityResultCollectionName() {
+        return priceDataIntegrityResultCollectionName;
+    }
 
-	public void setPriceDataIntegrityResultCollectionName(String priceDataIntegrityResultCollectionName) {
-		this.priceDataIntegrityResultCollectionName = priceDataIntegrityResultCollectionName;
-	}
+    public void setPriceDataIntegrityResultCollectionName(String priceDataIntegrityResultCollectionName) {
+        this.priceDataIntegrityResultCollectionName = priceDataIntegrityResultCollectionName;
+    }
 
-	public String getFilteredPriceEventsCollectionName() {
-		return filteredPriceEventsCollectionName;
-	}
+    public String getFilteredPriceEventsCollectionName() {
+        return filteredPriceEventsCollectionName;
+    }
 
-	public void setFilteredPriceEventsCollectionName(String filteredPriceEventsCollectionName) {
-		this.filteredPriceEventsCollectionName = filteredPriceEventsCollectionName;
-	}
+    public void setFilteredPriceEventsCollectionName(String filteredPriceEventsCollectionName) {
+        this.filteredPriceEventsCollectionName = filteredPriceEventsCollectionName;
+    }
 }

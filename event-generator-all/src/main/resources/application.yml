@@ -46,6 +46,8 @@ spring:
 
 
 logging:
+  pattern:
+    dateformat: yyyy-MM-dd HH:mm:ss.SSS
   level:
     root: ERROR
     com.marksandspencer: INFO

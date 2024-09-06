@@ -4,10 +4,10 @@ package com.marksandspencer.extractor.processor;
 import com.marksandspencer.extractor.domain.kafka.A11Report;
 import com.marksandspencer.extractor.domain.kafka.Record;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
-import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.wrapper.PriceByCurrencyWrapper;
 import com.marksandspencer.extractor.domain.wrapper.PriceByUnitOfPriceWrapper;
 import com.marksandspencer.extractor.repository.PriceRepository;
@@ -92,7 +92,7 @@ public class TprDeletionProcessor {
                                 }
 
                             } else {
-                                logger.info("NodeId {} is not present for Article {} in the price collection", filteredGlnToSapSiteCodeCache.get().getId() , record.getProductId());
+                                logger.info("NodeId {} is not present for Article {} in the price collection", filteredGlnToSapSiteCodeCache.get().getId(), record.getProductId());
                             }
 
                         } else {

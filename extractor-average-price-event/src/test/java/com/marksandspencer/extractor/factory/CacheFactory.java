@@ -10,9 +10,6 @@ import java.util.List;
 public class CacheFactory {
 
     public static List<BuomValuesCache> createBuomValuesCache() {
-
-        List<BuomValuesCache> buomList = new ArrayList<>();
-
         BuomValuesCache bumValuesCache = new BuomValuesCache();
         bumValuesCache.setId("000000000000000001");
         bumValuesCache.setValue("1");
@@ -37,6 +34,7 @@ public class CacheFactory {
         bumValuesCache3.setValue2("3");
         bumValuesCache3.setValue3(null);
 
+        List<BuomValuesCache> buomList = new ArrayList<>();
         buomList.add(bumValuesCache);
         buomList.add(bumValuesCache1);
         buomList.add(bumValuesCache2);

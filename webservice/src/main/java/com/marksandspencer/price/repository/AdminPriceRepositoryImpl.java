@@ -14,42 +14,39 @@ import java.util.Date;
 @Component
 public class AdminPriceRepositoryImpl implements AdminPriceRepository {
 
-	private final MongoTemplate mongoTemplate;
+    private final MongoTemplate mongoTemplate;
 
-	@Value("${spring.data.mongodb.collectionName}")
-	private String collectionName;
+    @Value("${spring.data.mongodb.collectionName}")
+    private String collectionName;
 
-	private static final String NODE_ID_NA = "NA";
+    private static final String NODE_ID_NA = "NA";
 
-	@Autowired
-	public AdminPriceRepositoryImpl(final MongoTemplate mongoTemplate) {
-		this.mongoTemplate = mongoTemplate;
-	}
+    @Autowired
+    public AdminPriceRepositoryImpl(final MongoTemplate mongoTemplate) {
+        this.mongoTemplate = mongoTemplate;
+    }
 
-	public void updateAdminPrice(String productId, String labelType) {
-		try {
-
-			MongoCollection<?> priceCollection =  mongoTemplate.getCollection(collectionName);
-
-			final BasicDBObject queryDbo = new BasicDBObject();
-			queryDbo.append("_id", productId);
-
-			final BasicDBObject adminDbo = new BasicDBObject();
-			final BasicDBObject adminRootDbo = new BasicDBObject();
-			final BasicDBObject adminUpdateDbo = new BasicDBObject();
-			Date lastUpdated = java.util.Date.from(Instant.now());
-			adminDbo.put("labelType", labelType);
-			adminDbo.put("lastUpdatedTimeStamp", lastUpdated);
-			adminRootDbo.put("adminPrice", adminDbo);
-			adminRootDbo.put("createdTimeStamp", lastUpdated);
-			adminRootDbo.put("lastUpdatedNodeId", NODE_ID_NA);
-			adminUpdateDbo.append("$set", adminRootDbo);
-			priceCollection.updateOne(queryDbo, adminUpdateDbo);
+    public void updateAdminPrice(String productId, String labelType) {
+        try {
+            final BasicDBObject queryDbo = new BasicDBObject();
+            queryDbo.append("_id", productId);
+            final BasicDBObject adminDbo = new BasicDBObject();
+            final BasicDBObject adminRootDbo = new BasicDBObject();
+            final BasicDBObject adminUpdateDbo = new BasicDBObject();
+            Date lastUpdated = java.util.Date.from(Instant.now());
+            adminDbo.put("labelType", labelType);
+            adminDbo.put("lastUpdatedTimeStamp", lastUpdated);
+            adminRootDbo.put("adminPrice", adminDbo);
+            adminRootDbo.put("createdTimeStamp", lastUpdated);
+            adminRootDbo.put("lastUpdatedNodeId", NODE_ID_NA);
+            adminUpdateDbo.append("$set", adminRootDbo);
+            MongoCollection<?> priceCollection =  mongoTemplate.getCollection(collectionName);
+            priceCollection.updateOne(queryDbo, adminUpdateDbo);
 
 
-		} catch (Exception exception) {
-			throw new DataAccessException("Exception while updating price", exception);
-		}
+        } catch (Exception exception) {
+            throw new DataAccessException("Exception while updating price", exception);
+        }
 
-	}
+    }
 }

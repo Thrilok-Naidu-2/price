@@ -25,6 +25,8 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 logging:
+  pattern:
+    dateformat: yyyy-MM-dd HH:mm:ss.SSS
   level:
     root: ERROR
     com.marksandspencer: INFO

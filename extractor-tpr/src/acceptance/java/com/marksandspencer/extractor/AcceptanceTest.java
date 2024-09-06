@@ -15,6 +15,7 @@ import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
+import io.restassured.module.jsv.JsonSchemaValidator;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
@@ -34,7 +35,6 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import io.restassured.module.jsv.JsonSchemaValidator;
 
 import java.io.IOException;
 import java.time.Duration;
@@ -45,10 +45,9 @@ import java.util.concurrent.TimeUnit;
 
 import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
 import static org.hamcrest.MatcherAssert.assertThat;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 
 @ExtendWith(SpringExtension.class)
@@ -94,9 +93,9 @@ public class AcceptanceTest {
 
     private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
 
-    private final String productId_1 = "000000000060109377";
+    private final String productId1 = "000000000060109377";
 
-    private final String productId_2 = "000000000060109378";
+    private final String productId2 = "000000000060109378";
 
     @RegisterExtension
     public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
@@ -221,7 +220,7 @@ public class AcceptanceTest {
 
 
     private void assertTheRecordSavedInMongoContainer() {
-        Optional<Price> updatedPrice = priceRepository.findByProductId(productId_1);
+        Optional<Price> updatedPrice = priceRepository.findByProductId(productId1);
         assertNotNull(updatedPrice);
         assertEquals("5012068014535", updatedPrice.get().getLastUpdatedNodeId());
         assertEquals(1, updatedPrice.get().getPriceHierarchies().get(1).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getVka0PriceInfoList().size());
@@ -233,7 +232,7 @@ public class AcceptanceTest {
     }
 
     private void assertTheRecordSavedInMongoContainerForTest2() {
-        Optional<Price> updatedPrice = priceRepository.findByProductId(productId_2);
+        Optional<Price> updatedPrice = priceRepository.findByProductId(productId2);
         assertNotNull(updatedPrice);
         assertEquals("5012068011848", updatedPrice.get().getLastUpdatedNodeId());
         assertEquals(2, updatedPrice.get().getPriceHierarchies().get(1).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getVka0PriceInfoList().size());
@@ -250,7 +249,7 @@ public class AcceptanceTest {
     private void assertEventData1(MongoEvent priceRawMongoEventData1) {
         testOutputEventSchema(priceRawMongoEventData1);
         Price priceEvent = mongoTemplate.getConverter().read(Price.class, priceRawMongoEventData1.getFullDocument());
-        assertEquals(priceEvent.getProductId(), productId_1);
+        assertEquals(priceEvent.getProductId(), productId1);
         assertEquals(1, priceEvent.getPriceHierarchies().get(1).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getVka0PriceInfoList().size());
         assertEquals(1, priceEvent.getPriceHierarchies().get(1).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().size());
         assertEquals("0500032992", priceEvent.getPriceHierarchies().get(1).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getPromotion());
@@ -274,7 +273,7 @@ public class AcceptanceTest {
     private void assertEventDataForTest2(MongoEvent priceRawMongoEventData1) {
         testOutputEventSchema(priceRawMongoEventData1);
         Price priceEvent = mongoTemplate.getConverter().read(Price.class, priceRawMongoEventData1.getFullDocument());
-        assertEquals(priceEvent.getProductId(), productId_2);
+        assertEquals(priceEvent.getProductId(), productId2);
         assertEquals("5012068011848", priceEvent.getLastUpdatedNodeId());
         /*As per the test scenario the first record in the priceByCurrency Array the info list arrays should not be updated*/
         assertEquals(2, priceEvent.getPriceHierarchies().get(1).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getVka0PriceInfoList().size());

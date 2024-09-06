@@ -2,9 +2,9 @@ package com.marksandspencer.extractor;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marksandspencer.extractor.exception.PriceEventException;
 import com.marksandspencer.extractor.domain.Price;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
+import com.marksandspencer.extractor.exception.PriceEventException;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
@@ -41,9 +41,9 @@ import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.not;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 

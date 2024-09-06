@@ -136,7 +136,7 @@ public class OutOfSequencePriceIntegrationTest {
     }
 
     private void processMessage(String topic) throws Exception {
-        for (String messageFromFile:priceMessage) {
+        for (String messageFromFile  : priceMessage) {
             putMessageOnKafka(topic, messageFromFile);
             listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
             listener.resetLatch();
@@ -151,7 +151,7 @@ public class OutOfSequencePriceIntegrationTest {
     }
 
     private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
-        final Javers javers = 	JaversBuilder.javers()
+        final Javers javers =     JaversBuilder.javers()
                 .registerEntity(new EntityDefinition(PriceHierarchy.class, "level", Arrays.asList("lastUpdatedEs")))
                 .build();
         final Diff diff = javers.compare(expectedPrice, actualPrice);

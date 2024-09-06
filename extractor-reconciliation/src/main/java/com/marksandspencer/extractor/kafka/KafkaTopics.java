@@ -49,11 +49,11 @@ public class KafkaTopics {
     }
 
     public  List<String> getTopics() {
-        List<String> topics = new ArrayList<>();
         Map<String, List<String>> topicMap = new HashMap<>();
         topicMap.put("i0020", getI0020());
         topicMap.put("i0165", getI0165());
         topicMap.put("i0036", getI0036());
+        List<String> topics = new ArrayList<>();
         topics.addAll(topicMap.get(listeningInterface));
         return topics;
     }

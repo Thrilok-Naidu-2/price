@@ -10,9 +10,9 @@ import com.marksandspencer.dataextract.exception.PriceRuntimeException;
 import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 import com.marksandspencer.utils.serverless.domain.DynamicPodAppProperties;
 
-import javax.annotation.Resource;
 import java.util.HashMap;
 import java.util.Map;
+import javax.annotation.Resource;
 
 import static com.marksandspencer.utils.logging.LoggingConstants.SELECTED_MDC_KEYS_FOR_THREADS;
 
@@ -33,7 +33,7 @@ public class DataExtractHelper {
 
     public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
                              final ParallelDataExtractUtils parallelDataExtractUtils, KafkaConfig kafkaConfig) {
-        this.statusHelper = statusHelper ;
+        this.statusHelper = statusHelper;
         this.blobAccountConfig = blobAccountConfig;
         this.databaseConfig = databaseConfig;
         this.parallelDataExtractUtils = parallelDataExtractUtils;
@@ -41,6 +41,7 @@ public class DataExtractHelper {
     }
 
     /** Creates DataExtractVariables and populates environment variable to be passed to k8s pod.
+     *
      * @param priceRequest Input pricerequest.
      * @param statusId MongoId of parallel price dataextractstatus.
      * @return DataExtractVariables
@@ -52,11 +53,12 @@ public class DataExtractHelper {
     }
 
     /** Populates a map of Kubernetes Pod environment variable.
+     *
      * @param priceRequest Input pricerequest.
      * @param statusId MongoId of parallel price dataextractstatus.
      * @return Map of K8s Enviroment variable.
      */
-    public Map<String, String> populateDataExtractEnvironmentVariables(final PriceRequest priceRequest , final String statusId, final String transactionIdKey, final String transactionId) {
+    public Map<String, String> populateDataExtractEnvironmentVariables(final PriceRequest priceRequest, final String statusId, final String transactionIdKey, final String transactionId) {
         final Map<String, String> kubeEnvironmentVariable = new HashMap<>();
         final DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(priceRequest.getUrl());
         final String collectionName = getCollection(priceRequest.getGroup());
@@ -71,11 +73,11 @@ public class DataExtractHelper {
 
         kubeEnvironmentVariable.put("accountName", blobAccountConfig.getAccountName());
         kubeEnvironmentVariable.put("accountKey", blobAccountConfig.getAccountKey());
-        kubeEnvironmentVariable.put("blobName", dataExtractStatus.getBlobName() );
+        kubeEnvironmentVariable.put("blobName", dataExtractStatus.getBlobName());
         kubeEnvironmentVariable.put("containerName", blobAccountConfig.getContainerName());
         kubeEnvironmentVariable.put("storageAccessPolicyName", blobAccountConfig.getStorageAccessPolicyName());
         kubeEnvironmentVariable.put("accessExpiryInHours", blobAccountConfig.getExtractIntervalMap().containsKey(priceRequest.getExtractName()) ? blobAccountConfig.getExtractIntervalMap().get(priceRequest.getExtractName()) : blobAccountConfig.getAccessExpiryInHours());
-        kubeEnvironmentVariable.put("zipBlobName", dataExtractStatus.getZippedBlobName() );
+        kubeEnvironmentVariable.put("zipBlobName", dataExtractStatus.getZippedBlobName());
         kubeEnvironmentVariable.put("defaultEndPoint", blobAccountConfig.getDefaultEndPoint());
         kubeEnvironmentVariable.put("endPointSuffix", blobAccountConfig.getEndPointSuffix());
         kubeEnvironmentVariable.put("extractUrl", dataExtractStatus.getExtractUrl());

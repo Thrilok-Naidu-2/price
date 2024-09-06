@@ -29,11 +29,11 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.List;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Objects;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static com.marksandspencer.price.configuration.Constant.LAST_RETAIL_PRICE_NOT_FOUND;
@@ -220,14 +220,14 @@ public class PriceServiceImpl implements PriceService {
         if (price != null) {
             final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies().stream().map(priceHierarchy -> filterUnitOfPriceByEmptyPriceInfoList(priceHierarchy)).collect(Collectors.toList());
             if (logger.isInfoEnabled()) {
-                logger.info("Size of hier {}" , priceHierarchies.size());
+                logger.info("Size of hier {}", priceHierarchies.size());
             }
             for (PriceHierarchy priceHierarchy : priceHierarchies) {
-                logger.info("hier info {}" , priceHierarchy.getPriceByUnitOfPriceList());
+                logger.info("hier info {}", priceHierarchy.getPriceByUnitOfPriceList());
             }
             priceHierarchies.removeIf(priceHierarchy -> priceHierarchy.getPriceByUnitOfPriceList() == null);
             if (logger.isInfoEnabled()) {
-                logger.info("Size of hier after {}" , priceHierarchies.size());
+                logger.info("Size of hier after {}", priceHierarchies.size());
             }
             if (!priceHierarchies.isEmpty()) {
                 retailPrice.setPriceHierarchies(priceHierarchies);
@@ -235,7 +235,7 @@ public class PriceServiceImpl implements PriceService {
                 retailPrice = null;
             }
         }
-        logger.info("Retail price here ..{}" , retailPrice);
+        logger.info("Retail price here ..{}", retailPrice);
         return retailPrice;
     }
 
@@ -307,36 +307,36 @@ public class PriceServiceImpl implements PriceService {
         boolean var1 = isPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate);
         boolean var2 = isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate);
         logger.info("\n\nisPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate){}",  var1);
-        logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate){}" , var2 );
+        logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate){}", var2);
         return isPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate) || isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate);
     }
 
     public boolean isCurrentPriceDatingValid(final PriceInfo priceInfo, LocalDate startDate, LocalDate endDate) {
         boolean var1 = isPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate);
         boolean var2 = isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate);
-        logger.info("isPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate){}" , var1);
-        logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate){}" , var2 );
+        logger.info("isPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate){}", var1);
+        logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate){}", var2);
         return isPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate) || isCurrentPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate);
     }
 
     public boolean isPriceInfoStartingAfterDateAndEndingAfterDate(final PriceInfo priceInfo, final LocalDate startDate, final LocalDate endDate) {
         final LocalDate validFrom = priceInfo.getValidFrom();
-        logger.info("ValidFrom  {}" , validFrom);
+        logger.info("ValidFrom  {}", validFrom);
         boolean startDateIsAfterOrEqualsValidFrom = DateUtility.dateIsAfterOrEqualsGivenDate(validFrom, startDate);
         boolean validFromIsAfterEndDate = DateUtility.dateIsAfterGivenDate(endDate, validFrom);
 
-        logger.info("startDateIsAfterOrEqualsValidFrom  {}" , startDateIsAfterOrEqualsValidFrom);
+        logger.info("startDateIsAfterOrEqualsValidFrom  {}", startDateIsAfterOrEqualsValidFrom);
 
-        logger.info("validFromIsAfterEndDate  {}" , validFromIsAfterEndDate);
+        logger.info("validFromIsAfterEndDate  {}", validFromIsAfterEndDate);
         return startDateIsAfterOrEqualsValidFrom && validFromIsAfterEndDate;
     }
 
     public boolean isPriceInfoStartingBeforeDateAndEndingBeforeDate(final PriceInfo priceInfo, final LocalDate startDate, final LocalDate endDate) {
         boolean validFromIsAfterOrEqualsStartDate = DateUtility.dateIsAfterOrEqualsGivenDate(startDate, priceInfo.getValidFrom());
         boolean startDateIsAfterValidTo = DateUtility.dateIsAfterGivenDate(priceInfo.getValidTo(), startDate);
-        logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate \t validFromIsAfterOrEqualsStartDate  {}" , validFromIsAfterOrEqualsStartDate);
+        logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate \t validFromIsAfterOrEqualsStartDate  {}", validFromIsAfterOrEqualsStartDate);
 
-        logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate \t startDateIsAfterValidTo  {}" , startDateIsAfterValidTo);
+        logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate \t startDateIsAfterValidTo  {}", startDateIsAfterValidTo);
 
 
         return validFromIsAfterOrEqualsStartDate && startDateIsAfterValidTo;
@@ -345,9 +345,9 @@ public class PriceServiceImpl implements PriceService {
     public boolean isCurrentPriceInfoStartingBeforeDateAndEndingBeforeDate(final PriceInfo priceInfo, final LocalDate startDate, final LocalDate endDate) {
         boolean validFromIsAfterOrEqualsStartDate = DateUtility.dateIsAfterOrEqualsGivenDate(startDate, priceInfo.getValidFrom());
         boolean startDateIsAfterValidTo = DateUtility.dateIsAfterOrEqualsGivenDate(priceInfo.getValidTo(), startDate);
-        logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate \t validFromIsAfterOrEqualsStartDate  {}" , validFromIsAfterOrEqualsStartDate);
+        logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate \t validFromIsAfterOrEqualsStartDate  {}", validFromIsAfterOrEqualsStartDate);
 
-        logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate \t startDateIsAfterValidTo  {}" , startDateIsAfterValidTo);
+        logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate \t startDateIsAfterValidTo  {}", startDateIsAfterValidTo);
 
 
         return validFromIsAfterOrEqualsStartDate && startDateIsAfterValidTo;
@@ -368,21 +368,21 @@ public class PriceServiceImpl implements PriceService {
         List<PriceByUnitOfPrice> unitOfPriceList = priceHierarchy.getPriceByUnitOfPriceList().stream().map(priceByUnitOfPrice -> filterCurrencyByEmptyPriceInfoList(priceByUnitOfPrice)).collect(Collectors.toList());
         for (PriceByUnitOfPrice priceByUnitOfPrice : unitOfPriceList) {
             if (logger.isInfoEnabled()) {
-                logger.info("priceByUnitOfPrice {}" , priceByUnitOfPrice);
+                logger.info("priceByUnitOfPrice {}", priceByUnitOfPrice);
             }
         }
         if (logger.isInfoEnabled()) {
-            logger.info("unitOfPriceList size before {}" , unitOfPriceList.size());
+            logger.info("unitOfPriceList size before {}", unitOfPriceList.size());
         }
         unitOfPriceList.removeIf(Objects::isNull);
         if (logger.isInfoEnabled()) {
-            logger.info("unitOfPriceList size after {}" , unitOfPriceList.size());
+            logger.info("unitOfPriceList size after {}", unitOfPriceList.size());
         }
         if (unitOfPriceList.isEmpty()) {
             unitOfPriceList = null;
         }
         priceHierarchy.setPriceByUnitOfPriceList(unitOfPriceList);
-        logger.info("filterUnitOfPriceByEmptyPriceInfoList {}" , priceHierarchy.getPriceByUnitOfPriceList());
+        logger.info("filterUnitOfPriceByEmptyPriceInfoList {}", priceHierarchy.getPriceByUnitOfPriceList());
         return priceHierarchy;
     }
 

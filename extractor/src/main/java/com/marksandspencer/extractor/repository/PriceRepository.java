@@ -8,8 +8,8 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface PriceRepository extends MongoRepository<Price, String> {
 
-	Price findByProductId(final String productId);
+    Price findByProductId(final String productId);
 
-	@Query(value = "{ productId : { $eq: ?0 }, priceHierarchies : { $elemMatch : { nodeId : ?1 } } }")
-	Price findByProductIdAndHierarchyType(String productId, String nodeId);
+    @Query(value = "{ productId : { $eq: ?0 }, priceHierarchies : { $elemMatch : { nodeId : ?1 } } }")
+    Price findByProductIdAndHierarchyType(String productId, String nodeId);
 }

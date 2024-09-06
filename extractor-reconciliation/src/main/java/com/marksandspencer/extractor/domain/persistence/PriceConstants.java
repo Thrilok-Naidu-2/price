@@ -6,19 +6,19 @@ import java.util.Map;
 
 public class PriceConstants {
 
-	private PriceConstants() {}
+    private PriceConstants() {}
 
-	public static final Map<String, PriceEnums.AssortmentListType> assortmentListTypeMap;
+    public static final Map<String, PriceEnums.AssortmentListType> assortmentListTypeMap;
 
-	static {
+    static {
 
-		final Map<String, PriceEnums.AssortmentListType> assortmentListType = new HashMap<String, PriceEnums.AssortmentListType>();
+        final Map<String, PriceEnums.AssortmentListType> assortmentListType = new HashMap<String, PriceEnums.AssortmentListType>();
 
-		assortmentListType.put("A", PriceEnums.AssortmentListType.ClothingAndHome);
-		assortmentListType.put("B", PriceEnums.AssortmentListType.Foods);
-		assortmentListType.put("C", PriceEnums.AssortmentListType.Outlet);
+        assortmentListType.put("A", PriceEnums.AssortmentListType.ClothingAndHome);
+        assortmentListType.put("B", PriceEnums.AssortmentListType.Foods);
+        assortmentListType.put("C", PriceEnums.AssortmentListType.Outlet);
 
-		assortmentListTypeMap = Collections.unmodifiableMap(assortmentListType);
-	}
+        assortmentListTypeMap = Collections.unmodifiableMap(assortmentListType);
+    }
 
 }

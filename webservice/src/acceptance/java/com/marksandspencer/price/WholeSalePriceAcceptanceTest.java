@@ -1,13 +1,13 @@
 
 package com.marksandspencer.price;
 
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.service.WholesalePriceService;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -69,9 +69,9 @@ public class WholeSalePriceAcceptanceTest {
 
     private String wholeSalePricePath1 = "";
 
-    private String Path_0 =  "get(0).productId";
+    private String path0 =  "get(0).productId";
 
-    private String Path_1 = "get(1).productId";
+    private String path1 = "get(1).productId";
 
     @MockBean(name = "wholesalePriceService")
     private WholesalePriceService mockWholesalePriceService;
@@ -111,9 +111,17 @@ public class WholeSalePriceAcceptanceTest {
 
     private static final String PARAMETER_END_DATE = "endDate";
 
+    private static final String BODY_POST_INVALID_PRODUCTID_JSON = "{\"labelType\": \"X\"}";
+
+    private static final String MESSAGE_STR = "message";
+
+    private static final String ERROR_MSG_MALFORMEDJSON = "[$: required property 'productIds' not found]";
+
+    private static final String INFO_REFERENCE = "Info Reference:";
 
 
-/**
+
+    /**
      * Pre-test method to prepare the database for the tests.
      */
 
@@ -161,8 +169,8 @@ public class WholeSalePriceAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_OK)
-                .body(Path_0, equalTo(PRODUCT_1))
-                .body(Path_1, equalTo(PRODUCT_2));
+                .body(path0, equalTo(PRODUCT_1))
+                .body(path1, equalTo(PRODUCT_2));
         verify(mockWholesalePriceService, times(1)).getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, null, null);
     }
 
@@ -180,8 +188,8 @@ public class WholeSalePriceAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_OK)
-                .body(Path_0, equalTo(PRODUCT_1))
-                .body(Path_1, equalTo(PRODUCT_2));
+                .body(path0, equalTo(PRODUCT_1))
+                .body(path1, equalTo(PRODUCT_2));
         verify(mockWholesalePriceService, times(1)).getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, START_DATE, END_DATE);
     }
 
@@ -198,8 +206,8 @@ public class WholeSalePriceAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_OK)
-                .body(Path_0, equalTo(PRODUCT_1))
-                .body(Path_1, equalTo(PRODUCT_2));
+                .body(path0, equalTo(PRODUCT_1))
+                .body(path1, equalTo(PRODUCT_2));
         verify(mockWholesalePriceService, times(1)).getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, START_DATE, null);
     }
 
@@ -216,9 +224,25 @@ public class WholeSalePriceAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_OK)
-                .body(Path_0, equalTo(PRODUCT_1))
-                .body(Path_1, equalTo(PRODUCT_2));
+                .body(path0, equalTo(PRODUCT_1))
+                .body(path1, equalTo(PRODUCT_2));
         verify(mockWholesalePriceService, times(1)).getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, null, END_DATE);
+    }
+
+    @Test
+    public void shouldThrowValidationExceptionForInvalidJsonFields() {
+
+        final String pathVal = baseUrl + port + priceServiceUri + "wholesalePrice" + SLASH + LEVEL + SLASH + nodeId;
+        given().config(relaxedValidationConfig)
+                .contentType(ContentType.JSON)
+                .body(BODY_POST_INVALID_PRODUCTID_JSON)
+                .post(pathVal)
+                .then()
+                .contentType(ContentType.JSON)
+                .statusCode(HttpStatus.SC_BAD_REQUEST)
+                .body(MESSAGE_STR, containsString(ERROR_MSG_MALFORMEDJSON))
+                .and()
+                .body(MESSAGE_STR, containsString(INFO_REFERENCE));
     }
 }
 

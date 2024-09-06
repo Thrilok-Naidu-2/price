@@ -12,30 +12,30 @@ import org.springframework.context.annotation.Configuration;
 @ComponentScan(value = {"com.marksandspencer.extractor", "com.marksandspencer.utils.enumconverters" })
 public class ApplicationConfig {
 
-	@Value("${mongoEventFlow.isEnabled}")
-	private Boolean isMongoEventFlowEnabled;
+    @Value("${mongoEventFlow.isEnabled}")
+    private Boolean isMongoEventFlowEnabled;
 
-	@Value("${include-full-doc-on-update:false}")
-	private boolean includeFullDocOnUpdate;
+    @Value("${include-full-doc-on-update:false}")
+    private boolean includeFullDocOnUpdate;
 
-	@Value("${spring.data.mongodb.collectionName}")
-	private String collectionName;
+    @Value("${spring.data.mongodb.collectionName}")
+    private String collectionName;
 
-	public boolean isIncludeFullDocOnUpdate() {
-		return includeFullDocOnUpdate;
-	}
+    public boolean isIncludeFullDocOnUpdate() {
+        return includeFullDocOnUpdate;
+    }
 
-	public Boolean isMongoEventFlowEnabled() {
-		return isMongoEventFlowEnabled;
-	}
+    public Boolean isMongoEventFlowEnabled() {
+        return isMongoEventFlowEnabled;
+    }
 
-	@Bean
-	ValidationJsonUtils validationJsonUtils() {
-		return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
-	}
+    @Bean
+    ValidationJsonUtils validationJsonUtils() {
+        return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
+    }
 
-	public String getCollectionName() {
-		return collectionName;
-	}
+    public String getCollectionName() {
+        return collectionName;
+    }
 
 }

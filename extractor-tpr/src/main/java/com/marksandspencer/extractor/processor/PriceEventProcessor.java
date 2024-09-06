@@ -5,12 +5,11 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonPrimitive;
 import com.google.gson.JsonSerializer;
 import com.marksandspencer.extractor.configuration.ApplicationConfig;
-
+import com.marksandspencer.extractor.domain.event.ClusterTime;
 import com.marksandspencer.extractor.domain.event.DocumentKey;
 import com.marksandspencer.extractor.domain.event.Id;
 import com.marksandspencer.extractor.domain.event.MongoEvent;
 import com.marksandspencer.extractor.domain.event.Namespace;
-import com.marksandspencer.extractor.domain.event.ClusterTime;
 import com.marksandspencer.extractor.domain.event.Timestamp;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;

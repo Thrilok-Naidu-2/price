@@ -10,15 +10,15 @@ public class BuomValues {
         return bUomNumerator;
     }
 
-    public void setbUomNumerator(String bUomNumerator) {
-        this.bUomNumerator = bUomNumerator;
+    public void setbUomNumerator(String buomNumerator) {
+        this.bUomNumerator = buomNumerator;
     }
 
     public String getbUomDenomenator() {
         return bUomDenomenator;
     }
 
-    public void setbUomDenomenator(String bUomDenomenator) {
-        this.bUomDenomenator = bUomDenomenator;
+    public void setbUomDenomenator(String boumDenomenator) {
+        this.bUomDenomenator = boumDenomenator;
     }
 }

@@ -27,16 +27,16 @@ public class OutOfSequenceVka0ProcessingAcceptanceTest extends AbstractPriceAcce
 
 
     /*
-	All the tests use the existing VKA0 price with the below sample data:
+    All the tests use the existing VKA0 price with the below sample data:
     CREATED_TIMESTAMP_START_OF_2018
-	START_OF_2018 END_OF_2018
-	START_OF_2019 END_OF_2019
+    START_OF_2018 END_OF_2018
+    START_OF_2019 END_OF_2019
 
     CREATED_TIMESTAMP_START_OF_2020
-	START_OF_2020 END_OF_2020
+    START_OF_2020 END_OF_2020
 
-	CREATED_TIMESTAMP_START_OF_2021
-	START_OF_2021 END_OF_2021*/
+    CREATED_TIMESTAMP_START_OF_2021
+    START_OF_2021 END_OF_2021*/
 
     @BeforeEach
     public void setup() {

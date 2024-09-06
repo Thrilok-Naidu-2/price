@@ -15,34 +15,34 @@ import java.util.Objects;
 @Component
 public class KafkaMessageParser {
 
-	ObjectMapper objectMapper;
+    ObjectMapper objectMapper;
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Autowired
-	private ProcessorUtils processorUtils;
+    @Autowired
+    private ProcessorUtils processorUtils;
 
-	@Autowired
-	public KafkaMessageParser(final ObjectMapper objectMapper) {
-		this.objectMapper = objectMapper;
-	}
+    @Autowired
+    public KafkaMessageParser(final ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper;
+    }
 
-	public RawPriceEvent unmarshalPriceMessage(final ConsumerRecord<?, ?> eventRecord) {
-		RawPriceEvent rawPriceEvent = null;
-		try {
-			MDC.put("RawTopicOffset", Objects.toString(eventRecord.offset()));
-			logger.info("Reading message from Kafka");
-			rawPriceEvent = objectMapper.readValue(eventRecord.value().toString(), RawPriceEvent.class);
-			MDC.put("ResumeToken", rawPriceEvent.getId().getData());
-			MDC.put("Product Id", rawPriceEvent.getDocumentKey().getId());
-			MDC.put("NodeId", rawPriceEvent.getUpdateDescription() == null ? rawPriceEvent.getFullDocument().getLastUpdatedNodeId()
-					: processorUtils.getLastUpdatedNodeIdFromUpdatedFields(rawPriceEvent.getUpdateDescription().getUpdatedFields()));
-			logger.info("Message successfully read from Kafka");
-		} catch (Exception e) {
-			logger.error("Message unsuccessfully read from Kafka due to invalid json.", e);
-		}
-		return rawPriceEvent;
+    public RawPriceEvent unmarshalPriceMessage(final ConsumerRecord<?, ?> eventRecord) {
+        RawPriceEvent rawPriceEvent = null;
+        try {
+            MDC.put("RawTopicOffset", Objects.toString(eventRecord.offset()));
+            logger.info("Reading message from Kafka");
+            rawPriceEvent = objectMapper.readValue(eventRecord.value().toString(), RawPriceEvent.class);
+            MDC.put("ResumeToken", rawPriceEvent.getId().getData());
+            MDC.put("Product Id", rawPriceEvent.getDocumentKey().getId());
+            MDC.put("NodeId", rawPriceEvent.getUpdateDescription() == null ? rawPriceEvent.getFullDocument().getLastUpdatedNodeId()
+                    : processorUtils.getLastUpdatedNodeIdFromUpdatedFields(rawPriceEvent.getUpdateDescription().getUpdatedFields()));
+            logger.info("Message successfully read from Kafka");
+        } catch (Exception e) {
+            logger.error("Message unsuccessfully read from Kafka due to invalid json.", e);
+        }
+        return rawPriceEvent;
 
-	}
+    }
 
 }

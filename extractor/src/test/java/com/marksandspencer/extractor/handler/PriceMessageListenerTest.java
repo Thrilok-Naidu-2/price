@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.handler;
 
 
+import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.processor.PriceMessageProcessor;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -11,7 +12,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.test.util.ReflectionTestUtils;
-import com.marksandspencer.extractor.kafka.Listener;
 
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;

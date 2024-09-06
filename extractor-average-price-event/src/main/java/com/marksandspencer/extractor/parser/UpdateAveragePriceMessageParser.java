@@ -6,8 +6,8 @@ import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
-import com.marksandspencer.extractor.processor.AveragePriceProcessor;
 import com.marksandspencer.extractor.helper.UomHelper;
+import com.marksandspencer.extractor.processor.AveragePriceProcessor;
 import com.marksandspencer.extractor.service.PriceServiceImpl;
 import com.marksandspencer.extractorevents.parser.MessageParser;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
@@ -40,7 +40,7 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
 
     @Override
     public void parseAndSaveEventMessage(AveragePriceUpdateEventMessage averagePriceUpdateEventMessage) {
-        logger.info("Parsing message with eventId: {}" , averagePriceUpdateEventMessage.getEventId());
+        logger.info("Parsing message with eventId: {}", averagePriceUpdateEventMessage.getEventId());
         averagePriceUpdateEventMessage.getEventMessages().forEach(eventMessage -> updatePriceRepo(averagePriceUpdateEventMessage.getEventTime(), eventMessage));
     }
 
@@ -55,7 +55,7 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
         if (null != price) {
             Instant lastUpdated = Instant.now();
             price.getPriceHierarchies().forEach(priceHierarchy -> updatePriceHierarchy(priceHierarchy, productId, catchWeight, lastUpdated));
-            logger.info("***********Price Update *********: {}", productId );
+            logger.info("***********Price Update *********: {}", productId);
             price.setI0016IdocNumber(i0016IdocNumber);
             price.setCreatedTimeStamp(lastUpdated);
             String multiNode = "MULTI";
@@ -63,7 +63,7 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
             priceServiceImpl.savePrice(price);
             logger.info("After saving");
         } else {
-            logger.info("No price found for productId : {} " , productId);
+            logger.info("No price found for productId : {} ", productId);
         }
     }
 
@@ -74,12 +74,12 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
 
     public void updatePriceByUnitOfPriceList(PriceByUnitOfPrice priceByUnitOfPrice, String productId, String catchWeight) {
         List<BuomValuesCache> buomList = cacheLoader.getBuomValuesCacheList();
-        String bUom = UomHelper.getUomBaseValue(buomList, productId);
+        String buom = UomHelper.getUomBaseValue(buomList, productId);
         logger.info("setting correct buom");
-        if ("KG".equals(bUom)) {
-            bUom = "KGM";
+        if ("KG".equals(buom)) {
+            buom = "KGM";
         }
-        if (StringUtils.isBlank(bUom)) {
+        if (StringUtils.isBlank(buom)) {
             throw new NullPointerException("Base Uom is null for ProductId " + productId);
         }
 
@@ -96,7 +96,7 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
             }
         } else {
             logger.info("Non catchweight change");
-            if (bUom.equals(priceByUnitOfPrice.getUnitOfPrice().value())) {
+            if (buom.equals(priceByUnitOfPrice.getUnitOfPrice().value())) {
                 logger.info("buom equals unit of price");
                 priceByUnitOfPrice.setActive(true);
             } else {

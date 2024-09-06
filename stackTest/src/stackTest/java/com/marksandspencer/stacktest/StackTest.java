@@ -1,52 +1,67 @@
 package com.marksandspencer.stacktest;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.ibm.mq.jms.MQQueueConnectionFactory;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.stacktest.configuration.ApplicationConfig;
-import com.marksandspencer.stacktest.configuration.MqPrimaryConfig;
 import com.marksandspencer.stacktest.domain.PricePlaceholder;
 import com.marksandspencer.stacktest.domain.WholesalePricePlaceholder;
+import com.marksandspencer.stacktest.domain.event.PriceEvent;
 import com.marksandspencer.stacktest.helper.HttpUtils;
 import com.marksandspencer.stacktest.repository.PriceRepository;
 import com.marksandspencer.stacktest.repository.WholesalePriceRepository;
+import com.marksandspencer.test.utils.stacktest.EventsOutputCheck;
+import com.marksandspencer.test.utils.stacktest.KubePodStatusCheck;
+import io.kubernetes.client.util.KubeConfig;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
+import org.apache.kafka.clients.consumer.Consumer;
+import org.apache.kafka.clients.consumer.ConsumerRecords;
+import org.apache.kafka.clients.producer.ProducerRecord;
+import org.apache.kafka.common.TopicPartition;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
-import org.springframework.jms.core.JmsTemplate;
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.support.SendResult;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
-import javax.xml.parsers.ParserConfigurationException;
-import javax.xml.transform.TransformerException;
+import java.io.FileReader;
 import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Future;
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.transform.TransformerException;
 
 import static com.marksandspencer.stacktest.helper.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.stacktest.helper.FileUtils.getJsonFromFile;
 import static com.marksandspencer.stacktest.helper.FileUtils.serialize;
 import static com.marksandspencer.stacktest.helper.JsonUtil.getJsonFromHttpResponse;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 /**
- * Tests for the MQ -> Webservice API connection.
+ * Tests for the Kafka -> Webservice API connection & Event-generator.
  */
 @ExtendWith(SpringExtension.class)
 @DirtiesContext
-@SpringBootTest(classes = {ApplicationConfig.class, MqPrimaryConfig.class})
+@SpringBootTest(classes = {ApplicationConfig.class})
 public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
@@ -67,17 +82,16 @@ public class StackTest {
 
     private static final int POLLING_INTERVAL_MS = 1000;
 
+    private static final String MESSAGE_ID = "000000020026058001";
+
     @Value("${wait.time}")
     private int waitTime;
 
+    @Value("#{'${stackTest.deploymentNames}'.split(',')}")
+    private static List<String> deploymentNames;
+
     @Autowired
     private ApplicationConfig applicationConfig;
-
-    @Autowired
-    private JmsTemplate jmsTemplate1;
-
-    @Autowired
-    private JmsTemplate jmsTemplate2;
 
     @Autowired
     private PriceRepository priceRepository;
@@ -86,24 +100,52 @@ public class StackTest {
     private WholesalePriceRepository wholesaleRepository;
 
     @Autowired
-    private MQQueueConnectionFactory mqQueueConnectionFactory;
-
-    @Autowired
     private HttpUtils httpUtils;
 
     private String baseApiPath;
 
     private JsonNode expected;
 
-    private String expectedId;
+    private String expectedId = "1234000000060121084006";
 
     private Document document;
 
     private HttpResponse response;
 
+    private final KafkaTemplate<String, String> kafkaTemplate;
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    private static KubePodStatusCheck kubePodStatusCheck = new KubePodStatusCheck();
+
+    private EventsOutputCheck eventsOutputCheck = new EventsOutputCheck();
+
+    private static String namespace = "esi-dev";
+
+    @Autowired
+    public StackTest(KafkaTemplate<String, String> kafkaTemplate) {
+        this.kafkaTemplate = kafkaTemplate;
+    }
+
+    @Autowired
+    private Consumer<String, String> consumer;
+
+    @Value("${spring.kafka.sourceTopic}")
+    private String sourceTopic;
+
+    @Value("${spring.kafka.wholesaleSourceTopic}")
+    private String wholesalesourceTopic;
+
+    @Value("${spring.kafka.destinationTopic}")
+    private String destinationTopic;
+
+    @Value("${spring.kafka.wholesaleDestinationTopic}")
+    private String wholesaleDestinationTopic;
+
     @BeforeAll
-    public static void setUpEnvVars() {
-        System.setProperty("com.ibm.mq.cfg.useIBMCipherMappings", "false");
+    public static void setUpEnvVars() throws IOException, InterruptedException {
+        //If you have java version lower than 11.0.8 comment the podStatusCheck() function to avoid SSL error at runtime in local
+        kubePodStatusCheck.podStatusCheck(KubeConfig.loadKubeConfig(new FileReader(System.getenv("DEV_KUBE_CONFIG_PATH"))), deploymentNames, namespace);
     }
 
     @BeforeEach
@@ -118,27 +160,50 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetPriceWhenMessageIsPushedToMq() throws Exception {
+    public void shouldGetPriceWhenMessageIsPushedToKafka() throws Exception {
         useXmlFromFile(MESSAGE_XML_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
 
         assertExpectedNotInDatabase();
 
-        sendToMq();
+        putMessageToKafka();
+        pollKafkaTopicAndAssertEventData(eventsOutputCheck.checkForEventOutput(consumer, destinationTopic, 5, 15000, true));
         pollRequests(PATH_ID + expectedId);
 
         assertResponseAsExpected();
     }
 
+    private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedPriceEvent) throws InterruptedException, IOException {
+        assertNotNull(receivedPriceEvent.records(new TopicPartition(destinationTopic, 0)).get(0), "Product Event not sent");
+        PriceEvent priceEventData = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(destinationTopic, 0)).get(0).value(), PriceEvent.class);
+        assertEventData(priceEventData);
+    }
+
+    private void assertEventData(PriceEvent priceEventData) {
+        assertNotNull(priceEventData.getData());
+        assertEquals(expectedId, priceEventData.getData().getProductId());
+    }
+
+    private void putMessageToKafka() throws ExecutionException, InterruptedException, TransformerException {
+        try {
+            ProducerRecord<String, String> producerRecord = new ProducerRecord<>(sourceTopic, 0, null, serialize(document));
+            Future<SendResult<String, String>> record = kafkaTemplate.send(producerRecord);
+            kafkaTemplate.flush();
+        } catch (Exception exception) {
+            throw exception;
+        }
+    }
+
     @Test
-    public void shouldGetWholeSalePriceWhenMessageIsPushedToMq() throws Exception {
+    public void shouldGetWholeSalePriceWhenMessageIsPushedToKafka() throws Exception {
         baseApiPath = applicationConfig.getEndpoint() + PATH_BASE_WHOLESALE;
         useXmlFromFile(WHOLESALE_MESSAGE_XML_FILENAME);
         expectFromFile(EXPECTED_WHOLESALE_RESULT_JSON_FILENAME);
 
         assertExpectedNotInWholesaleDatabase();
 
-        sendToWholeSaleMq();
+        putWholesaleMessageToKafka();
+        pollKafkaTopicAndAssertEventDataForWholesale(eventsOutputCheck.checkForEventOutput(consumer, wholesaleDestinationTopic, 5, 15000, true));
         pollRequests(PATH_ID + expectedId + "/PRICELIST/88");
 
         assertResponseAsExpected();
@@ -153,14 +218,20 @@ public class StackTest {
         document = getDocumentFromFile(fileName);
     }
 
-    private void sendToMq() throws TransformerException {
-        final String message = serialize(document);
-        jmsTemplate1.send(session -> session.createTextMessage(message));
+    private void putWholesaleMessageToKafka() throws ExecutionException, InterruptedException, TransformerException {
+        try {
+            ProducerRecord<String, String> producerRecord = new ProducerRecord<>(wholesalesourceTopic, 0, null, serialize(document));
+            Future<SendResult<String, String>> record = kafkaTemplate.send(producerRecord);
+            kafkaTemplate.flush();
+        } catch (Exception exception) {
+            throw exception;
+        }
     }
 
-    private void sendToWholeSaleMq() throws TransformerException {
-        final String message = serialize(document);
-        jmsTemplate2.send(session -> session.createTextMessage(message));
+    private void pollKafkaTopicAndAssertEventDataForWholesale(final ConsumerRecords<String, String> receivedPriceEvent) throws InterruptedException, IOException {
+        assertNotNull(receivedPriceEvent.records(new TopicPartition(wholesaleDestinationTopic, 0)).get(0), "Product Event not sent");
+        PriceEvent priceEventData = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(wholesaleDestinationTopic, 0)).get(0).value(), PriceEvent.class);
+        assertEventData(priceEventData);
     }
 
     private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {

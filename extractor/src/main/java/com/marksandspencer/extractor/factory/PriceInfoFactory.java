@@ -6,7 +6,7 @@ import java.time.LocalDate;
 
 public class PriceInfoFactory {
 
-    private PriceInfoFactory(){}
+    private PriceInfoFactory() {}
 
     public static PriceInfo createPriceInfo(final PriceInfo priceInfo, final LocalDate fromDate, final LocalDate toDate) {
         PriceInfo tempVkp0PriceInfo = new PriceInfo();

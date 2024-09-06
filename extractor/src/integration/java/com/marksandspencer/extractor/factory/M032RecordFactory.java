@@ -4,7 +4,7 @@ import com.marksandspencer.utils.middleware.domain.M032;
 
 public class M032RecordFactory {
 
-    private M032RecordFactory(){}
+    private M032RecordFactory() {}
 
     private static String id = "1000";
 

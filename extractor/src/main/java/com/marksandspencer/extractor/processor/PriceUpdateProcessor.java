@@ -86,7 +86,7 @@ public class PriceUpdateProcessor {
             int index = 1;
             for (Price price : priceList) {
                 MDC.put("productID", price.getProductId());
-                logger.info("Storing Price {}  of  {}  prices found." , index , priceSize);
+                logger.info("Storing Price {}  of  {}  prices found.", index, priceSize);
                 priceValidationHandler.validatePrices(price);
                 ReconciliationData reconciliationData = createReconciliationData(price, messageId, idocNumber);
                 processLatestPrices(price, reconciliationData);
@@ -95,10 +95,10 @@ public class PriceUpdateProcessor {
         }
     }
 
-    private ReconciliationData createReconciliationData(final Price newPrice, String messageId, String iDocNumber) {
+    private ReconciliationData createReconciliationData(final Price newPrice, String messageId, String idocNumber) {
         ReconciliationData reconciliationData = new ReconciliationData();
         reconciliationData.setMessageId(messageId);
-        reconciliationData.setIdocNumber(iDocNumber);
+        reconciliationData.setIdocNumber(idocNumber);
         reconciliationData.setLastUpdated(newPrice.getCreatedTimeStamp());
         return reconciliationData;
     }
@@ -113,7 +113,7 @@ public class PriceUpdateProcessor {
             int index = 1;
             for (Price price : priceList) {
                 MDC.put("productID", price.getProductId());
-                logger.info("Storing Price {} of {} prices found.", index, priceSize );
+                logger.info("Storing Price {} of {} prices found.", index, priceSize);
                 ReconciliationData reconciliationData = createReconciliationData(price, messageId, idocNumber);
                 processLatestPrices(price, reconciliationData);
                 index++;

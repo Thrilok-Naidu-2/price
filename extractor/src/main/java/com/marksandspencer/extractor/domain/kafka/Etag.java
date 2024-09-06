@@ -16,25 +16,25 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 public class Etag {
 
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this).toString();
-	}
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this).toString();
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder().toHashCode();
-	}
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder().toHashCode();
+    }
 
-	@Override
-	public boolean equals(Object other) {
-		if (other == this) {
-			return true;
-		}
-		if ((other instanceof Etag) == false) {
-			return false;
-		}
-		return new EqualsBuilder().isEquals();
-	}
+    @Override
+    public boolean equals(Object other) {
+        if (other == this) {
+            return true;
+        }
+        if ((other instanceof Etag) == false) {
+            return false;
+        }
+        return new EqualsBuilder().isEquals();
+    }
 
 }

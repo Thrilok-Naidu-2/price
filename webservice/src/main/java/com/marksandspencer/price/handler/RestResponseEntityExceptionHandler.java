@@ -2,21 +2,21 @@ package com.marksandspencer.price.handler;
 
 
 import com.marksandspencer.price.domain.response.MessageResponse;
+import com.marksandspencer.price.exception.ConversionFailedException;
 import com.marksandspencer.price.exception.DateFormatException;
 import com.marksandspencer.price.exception.NoPriceFoundException;
-import com.marksandspencer.price.exception.ConversionFailedException;
-import com.mongodb.MongoException;
-import org.springframework.http.MediaType;
-import org.springframework.web.HttpRequestMethodNotSupportedException;
-
 import com.marksandspencer.price.exception.ServerException;
 import com.marksandspencer.price.exception.ValidationException;
+import com.mongodb.MongoException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
@@ -107,10 +107,10 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
     }
 
     @Override
-    protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+    protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         String infoRef = logInfo(ex);
         headers.setContentType(MediaType.APPLICATION_JSON);
-        return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + infoRef ), headers, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + infoRef), headers, HttpStatus.BAD_REQUEST);
     }
 
     private String logError(Exception ex) {
@@ -127,17 +127,19 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
     @Override
     protected ResponseEntity<Object> handleExceptionInternal(Exception ex, Object body,
-                                                             HttpHeaders headers, HttpStatus status, WebRequest request) {
+                                                             HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         if (HttpStatus.INTERNAL_SERVER_ERROR.equals(status)) {
             request.setAttribute(WebUtils.ERROR_EXCEPTION_ATTRIBUTE, ex, SCOPE_REQUEST);
         }
-        headers.setContentType(MediaType.APPLICATION_JSON);
+        HttpHeaders customHeader = new HttpHeaders();
+        customHeader.setContentType(MediaType.APPLICATION_JSON);
         String errorRef = logError(ex);
-        return new ResponseEntity<Object>(new MessageResponse(status.getReasonPhrase() + COLON + errorRef), headers, status);
+        HttpStatus httpStatus =  HttpStatus.valueOf(status.value());
+        return new ResponseEntity<>(new MessageResponse(httpStatus.getReasonPhrase() + COLON + errorRef), customHeader, status);
     }
 
     @Override
-    protected ResponseEntity<Object> handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+    protected ResponseEntity<Object> handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         String infoRef = logInfo(ex);
         headers.setContentType(MediaType.APPLICATION_JSON);
         return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), headers, HttpStatus.BAD_REQUEST);

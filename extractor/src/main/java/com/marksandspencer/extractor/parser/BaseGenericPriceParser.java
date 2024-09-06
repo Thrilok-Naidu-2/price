@@ -8,6 +8,6 @@ import java.util.List;
 
 @Component
 public interface BaseGenericPriceParser<T extends BasePriceMessage> {
-	List<Price> parse(T message, String topic, long offset);
+    List<Price> parse(T message, String topic, long offset);
 
 }

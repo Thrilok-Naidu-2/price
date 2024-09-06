@@ -11,12 +11,12 @@ import org.springframework.stereotype.Component;
 @Component
 public class PriceUpdateProcessor {
 
-	@Autowired
-	private PriceDataIntegrityRepository priceDataIntegrityRepository;
+    @Autowired
+    private PriceDataIntegrityRepository priceDataIntegrityRepository;
 
-	public void saveReconciliationData(PriceReconciliationData priceReconciliationData) {
-		priceDataIntegrityRepository.save(priceReconciliationData);
+    public void saveReconciliationData(PriceReconciliationData priceReconciliationData) {
+        priceDataIntegrityRepository.save(priceReconciliationData);
 
-	}
+    }
 
 }

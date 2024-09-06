@@ -1,14 +1,11 @@
 package com.marksandspencer.price.component;
 
 import com.marksandspencer.price.configuration.Constant;
-import com.marksandspencer.price.domain.RetailPrice;
-import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.PriceByCurrency;
 import com.marksandspencer.price.domain.PriceByUnitOfPrice;
 import com.marksandspencer.price.domain.PriceHierarchy;
-
-
-
+import com.marksandspencer.price.domain.RetailPrice;
+import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.exception.PriceRuntimeWebserviceException;
 import com.marksandspencer.price.repository.PriceRepository;
@@ -94,7 +91,7 @@ public class PriceHelper {
 
     public String getOrganisationIdFromGln(final String nodeId) {
         List<GlnToOrganisationCache> cacheLoaderPriceListToOrganisationCacheList = cacheLoader.getGlnToOrganisationCacheList();
-        List<GlnToOrganisationCache> filteredPriceListToOrganisationCache = cacheLoaderPriceListToOrganisationCacheList.stream().filter(PriceListToOrganisation -> PriceListToOrganisation.getId().equals(nodeId)).collect(Collectors.toList());
+        List<GlnToOrganisationCache> filteredPriceListToOrganisationCache = cacheLoaderPriceListToOrganisationCacheList.stream().filter(priceListToOrganisation -> priceListToOrganisation.getId().equals(nodeId)).collect(Collectors.toList());
         if (filteredPriceListToOrganisationCache.isEmpty()) {
             throw new NoPriceFoundException("No Organisation Found for GLN" + nodeId);
         }
@@ -112,7 +109,7 @@ public class PriceHelper {
 
     public String getOrganisationIdFromPriceList(final String nodeId) {
         List<PriceListToOrganisationCache> cacheLoaderPriceListToOrganisationCacheList = cacheLoader.getPriceListToOrganisationCacheList();
-        List<PriceListToOrganisationCache> filteredPriceListToOrganisationCache = cacheLoaderPriceListToOrganisationCacheList.stream().filter(PriceListToOrganisation -> PriceListToOrganisation.getId().equals(nodeId)).collect(Collectors.toList());
+        List<PriceListToOrganisationCache> filteredPriceListToOrganisationCache = cacheLoaderPriceListToOrganisationCacheList.stream().filter(priceListToOrganisation -> priceListToOrganisation.getId().equals(nodeId)).collect(Collectors.toList());
         if (filteredPriceListToOrganisationCache.isEmpty()) {
             throw new NoPriceFoundException("No Organisation Found for PriceList" + nodeId);
         }

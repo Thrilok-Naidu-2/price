@@ -5,7 +5,7 @@ import com.marksandspencer.price.domain.response.MessageResponse;
 
 public interface AdminPriceService {
 
-	AdminPrice getAdminPriceByProductId(final String productId);
+    AdminPrice getAdminPriceByProductId(final String productId);
 
-	MessageResponse updateLabelType(final String productId, final String labelType);
+    MessageResponse updateLabelType(final String productId, final String labelType);
 }

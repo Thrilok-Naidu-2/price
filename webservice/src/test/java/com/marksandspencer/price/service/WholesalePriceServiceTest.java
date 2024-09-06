@@ -17,13 +17,12 @@ import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.hamcrest.CoreMatchers.is;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.Mockito.mock;
@@ -76,10 +75,10 @@ public class WholesalePriceServiceTest {
     public void shouldGetPriceByProductIdAndExactStartDateAndExactEndDatePriceHierarchy() {
         mockPriceRetrieverResponseForPrice();
 
-        final List<com.marksandspencer.price.domain.PriceInfo> ORIG_PRICE = WHOLESALEPRICE.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList();
+        final List<com.marksandspencer.price.domain.PriceInfo> origPrice = WHOLESALEPRICE.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList();
 
         // need to expect certain number of price lists
-        assertTrue(ORIG_PRICE.size() > 1, "Test is not good enough since not filtering multiple lists");
+        assertTrue(origPrice.size() > 1, "Test is not good enough since not filtering multiple lists");
 
         final com.marksandspencer.price.domain.mapper.objects.Price price = wholesalePrice.getWholesalePrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, END_DATE);
 
@@ -88,11 +87,11 @@ public class WholesalePriceServiceTest {
         assertNotNull(price);
         assertThat(price.getPriceHierarchies().get(0).getLevel(), is(PriceEnums.Level.PRICELIST));
         assertThat(price.getPriceHierarchies().get(0).getNodeId(), is(OUTLET_NODE_ID));
-        assertNotEquals(ORIG_PRICE.size(), price.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().size(), "Filtering the list so expect a different number of prices than original product");
+        assertNotEquals(origPrice.size(), price.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().size(), "Filtering the list so expect a different number of prices than original product");
         assertEquals(1, price.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().size(), "We know how many price lists we are expecting");
-        assertThat(priceInfo.getAmount(), is(ORIG_PRICE.get(1).getAmount()));
-        assertThat(priceInfo.getValidFrom(), is(ORIG_PRICE.get(1).getValidFrom()));
-        assertThat(priceInfo.getValidTo(), is(ORIG_PRICE.get(1).getValidTo()));
+        assertThat(priceInfo.getAmount(), is(origPrice.get(1).getAmount()));
+        assertThat(priceInfo.getValidFrom(), is(origPrice.get(1).getValidFrom()));
+        assertThat(priceInfo.getValidTo(), is(origPrice.get(1).getValidTo()));
     }
 
     @Test
@@ -102,10 +101,10 @@ public class WholesalePriceServiceTest {
 
         mockPriceRetrieverResponseForPrice();
 
-        final List<com.marksandspencer.price.domain.PriceInfo> ORIG_PRICE = WHOLESALEPRICE.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList();
+        final List<com.marksandspencer.price.domain.PriceInfo> origPrice = WHOLESALEPRICE.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList();
 
         // need to expect certain number of price lists
-        assertTrue(ORIG_PRICE.size() > 1, "Test is not good enough since not filtering multiple lists");
+        assertTrue(origPrice.size() > 1, "Test is not good enough since not filtering multiple lists");
 
         final com.marksandspencer.price.domain.mapper.objects.Price price = wholesalePrice.getWholesalePrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, earlierStartDate, laterEndDate);
 
@@ -114,14 +113,14 @@ public class WholesalePriceServiceTest {
         assertNotNull(price);
         assertThat(price.getPriceHierarchies().get(0).getLevel(), is(PriceEnums.Level.PRICELIST));
         assertThat(price.getPriceHierarchies().get(0).getNodeId(), is(OUTLET_NODE_ID));
-        assertEquals(ORIG_PRICE.size(), price.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().size(), "Not filtering the list so expect the same number of prices to the original product");
+        assertEquals(origPrice.size(), price.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().size(), "Not filtering the list so expect the same number of prices to the original product");
         assertEquals(2, price.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().size(), "We know how many price lists we are expecting");
-        assertThat(priceInfo.getAmount(), is(ORIG_PRICE.get(0).getAmount()));
-        assertThat(priceInfo.getValidFrom(), is(ORIG_PRICE.get(0).getValidFrom()));
-        assertThat(priceInfo.getValidTo(), is(ORIG_PRICE.get(0).getValidTo()));
-        assertThat(price.getPriceHierarchies().get(1).getPriceByCurrency().get(0).getPriceInfoList().get(1).getAmount(), is(ORIG_PRICE.get(1).getAmount()));
-        assertThat(price.getPriceHierarchies().get(1).getPriceByCurrency().get(0).getPriceInfoList().get(1).getValidFrom(), is(ORIG_PRICE.get(1).getValidFrom()));
-        assertThat(price.getPriceHierarchies().get(1).getPriceByCurrency().get(0).getPriceInfoList().get(1).getValidTo(), is(ORIG_PRICE.get(1).getValidTo()));
+        assertThat(priceInfo.getAmount(), is(origPrice.get(0).getAmount()));
+        assertThat(priceInfo.getValidFrom(), is(origPrice.get(0).getValidFrom()));
+        assertThat(priceInfo.getValidTo(), is(origPrice.get(0).getValidTo()));
+        assertThat(price.getPriceHierarchies().get(1).getPriceByCurrency().get(0).getPriceInfoList().get(1).getAmount(), is(origPrice.get(1).getAmount()));
+        assertThat(price.getPriceHierarchies().get(1).getPriceByCurrency().get(0).getPriceInfoList().get(1).getValidFrom(), is(origPrice.get(1).getValidFrom()));
+        assertThat(price.getPriceHierarchies().get(1).getPriceByCurrency().get(0).getPriceInfoList().get(1).getValidTo(), is(origPrice.get(1).getValidTo()));
     }
 
 
@@ -141,7 +140,7 @@ public class WholesalePriceServiceTest {
         final List<com.marksandspencer.price.domain.mapper.objects.Price> prices = wholesalePrice.getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null);
 
         assertNotNull(prices);
-        assertThat(prices.size() , is(2));
+        assertThat(prices.size(), is(2));
     }
 
     @Test
@@ -151,7 +150,7 @@ public class WholesalePriceServiceTest {
         final List<com.marksandspencer.price.domain.mapper.objects.Price> prices = wholesalePrice.getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, END_DATE);
 
         assertNotNull(prices);
-        assertThat(prices.size() , is(2));
+        assertThat(prices.size(), is(2));
     }
 
     @Test

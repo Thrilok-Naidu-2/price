@@ -37,6 +37,8 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 logging:
+  pattern:
+    dateformat: yyyy-MM-dd HH:mm:ss.SSS
   level:
     #To disable set to OFF
     extractor-dataintegrity-service-aop: OFF

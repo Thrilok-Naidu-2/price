@@ -23,7 +23,7 @@ public class PriceValidityDatesHandler {
     private List<PeriodOfTime> getTimePeriodsWithoutPrices(final List<PriceInfo> priceInfoList) {
         final List<PeriodOfTime> unpricedTimePeriodList = new ArrayList<>();
         PriceInfo previousPriceInfo = null;
-        for (final PriceInfo priceInfo:priceInfoList) {
+        for (final PriceInfo priceInfo : priceInfoList) {
             final PeriodOfTime unpricedTimePeriod = getTimePeriodBetweenPriceInfos(previousPriceInfo, priceInfo);
             if (unpricedTimePeriod != null) {
                 unpricedTimePeriodList.add(unpricedTimePeriod);

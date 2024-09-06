@@ -20,6 +20,7 @@ public class BasePriceQueryHelper {
 
     /**
      * This method return the match stage of aggretaion fpr priceByUnitOfPriceList field.
+     *
      * @return  String.
      */
     public String matchStageForPriceByUnitOfPriceList() {

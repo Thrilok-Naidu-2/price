@@ -9,7 +9,7 @@ public class Namespace {
     private String coll;
 
     public Namespace() {
-      super();
+        super();
     }
 
     @PersistenceCreator

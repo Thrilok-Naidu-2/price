@@ -17,29 +17,29 @@ import java.util.concurrent.Future;
 @Component
 public class KafkaMessageSender {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Value("${event.topic:}")
-	private String eventTopicName;
+    @Value("${event.topic:}")
+    private String eventTopicName;
 
-	private final KafkaTemplate<String, MongoEvent> kafkaTemplate;
+    private final KafkaTemplate<String, MongoEvent> kafkaTemplate;
 
-	@Autowired
-	public KafkaMessageSender(final KafkaTemplate<String, MongoEvent> kafkaTemplate) {
-		this.kafkaTemplate = kafkaTemplate;
-	}
+    @Autowired
+    public KafkaMessageSender(final KafkaTemplate<String, MongoEvent> kafkaTemplate) {
+        this.kafkaTemplate = kafkaTemplate;
+    }
 
-	public MongoEvent sendMessage(final MongoEvent priceEvent) throws Exception {
-		try {
-			ProducerRecord producerRecord = new ProducerRecord(eventTopicName, priceEvent);
-			producerRecord.headers().add("collection", priceEvent.getNs().getColl().getBytes(StandardCharsets.UTF_8));
-			Future<SendResult<String, MongoEvent>> priceRecord = kafkaTemplate.send(producerRecord);
-			RecordMetadata metaData = priceRecord.get().getRecordMetadata();
-			logger.info("Sending event with Id {} to offset: {} of partition: {}", priceEvent.getId().getData(), metaData.offset(), metaData.partition());
-			kafkaTemplate.flush();
-		} catch (Exception exception) {
-			logger.error("Kafka processing failed for event wiht Id " + priceEvent.getId().getData(), exception);
-		}
-		return priceEvent;
-	}
+    public MongoEvent sendMessage(final MongoEvent priceEvent) throws Exception {
+        try {
+            ProducerRecord producerRecord = new ProducerRecord(eventTopicName, priceEvent);
+            producerRecord.headers().add("collection", priceEvent.getNs().getColl().getBytes(StandardCharsets.UTF_8));
+            Future<SendResult<String, MongoEvent>> priceRecord = kafkaTemplate.send(producerRecord);
+            RecordMetadata metaData = priceRecord.get().getRecordMetadata();
+            logger.info("Sending event with Id {} to offset: {} of partition: {}", priceEvent.getId().getData(), metaData.offset(), metaData.partition());
+            kafkaTemplate.flush();
+        } catch (Exception exception) {
+            logger.error("Kafka processing failed for event wiht Id " + priceEvent.getId().getData(), exception);
+        }
+        return priceEvent;
+    }
 }

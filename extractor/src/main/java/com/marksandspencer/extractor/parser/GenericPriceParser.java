@@ -11,19 +11,18 @@ import com.marksandspencer.extractor.domain.kafka.UnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.Assortment;
 import com.marksandspencer.extractor.domain.persistence.FilteredPriceEvents;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
-import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
-
 import com.marksandspencer.extractor.exception.PriceRuntimeExtractorException;
 import com.marksandspencer.extractor.processor.FilteredPriceEventUpdateProcessor;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.ProductCatchweightCache;
-import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -71,10 +70,10 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 
         Instant createdTimeStamp = message.getCreatedAt();
         String messageId = message.getMessageId();
-        String iDocNumber = message.getIdocNumber();
+        String idocNumber = message.getIdocNumber();
         final List<Assortment> assortmentList = new ArrayList<>();
         FilteredPriceEvents filteredPriceEvents = new FilteredPriceEvents();
-        filteredPriceEvents.setIdocNumber(iDocNumber);
+        filteredPriceEvents.setIdocNumber(idocNumber);
         filteredPriceEvents.setLastUpdatedEs(Instant.now());
         filteredPriceEvents.setLastUpdatedSource(createdTimeStamp);
         filteredPriceEvents.setMessageId(messageId);
@@ -92,7 +91,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                     ReconciliationData reconciliationData = new ReconciliationData();
                     reconciliationData.setLastUpdated(createdTimeStamp);
                     reconciliationData.setMessageId(messageId);
-                    reconciliationData.setIdocNumber(iDocNumber);
+                    reconciliationData.setIdocNumber(idocNumber);
                     Price price = createPrice(pricedArticle, nodeId, reconciliationData, assortmentList);
                     if (isPriceWithPriceInfos(price)) {
                         //check if there is no active uom :
@@ -122,12 +121,12 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                     }
 
                 } catch (Exception exception) {
-                    logger.error("Exception while creating price or setting price attributes : {} " , exception.getMessage());
+                    logger.error("Exception while creating price or setting price attributes : {} ", exception.getMessage());
                 }
             }
         }
         if (logger.isDebugEnabled()) {
-            logger.debug("assortmentList Size {}" , assortmentList.size());
+            logger.debug("assortmentList Size {}", assortmentList.size());
         }
         filteredPriceEvents.setAssortmentList(assortmentList);
         if (!assortmentList.isEmpty() && shouldSaveFilteredPrices) {
@@ -165,7 +164,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
     }
 
     private void logWarn(final String articleNumber, final String errorMsg) {
-        logger.warn("{} {}" , errorMsg, articleNumber);
+        logger.warn("{} {}", errorMsg, articleNumber);
     }
 
     private List<PriceHierarchy> createPriceHierarchy(PricedArticle pricedArticle, String nodeId, final ReconciliationData reconciliationData, boolean isCatchweightProduct, List<Assortment> assortmentList) {
@@ -258,7 +257,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
         }
         priceByCurrency.setDeactivatedTprList(dectivatedTprPriceInfoList);
         if (logger.isInfoEnabled()) {
-            logger.info("DeactivatedTpr list size while parsing {}" , dectivatedTprPriceInfoList.size());
+            logger.info("DeactivatedTpr list size while parsing {}", dectivatedTprPriceInfoList.size());
         }
         return priceByCurrency;
     }
@@ -310,10 +309,10 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                     }
                 }
             } else {
-                logger.warn("No price conditions found for unit of measure: {}" , uom.getUom());
+                logger.warn("No price conditions found for unit of measure: {}", uom.getUom());
             }
         } catch (Exception exception) {
-            throw new PriceRuntimeExtractorException("Exception While creating price info from uomCondition : {} " , exception);
+            throw new PriceRuntimeExtractorException("Exception While creating price info from uomCondition : {} ", exception);
         }
 
         return priceInfoList;
@@ -333,7 +332,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                 logger.warn("Unable to calculate average amount as one or more of the inputs has null or empty value");
             }
         } catch (Exception exception) {
-            throw new PriceRuntimeExtractorException("Exception While setting average amount : {} " , exception);
+            throw new PriceRuntimeExtractorException("Exception While setting average amount : {} ", exception);
         }
         return priceInfo;
 

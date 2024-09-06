@@ -24,9 +24,10 @@ import java.time.ZoneOffset;
 import java.util.List;
 
 import static java.util.Arrays.asList;
-import static org.hamcrest.core.IsEqual.equalTo;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
 @Disabled
 public class ParallelPriceRetailDeltaDataextractIntegrationTest extends AbstractParallelPriceRetailDataextractTest {
 
@@ -114,8 +115,8 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
         List<RetailPrice> retailPrices = retailPriceRepository.findAll();
         com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(2), PriceEnums.PriceType.MERGED_PRICE);
         if (logger.isInfoEnabled()) {
-            logger.info("prices {}" , prices[0].getPriceHierarchies());
-            logger.info("price {}" , mappedPrice.getPriceHierarchies().get(1));
+            logger.info("prices {}", prices[0].getPriceHierarchies());
+            logger.info("price {}", mappedPrice.getPriceHierarchies().get(1));
         }
         assertTrue(prices[0].getPriceHierarchies().contains(mappedPrice.getPriceHierarchies().get(1)));
     }

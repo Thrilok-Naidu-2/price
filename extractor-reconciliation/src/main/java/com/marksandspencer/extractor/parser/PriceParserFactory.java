@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.exception.PriceRuntimeExtractorException;
 import com.marksandspencer.extractor.kafka.KafkaTopics;
 import org.springframework.beans.factory.annotation.Autowired;
-
 import org.springframework.stereotype.Component;
 
 

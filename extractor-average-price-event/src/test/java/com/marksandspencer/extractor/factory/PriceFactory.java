@@ -67,7 +67,7 @@ public class PriceFactory {
         return price;
     }
 
-    public static Price buildPricedataEa(String productId ) {
+    public static Price buildPricedataEa(String productId) {
         final Price price = new Price();
         price.setProductId(productId);
         PriceByCurrency priceByCurrency = buildPriceByCurrency(CURRENCY_EURO, "LW");
@@ -79,7 +79,7 @@ public class PriceFactory {
         return price;
     }
 
-    public static Price buildPricedataLtr(String productId ) {
+    public static Price buildPricedataLtr(String productId) {
         final Price price = new Price();
         price.setProductId(productId);
         PriceByCurrency priceByCurrency = buildPriceByCurrency(CURRENCY_EURO, "LTR");

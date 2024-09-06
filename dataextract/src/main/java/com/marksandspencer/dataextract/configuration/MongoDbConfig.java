@@ -1,14 +1,13 @@
 package com.marksandspencer.dataextract.configuration;
 
 import com.marksandspencer.dataextract.exception.PriceException;
+import jakarta.annotation.PostConstruct;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
-
-import javax.annotation.PostConstruct;
-import javax.validation.constraints.NotNull;
 
 
 @EnableSpringDataWebSupport

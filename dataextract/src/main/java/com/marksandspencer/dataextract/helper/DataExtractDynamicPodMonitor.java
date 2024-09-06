@@ -46,10 +46,9 @@ public class DataExtractDynamicPodMonitor implements Runnable {
     @Override
     public void run() {
 
-        /** Thread to asynchronously monitor the creation of pod and act accordingly **/
         try {
             MDC.put(this.transactionIdKey, this.transactionId);
-            logger.info("BeforeSleep DataExtractStatusURI {}, time {}" , dataExtractStatus.getExtractUrl(), Instant.now());
+            logger.info("BeforeSleep DataExtractStatusURI {}, time {}", dataExtractStatus.getExtractUrl(), Instant.now());
             try {
                 TimeUnit.SECONDS.sleep(dataExtractStatusCheckInterval);
             } catch (InterruptedException exception) {
@@ -57,8 +56,7 @@ public class DataExtractDynamicPodMonitor implements Runnable {
                 Thread.currentThread().interrupt();
             }
             if (logger.isInfoEnabled()) {
-                logger.info("AfterSleep DataExtractStatusURI {}, time {}" , dataExtractStatus.getExtractUrl() , Instant.now());
-
+                logger.info("AfterSleep DataExtractStatusURI {}, time {}", dataExtractStatus.getExtractUrl(), Instant.now());
             }
             DataExtractStatus newDataExtractStatus = dataExtractStatusHelper.getDataExtractStatusByRequestUrl(dataExtractStatus.getExtractUrl());
             if (dataExtractStatusHelper.isDataExtractionRunningOrRestarted(newDataExtractStatus) && dataExtractStatusHelper.isDataExtractFailed(newDataExtractStatus)) {

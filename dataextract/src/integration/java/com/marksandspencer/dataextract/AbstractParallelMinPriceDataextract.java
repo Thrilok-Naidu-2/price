@@ -3,7 +3,6 @@ package com.marksandspencer.dataextract;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
-
 import org.apache.http.HttpStatus;
 import org.json.JSONException;
 import org.junit.jupiter.api.Test;

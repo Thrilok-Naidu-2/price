@@ -7,7 +7,7 @@ import java.util.List;
 
 public class UomHelper {
 
-    private UomHelper(){}
+    private UomHelper() {}
 
     public static BuomValues getUomNumandDenValues(List<BuomValuesCache> buomList, String productId) {
         BuomValues buomValue = new BuomValues();
@@ -22,12 +22,12 @@ public class UomHelper {
     }
 
     public static String getUomBaseValue(List<BuomValuesCache> buomList, String productId) {
-        String bUom = null;
+        String buom = null;
         for (BuomValuesCache buomValues : buomList) {
             if (productId.equals(buomValues.getId())) {
-                bUom = buomValues.getValue3();
+                buom = buomValues.getValue3();
             }
         }
-        return bUom;
+        return buom;
     }
 }

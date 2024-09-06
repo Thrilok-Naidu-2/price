@@ -4,12 +4,12 @@ import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingCo
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import org.springframework.beans.factory.annotation.Value;
 
-import javax.annotation.PostConstruct;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
+import javax.annotation.PostConstruct;
 
 import static org.apache.commons.lang3.StringUtils.isEmpty;
 import static org.springframework.util.Assert.notNull;

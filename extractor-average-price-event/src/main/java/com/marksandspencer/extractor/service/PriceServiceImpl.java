@@ -8,23 +8,23 @@ import org.springframework.stereotype.Service;
 @Service
 public class PriceServiceImpl {
 
-	@Autowired
-	private final PriceRepository priceRepository;
+    @Autowired
+    private final PriceRepository priceRepository;
 
-	public PriceServiceImpl(PriceRepository priceRepository) {
-		this.priceRepository = priceRepository;
-	}
+    public PriceServiceImpl(PriceRepository priceRepository) {
+        this.priceRepository = priceRepository;
+    }
 
-	public Price getPrice(final String productId) {
-		Price price = priceRepository.findByProductId(productId);
+    public Price getPrice(final String productId) {
+        Price price = priceRepository.findByProductId(productId);
 
-		return price;
-	}
+        return price;
+    }
 
-	public Price savePrice(final Price price) {
-		priceRepository.save(price);
-		return price;
-	}
+    public Price savePrice(final Price price) {
+        priceRepository.save(price);
+        return price;
+    }
 
 
 }

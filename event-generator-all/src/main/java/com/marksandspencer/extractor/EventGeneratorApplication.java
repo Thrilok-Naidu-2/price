@@ -10,7 +10,7 @@ import org.springframework.kafka.annotation.EnableKafka;
 @EnableKafka
 public class EventGeneratorApplication {
 
-	public static void main(final String[] args) {
-		SpringApplication.run(EventGeneratorApplication.class, args);
-	}
+    public static void main(final String[] args) {
+        SpringApplication.run(EventGeneratorApplication.class, args);
+    }
 }

@@ -9,62 +9,62 @@ import org.springframework.test.context.TestPropertySource;
 
 @Disabled
 @TestPropertySource(properties = {
-		"spring.kafka.listeningInterface=i2789"
-		})
+        "spring.kafka.listeningInterface=i2789"
+        })
 public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
-	private static final String BASE_DIRECTORY = "json";
+    private static final String BASE_DIRECTORY = "json";
 
-	private static final String FILENAME_PRICES_PRICELIST_DIRC = BASE_DIRECTORY  +  "/sample-price-pricelist-dirc.json";
+    private static final String FILENAME_PRICES_PRICELIST_DIRC = BASE_DIRECTORY  +  "/sample-price-pricelist-dirc.json";
 
-	private static final String FILENAME_PRICES_DIRC_ORG = BASE_DIRECTORY + "/sample-price-dirc-org.json";
+    private static final String FILENAME_PRICES_DIRC_ORG = BASE_DIRECTORY + "/sample-price-dirc-org.json";
 
-	private static final String FILENAME_PRICES_MODI_ORG = BASE_DIRECTORY + "/sample-price-modi-org.json";
+    private static final String FILENAME_PRICES_MODI_ORG = BASE_DIRECTORY + "/sample-price-modi-org.json";
 
-	private static final String FILENAME_PRICES_MODI_ORG2 = BASE_DIRECTORY + "/sample-price-modi-org2.json";
+    private static final String FILENAME_PRICES_MODI_ORG2 = BASE_DIRECTORY + "/sample-price-modi-org2.json";
 
-	private static final String FILENAME_PRICES_DIRC_ORG2 = BASE_DIRECTORY + "/sample-price-dirc-org1.json";
+    private static final String FILENAME_PRICES_DIRC_ORG2 = BASE_DIRECTORY + "/sample-price-dirc-org1.json";
 
 
-	@Test
-	public void shouldSaveDircMessage() throws Exception {
-		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_PRICELIST_DIRC);
-		processMessages();
+    @Test
+    public void shouldSaveDircMessage() throws Exception {
+        addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_PRICELIST_DIRC);
+        processMessages();
 
-		expect(PriceListPriceFactory.buildPrice());
+        expect(PriceListPriceFactory.buildPrice());
 
-		assertActualIsExpected();
-	}
+        assertActualIsExpected();
+    }
 
-	@Test
-	public void shouldSaveDircAndModiPrice() throws Exception {
-		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_DIRC_ORG);
-		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MODI_ORG);
-		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MODI_ORG2);
+    @Test
+    public void shouldSaveDircAndModiPrice() throws Exception {
+        addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_DIRC_ORG);
+        addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MODI_ORG);
+        addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MODI_ORG2);
 
-		processMessages();
-		expect(PriceFactory.getPriceWithDircAndModi());
-		assertActualIsExpected();
-	}
+        processMessages();
+        expect(PriceFactory.getPriceWithDircAndModi());
+        assertActualIsExpected();
+    }
 
-	@Test
-	public void shouldSaveModiAndDircPrice() throws Exception {
-		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MODI_ORG2);
-		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_DIRC_ORG2);
-		processMessages();
-		expect(PriceFactory.getPriceWithModiAndDirc());
-		assertActualIsExpected();
-	}
+    @Test
+    public void shouldSaveModiAndDircPrice() throws Exception {
+        addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MODI_ORG2);
+        addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_DIRC_ORG2);
+        processMessages();
+        expect(PriceFactory.getPriceWithModiAndDirc());
+        assertActualIsExpected();
+    }
 
-	@Test
-	public void shouldSaveDircModiAndDircPrice() throws Exception {
-		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_DIRC_ORG);
-		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MODI_ORG);
-		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MODI_ORG2);
-		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_DIRC_ORG2);
-		processMessages();
-		expect(PriceFactory.getPriceWithDircModiAndDirc());
-		assertActualIsExpected();
-	}
+    @Test
+    public void shouldSaveDircModiAndDircPrice() throws Exception {
+        addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_DIRC_ORG);
+        addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MODI_ORG);
+        addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MODI_ORG2);
+        addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_DIRC_ORG2);
+        processMessages();
+        expect(PriceFactory.getPriceWithDircModiAndDirc());
+        assertActualIsExpected();
+    }
 
 }

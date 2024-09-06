@@ -1,7 +1,8 @@
 package com.marksandspencer.price.repository;
 
+import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
-
+import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
 import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.stereotype.Repository;
@@ -9,7 +10,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface WholesalePriceRepository extends PagingAndSortingRepository<WholesalePrice, String> {
+public interface WholesalePriceRepository extends PagingAndSortingRepository<WholesalePrice, String>, MongoRepository<WholesalePrice, String> {
 
     // This fields part of the query works for local Mongo but not Azure. Use it in console for example of wanted results.
     //, fields = "{priceHierarchies : { $elemMatch : { hierarchyType : ?1 } } }")

@@ -15,12 +15,12 @@ import java.util.stream.Collectors;
 @Component
 public class OutOfSequencePriceArranger {
 
-	@Autowired
-	private PriceValidityDatesHandler priceValidityDatesHandler;
+    @Autowired
+    private PriceValidityDatesHandler priceValidityDatesHandler;
 
-	public OutOfSequencePriceArranger(PriceValidityDatesHandler priceValidityDatesHandler) {
-		this.priceValidityDatesHandler = priceValidityDatesHandler;
-	}
+    public OutOfSequencePriceArranger(PriceValidityDatesHandler priceValidityDatesHandler) {
+        this.priceValidityDatesHandler = priceValidityDatesHandler;
+    }
 
     public List<PriceInfo> mergePriceInfoLists(final List<PriceInfo> lowPriorityPriceInfoList, final List<PriceInfo> highPriorityPriceInfoList, final ReconciliationData reconciliationData) {
         final List<PriceInfo> mergedPriceInfoList = new ArrayList<>();

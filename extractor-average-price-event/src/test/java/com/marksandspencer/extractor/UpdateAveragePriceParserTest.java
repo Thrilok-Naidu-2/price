@@ -7,8 +7,8 @@ import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.CacheFactory;
 import com.marksandspencer.extractor.factory.PriceFactory;
-import com.marksandspencer.extractor.processor.AveragePriceProcessor;
 import com.marksandspencer.extractor.parser.UpdateAveragePriceMessageParser;
+import com.marksandspencer.extractor.processor.AveragePriceProcessor;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.service.PriceServiceImpl;
 import com.marksandspencer.utils.datetime.DateUtils;
@@ -96,7 +96,7 @@ public class UpdateAveragePriceParserTest {
     public void shouldParseAndSaveEventMessage() {
         when(priceServiceImpl.getPrice("000000000000000001")).thenReturn(price);
         when(cacheLoader.getBuomValuesCacheList()).thenReturn(CacheFactory.createBuomValuesCache());
-        updateEventMessageParser.updatePriceRepo(Instant.now(), averagePriceUpdateEventMessage.getEventMessages().get(0) );
+        updateEventMessageParser.updatePriceRepo(Instant.now(), averagePriceUpdateEventMessage.getEventMessages().get(0));
         assertEquals(I0016_IDOC_NUMBER, price.getI0016IdocNumber());
         assertEquals(PriceEnums.UnitOfPrice.KGM, price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice());
         assertEquals(true, price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).isActive());

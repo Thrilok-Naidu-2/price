@@ -14,173 +14,173 @@ import org.springframework.test.context.TestPropertySource;
 @TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true"})
 public class OosPriceWithAssortmentIndicatorAcceptanceTest extends AbstractPriceAcceptanceTest {
 
-	private static final String BASE_DIRECTORY = "outOfSequence";
+    private static final String BASE_DIRECTORY = "outOfSequence";
 
-	private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM = BASE_DIRECTORY + "/sample-price-out-of-sequence-pricelist-dirc.xml";
+    private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM = BASE_DIRECTORY + "/sample-price-out-of-sequence-pricelist-dirc.xml";
 
-	private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_09AM = BASE_DIRECTORY + "/sample-price-out-of-sequence-pricelist-dirc2.xml";
+    private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_09AM = BASE_DIRECTORY + "/sample-price-out-of-sequence-pricelist-dirc2.xml";
 
-	private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB = BASE_DIRECTORY + "/sample-price-out-of-sequence-pricelist-modi.xml";
+    private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB = BASE_DIRECTORY + "/sample-price-out-of-sequence-pricelist-modi.xml";
 
-	private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_MAR_04 = BASE_DIRECTORY + "/sample-price-out-of-sequence-pricelist-modi2.xml";
+    private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_MAR_04 = BASE_DIRECTORY + "/sample-price-out-of-sequence-pricelist-modi2.xml";
 
 
-	/*
-	All the tests use the existing price with the below sample data:
-	22 Feb
-	£10 22 - 23 Feb
-	£30 24 - 28 Feb
-	£32 01 - 05 Mar
-	£33 06 - 07 Mar
+    /*
+    All the tests use the existing price with the below sample data:
+    22 Feb
+    £10 22 - 23 Feb
+    £30 24 - 28 Feb
+    £32 01 - 05 Mar
+    £33 06 - 07 Mar
 
-	05 Mar
-	£28 08 - 09 Mar
-	£38 10 - EOT
-	*/
-	@BeforeEach
-	public void setup() throws Exception {
-		mockPriceData();
-	}
+    05 Mar
+    £28 08 - 09 Mar
+    £38 10 - EOT
+    */
+    @BeforeEach
+    public void setup() throws Exception {
+        mockPriceData();
+    }
 
-	/* CreatedTimestamp : 2018-02-24T07:01:13
-	£10 22 - 23 Feb vkp0
-	£30 24 Feb - 28 Feb vkp0
-	£32 01 Mar - 05 Mar vkp0
-	£33 06 Mar - 07 Mar vkp0
-	£31 08 Mar - EOT vkp0
-	*/
-	@Test
-	public void shouldSaveOutOfSequenceDircPrice() throws Exception {
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
-		processMessages();
-		expect(OutOfSequencePriceFactory.getDircPrice());
-		assertActualIsExpected();
-	}
+    /* CreatedTimestamp : 2018-02-24T07:01:13
+    £10 22 - 23 Feb vkp0
+    £30 24 Feb - 28 Feb vkp0
+    £32 01 Mar - 05 Mar vkp0
+    £33 06 Mar - 07 Mar vkp0
+    £31 08 Mar - EOT vkp0
+    */
+    @Test
+    public void shouldSaveOutOfSequenceDircPrice() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getDircPrice());
+        assertActualIsExpected();
+    }
 
-	/* CreatedTimestamp : 2018-02-24T07:01:13
-	£10 22 - 23 Feb vkp0
-	£30 24 Feb - 28 Feb vkp0
-	£32 01 Mar - 05 Mar vkp0
-	£33 06 Mar - 07 Mar vkp0
-	£31 08 Mar - EOT vkp0
+    /* CreatedTimestamp : 2018-02-24T07:01:13
+    £10 22 - 23 Feb vkp0
+    £30 24 Feb - 28 Feb vkp0
+    £32 01 Mar - 05 Mar vkp0
+    £33 06 Mar - 07 Mar vkp0
+    £31 08 Mar - EOT vkp0
 
-	CreatedTimestamp : 2018-02-24T08:01:13
+    CreatedTimestamp : 2018-02-24T08:01:13
 
-	£25     01 Mar - 07 Mar
-	£26     08 Mar- EOT
-	*/
+    £25     01 Mar - 07 Mar
+    £26     08 Mar- EOT
+    */
 
-	@Test
-	public void shouldSaveOutOfSequenceDircModiPrice() throws Exception {
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
-		processMessages();
-		expect(OutOfSequencePriceFactory.getDircModiPrice());
-		assertActualIsExpected();
-	}
+    @Test
+    public void shouldSaveOutOfSequenceDircModiPrice() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getDircModiPrice());
+        assertActualIsExpected();
+    }
 
-	/* CreatedTimestamp : 2018-02-24T07:01:13
-	£10 22 - 23 Feb vkp0
-	£30 24 Feb - 28 Feb vkp0
-	£32 01 Mar - 05 Mar vkp0
-	£33 06 Mar - 07 Mar vkp0
-	£31 08 Mar - EOT vkp0
+    /* CreatedTimestamp : 2018-02-24T07:01:13
+    £10 22 - 23 Feb vkp0
+    £30 24 Feb - 28 Feb vkp0
+    £32 01 Mar - 05 Mar vkp0
+    £33 06 Mar - 07 Mar vkp0
+    £31 08 Mar - EOT vkp0
 
-	CreatedTimestamp : 2018-02-24T08:01:13
+    CreatedTimestamp : 2018-02-24T08:01:13
 
-	£25     01 Mar - 07 Mar
-	£26     08 Mar- EOT
+    £25     01 Mar - 07 Mar
+    £26     08 Mar- EOT
 
-	CreatedTimestamp : 2018-03-04T07:01:13
+    CreatedTimestamp : 2018-03-04T07:01:13
 
-	£26     24 Feb - 07 Mar
-	£27     08 Mar- EOT
-	*/
+    £26     24 Feb - 07 Mar
+    £27     08 Mar- EOT
+    */
 
-	@Test
-	public void shouldSaveOutOfSequenceDircModiModiPrice() throws Exception {
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_MAR_04);
-		processMessages();
-		expect(OutOfSequencePriceFactory.getDircModiModiPrice());
-		assertActualIsExpected();
-	}
+    @Test
+    public void shouldSaveOutOfSequenceDircModiModiPrice() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_MAR_04);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getDircModiModiPrice());
+        assertActualIsExpected();
+    }
 
-	/* CreatedTimestamp : 2018-02-24T07:01:13
-	£10 22 - 23 Feb vkp0
-	£30 24 Feb - 28 Feb vkp0
-	£32 01 Mar - 05 Mar vkp0
-	£33 06 Mar - 07 Mar vkp0
-	£31 08 Mar - EOT vkp0
+    /* CreatedTimestamp : 2018-02-24T07:01:13
+    £10 22 - 23 Feb vkp0
+    £30 24 Feb - 28 Feb vkp0
+    £32 01 Mar - 05 Mar vkp0
+    £33 06 Mar - 07 Mar vkp0
+    £31 08 Mar - EOT vkp0
 
-	CreatedTimestamp : 2018-02-24T08:01:13
+    CreatedTimestamp : 2018-02-24T08:01:13
 
-	£25     01 Mar - 07 Mar
-	£26     08 Mar- EOT
+    £25     01 Mar - 07 Mar
+    £26     08 Mar- EOT
 
-	CreatedTimestamp : 2018-02-24T09:01:13
+    CreatedTimestamp : 2018-02-24T09:01:13
 
-	£10 22 - 23 Feb vkp0
-	£30 24 Feb - 28 Feb vkp0
-	£32 01 Mar - 07 Mar vkp0
-	£26 08 Mar - EOT vkp0
-	*/
-	@Test
-	public void shouldSaveOutOfSequenceDircModiDircPrice() throws Exception {
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_09AM);
-		processMessages();
-		expect(OutOfSequencePriceFactory.getDircModiDircPrice());
-		assertActualIsExpected();
-	}
+    £10 22 - 23 Feb vkp0
+    £30 24 Feb - 28 Feb vkp0
+    £32 01 Mar - 07 Mar vkp0
+    £26 08 Mar - EOT vkp0
+    */
+    @Test
+    public void shouldSaveOutOfSequenceDircModiDircPrice() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_09AM);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getDircModiDircPrice());
+        assertActualIsExpected();
+    }
 
-	/*
-	CreatedTimestamp : 2018-02-24T08:01:13
+    /*
+    CreatedTimestamp : 2018-02-24T08:01:13
 
-	£25     01 Mar - 07 Mar
-	£26     08 Mar- EOT
-	*/
+    £25     01 Mar - 07 Mar
+    £26     08 Mar- EOT
+    */
 
-	@Test
-	public void shouldSaveOutOfSequenceModiPrice() throws Exception {
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
-		processMessages();
-		expect(OutOfSequencePriceFactory.getModiPrice());
-		assertActualIsExpected();
-	}
+    @Test
+    public void shouldSaveOutOfSequenceModiPrice() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getModiPrice());
+        assertActualIsExpected();
+    }
 
-	@Test
-	public void shouldSaveOutOfSequenceModiDircPrice() throws Exception {
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_09AM);
-		processMessages();
-		expect(OutOfSequencePriceFactory.getModiDircPrice());
-		assertActualIsExpected();
-	}
+    @Test
+    public void shouldSaveOutOfSequenceModiDircPrice() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_09AM);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getModiDircPrice());
+        assertActualIsExpected();
+    }
 
-	@Test
-	public void shouldSaveOutOfSequenceModiDircModiPrice() throws Exception {
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_MAR_04);
-		processMessages();
-		expect(OutOfSequencePriceFactory.getModiDircModiPrice());
-	}
+    @Test
+    public void shouldSaveOutOfSequenceModiDircModiPrice() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_MAR_04);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getModiDircModiPrice());
+    }
 
-	@Test
-	public void shouldSaveOutOfSequenceModiDircDircPrice() throws Exception {
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_09AM);
-		processMessages();
-		expect(OutOfSequencePriceFactory.getDircModiDircPrice());
-		assertActualIsExpected();
-	}
+    @Test
+    public void shouldSaveOutOfSequenceModiDircDircPrice() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_09AM);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getDircModiDircPrice());
+        assertActualIsExpected();
+    }
 
-	private void mockPriceData() {
-		Price price = OutOfSequencePriceFactory.buildExistingPrice();
-		priceRepository.save(price);
-	}
+    private void mockPriceData() {
+        Price price = OutOfSequencePriceFactory.buildExistingPrice();
+        priceRepository.save(price);
+    }
 }

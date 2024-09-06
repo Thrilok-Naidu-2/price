@@ -18,7 +18,7 @@ import java.util.List;
 
 public class AveragePriceProcessor {
 
-    private AveragePriceProcessor(){}
+    private AveragePriceProcessor() {}
 
     private static final Logger logger = LoggerFactory.getLogger(AveragePriceProcessor.class);
 

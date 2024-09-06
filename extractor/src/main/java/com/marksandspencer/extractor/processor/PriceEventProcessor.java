@@ -5,7 +5,6 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonPrimitive;
 import com.google.gson.JsonSerializer;
 import com.marksandspencer.extractor.configuration.ApplicationConfig;
-
 import com.marksandspencer.extractor.domain.kafka.ClusterTime;
 import com.marksandspencer.extractor.domain.kafka.DocumentKey;
 import com.marksandspencer.extractor.domain.kafka.Id;
@@ -36,10 +35,10 @@ public class PriceEventProcessor {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @Value("${spring.kafka.listeningInterface}")
-    private String listeningInterface ;
+    private String listeningInterface;
 
     @Value("${interfaceFilterForSizeReduction}")
-    private String interfaceFilterForSizeReduction ;
+    private String interfaceFilterForSizeReduction;
 
     @Autowired
     private PriceRepository repository;

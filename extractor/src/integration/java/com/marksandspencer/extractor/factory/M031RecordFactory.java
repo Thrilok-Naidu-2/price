@@ -4,7 +4,7 @@ import com.marksandspencer.utils.middleware.domain.M031;
 
 public class M031RecordFactory {
 
-    private M031RecordFactory(){}
+    private M031RecordFactory() {}
 
     private static String ID_PRICELIST = "05";
 

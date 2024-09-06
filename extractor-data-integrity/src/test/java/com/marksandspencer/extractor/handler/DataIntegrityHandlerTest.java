@@ -23,68 +23,68 @@ import static org.mockito.Mockito.when;
 public class DataIntegrityHandlerTest {
 
 
-	private final DataIntegrityRepository dataIntegrityRepository = mock(DataIntegrityRepository.class);
+    private final DataIntegrityRepository dataIntegrityRepository = mock(DataIntegrityRepository.class);
 
-	private final I0882Parser i0882Parser = mock(I0882Parser.class);
+    private final I0882Parser i0882Parser = mock(I0882Parser.class);
 
-	private final DataIntegrityHandler dataIntegrityHandler = new DataIntegrityHandler(dataIntegrityRepository, i0882Parser);
+    private final DataIntegrityHandler dataIntegrityHandler = new DataIntegrityHandler(dataIntegrityRepository, i0882Parser);
 
-	final List<DataIntegrityResult> defaultDataIntegrityResultsList = DataIntegrityResultFactory.createDataIntegrityResultsListForI0020();
+    final List<DataIntegrityResult> defaultDataIntegrityResultsList = DataIntegrityResultFactory.createDataIntegrityResultsListForI0020();
 
-	public static I0882Message message;
+    public static I0882Message message;
 
-	public static I0882Message messageWithoutMdInterface;
+    public static I0882Message messageWithoutMdInterface;
 
-	public static I0882Message messageWithoutMdHeader;
+    public static I0882Message messageWithoutMdHeader;
 
-	@BeforeAll
-	public static void getMessage() {
-		message = I0882MessageCreator.createBareMinimumI0882MessageForI0020();
-		messageWithoutMdInterface = I0882MessageCreator.createI0882MessageWithoutMdInterface();
-		messageWithoutMdHeader = I0882MessageCreator.createI0882MessageWithoutMdHeader();
-	}
+    @BeforeAll
+    public static void getMessage() {
+        message = I0882MessageCreator.createBareMinimumI0882MessageForI0020();
+        messageWithoutMdInterface = I0882MessageCreator.createI0882MessageWithoutMdInterface();
+        messageWithoutMdHeader = I0882MessageCreator.createI0882MessageWithoutMdHeader();
+    }
 
-	@Test
-	public void testProcessMessage() throws PriceExtractorException {
-		when(i0882Parser.parseMessageToDataIntegrityResult(message)).thenReturn(defaultDataIntegrityResultsList);
-		dataIntegrityHandler.processMessage(message);
-		verify(dataIntegrityRepository, times(1)).save(defaultDataIntegrityResultsList.get(0));
-		verify(dataIntegrityRepository, times(1)).save(defaultDataIntegrityResultsList.get(1));
-	}
+    @Test
+    public void testProcessMessage() throws PriceExtractorException {
+        when(i0882Parser.parseMessageToDataIntegrityResult(message)).thenReturn(defaultDataIntegrityResultsList);
+        dataIntegrityHandler.processMessage(message);
+        verify(dataIntegrityRepository, times(1)).save(defaultDataIntegrityResultsList.get(0));
+        verify(dataIntegrityRepository, times(1)).save(defaultDataIntegrityResultsList.get(1));
+    }
 
-	@Test
-	public void testProcessMessageWithoutMdInterface() throws PriceExtractorException {
-		when(i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdInterface)).thenThrow(new PriceExtractorException("MdInterface is missing"));
-		dataIntegrityHandler.processMessage(messageWithoutMdInterface);
-		verify(dataIntegrityRepository, times(0)).save(defaultDataIntegrityResultsList.get(0));
-	}
+    @Test
+    public void testProcessMessageWithoutMdInterface() throws PriceExtractorException {
+        when(i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdInterface)).thenThrow(new PriceExtractorException("MdInterface is missing"));
+        dataIntegrityHandler.processMessage(messageWithoutMdInterface);
+        verify(dataIntegrityRepository, times(0)).save(defaultDataIntegrityResultsList.get(0));
+    }
 
-	@Test
-	public void testProcessMessageWithoutMdHeader() throws PriceExtractorException {
-		when(i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdHeader)).thenThrow(new PriceExtractorException("MdHeader is missing"));
-		dataIntegrityHandler.processMessage(messageWithoutMdHeader);
-		verify(dataIntegrityRepository, times(0)).save(defaultDataIntegrityResultsList.get(0));
-	}
+    @Test
+    public void testProcessMessageWithoutMdHeader() throws PriceExtractorException {
+        when(i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdHeader)).thenThrow(new PriceExtractorException("MdHeader is missing"));
+        dataIntegrityHandler.processMessage(messageWithoutMdHeader);
+        verify(dataIntegrityRepository, times(0)).save(defaultDataIntegrityResultsList.get(0));
+    }
 
-	@Test
-	public void testGetDataIntegrityResultsFromMessage() throws PriceExtractorException {
-		when(i0882Parser.parseMessageToDataIntegrityResult(message)).thenReturn(defaultDataIntegrityResultsList);
-		final List<DataIntegrityResult> actualResults = dataIntegrityHandler.getDataIntegrityResultsFromMessage(message);
-		assertEquals(defaultDataIntegrityResultsList.get(0).getSourceTransactionId(), actualResults.get(0).getSourceTransactionId());
-	}
+    @Test
+    public void testGetDataIntegrityResultsFromMessage() throws PriceExtractorException {
+        when(i0882Parser.parseMessageToDataIntegrityResult(message)).thenReturn(defaultDataIntegrityResultsList);
+        final List<DataIntegrityResult> actualResults = dataIntegrityHandler.getDataIntegrityResultsFromMessage(message);
+        assertEquals(defaultDataIntegrityResultsList.get(0).getSourceTransactionId(), actualResults.get(0).getSourceTransactionId());
+    }
 
-	@Test
-	public void testGetDataIntegrityResultsFromMessageWithoutMdInterface() throws PriceExtractorException {
-		when(i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdInterface)).thenThrow(new PriceExtractorException("MdInterface is missing"));
-		final List<DataIntegrityResult> actualResults = dataIntegrityHandler.getDataIntegrityResultsFromMessage(messageWithoutMdInterface);
-		assertEquals(0, actualResults.size());
-	}
+    @Test
+    public void testGetDataIntegrityResultsFromMessageWithoutMdInterface() throws PriceExtractorException {
+        when(i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdInterface)).thenThrow(new PriceExtractorException("MdInterface is missing"));
+        final List<DataIntegrityResult> actualResults = dataIntegrityHandler.getDataIntegrityResultsFromMessage(messageWithoutMdInterface);
+        assertEquals(0, actualResults.size());
+    }
 
-	@Test
-	public void testGetDataIntegrityResultsFromMessageWithoutMdHeader() throws PriceExtractorException {
-		when(i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdHeader)).thenThrow(new PriceExtractorException("MdHeader is missing"));
-		final List<DataIntegrityResult> actualResults = dataIntegrityHandler.getDataIntegrityResultsFromMessage(messageWithoutMdHeader);
-		assertEquals(0, actualResults.size());
-	}
+    @Test
+    public void testGetDataIntegrityResultsFromMessageWithoutMdHeader() throws PriceExtractorException {
+        when(i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdHeader)).thenThrow(new PriceExtractorException("MdHeader is missing"));
+        final List<DataIntegrityResult> actualResults = dataIntegrityHandler.getDataIntegrityResultsFromMessage(messageWithoutMdHeader);
+        assertEquals(0, actualResults.size());
+    }
 }
 
