@@ -1,4 +1,4 @@
-name: price-service-extractor-cicd
+name: price-service-extractor-tpr-cicd
 on:
   push:
     branches:
