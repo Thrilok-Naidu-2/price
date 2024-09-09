@@ -144,7 +144,6 @@ jobs:
           APP_VERSION: ${{ github.sha }}
           GITHUB_TOKEN: ${{env.sonar-github-token }}
           ORG_GRADLE_PROJECT_repoManagerPassword: ${{env.pat-github}}
-          ORG_GRADLE_PROJECT_repoManagerPassword: ${{env.pat-github}}
   #  #==========================================================================================
 
   build-and-push-image:
