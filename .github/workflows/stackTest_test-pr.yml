@@ -68,7 +68,7 @@ jobs:
         if: ${{ failure() }}
         run: |
           tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-stackTest-reports.tar git-repo/${{env.APP_NAME}}/build/reports
-      - uses: actions/upload-artifact@v2
+      - uses: actions/upload-artifact@v4
         if: ${{ failure() }}
         with:
           name: test-reports-for-${{ github.workflow }}-run-no-${{ github.run_number }}
