@@ -23,7 +23,7 @@ jobs:
       VERSION_TO_DEPLOY: ${{steps.get-deploy-version.outputs.current_version}}
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
       - name: Azure Key Vault Secrets For Price service
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
@@ -53,11 +53,11 @@ jobs:
           echo "::set-output name=current_version::$DOCKER_TAG_NAME"
 
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
       - name: Check out git-whisks-repo repo  get:git-whisks-repo
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           repository: DigitalInnovation/service-whisks
           path: git-whisks-repo

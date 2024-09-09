@@ -16,7 +16,7 @@ jobs:
     runs-on: es-selfhosted
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
 
@@ -98,7 +98,7 @@ jobs:
     needs: [ test-pr ]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
       - name: Azure Key Vault Secrets For Price service
@@ -212,7 +212,7 @@ jobs:
     needs: [ test-pr ]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
       - name: Azure Common Key vault secrets
