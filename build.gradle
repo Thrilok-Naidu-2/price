@@ -151,7 +151,9 @@ configure(subprojects.findAll {it.name !in ["stackTest"]}) {
             workingDirectory = "/home/mns"
             labels = ["org.opencontainers.image.source" : "https://github.com/digitalinnovation/price-service"]
             jvmFlags = [
-                    "-javaagent:" + newRelicAgentContainerLocation + "/" + nrAgentFileName
+                    "-javaagent:" + newRelicAgentContainerLocation + "/" + nrAgentFileName,
+                    '--add-opens=java.base/java.net=ALL-UNNAMED',
+                    '--add-opens=java.base/java.time=ALL-UNNAMED'
             ]
         }
     }

@@ -16,7 +16,7 @@ jobs:
     runs-on: es-selfhosted
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
 
@@ -87,7 +87,7 @@ jobs:
         if: ${{ failure() }}
         run: |
           tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-test-pr-reports.tar git-repo/${{env.APP_NAME}}/build/reports
-      - uses: actions/upload-artifact@v2
+      - uses: actions/upload-artifact@v4
         if: ${{ failure() }}
         with:
           name: test-reports-for-${{ github.workflow }}-run-no-${{ github.run_number }}
@@ -156,7 +156,7 @@ jobs:
     needs: [ test-pr ]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
       - name: Azure Common Key vault secrets
