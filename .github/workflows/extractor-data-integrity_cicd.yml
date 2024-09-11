@@ -33,7 +33,7 @@ jobs:
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: pat-github
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           ref: refs/heads/version-${{env.APP_NAME}}
           token: ${{env.pat-github}}
@@ -49,7 +49,7 @@ jobs:
     needs: [initialize]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
       - name: Azure Key Vault Secrets For Price service
@@ -98,7 +98,7 @@ jobs:
         if: ${{ failure() }}
         run: |
           tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-ut-at-reports.tar git-repo/${{env.APP_NAME}}/build/reports
-      - uses: actions/upload-artifact@v2
+      - uses: actions/upload-artifact@v4
         if: ${{ failure() }}
         with:
           name: ${{env.SERVICE_NAME}}-${{env.APP_NAME}}-ut-at-reports-${{ github.workflow }}-run-no-${{ github.run_number }}
@@ -112,7 +112,7 @@ jobs:
     needs: [unit-and-acceptance-test]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
       - name: Azure Key Vault Secrets For Price service
@@ -162,7 +162,7 @@ jobs:
         if: ${{ failure() }}
         run: |
           tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-it-reports.tar git-repo/${{env.APP_NAME}}/build/reports
-      - uses: actions/upload-artifact@v2
+      - uses: actions/upload-artifact@v4
         if: ${{ failure() }}
         with:
           name: ${{env.SERVICE_NAME}}-${{env.APP_NAME}}-it-reports-${{ github.workflow }}-run-no-${{ github.run_number }}
@@ -176,7 +176,7 @@ jobs:
     needs: [initialize, integration-test]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
       - name: Azure Common Key vault secrets
@@ -236,7 +236,7 @@ jobs:
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: pat-github,gh-registry-pass,gh-registry-user
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           ref: refs/heads/version-${{env.APP_NAME}}
           token: ${{env.pat-github}}
@@ -252,7 +252,7 @@ jobs:
           GITHUB_TOKEN: ${{ env.pat-github }}
 
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
       - run: ls -lart
@@ -353,7 +353,7 @@ jobs:
     needs: [initialize, build-and-push-image]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
       - name: Azure Key Vault Secrets For Price service
@@ -375,7 +375,7 @@ jobs:
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: aks-kubeconfig-dev0001-esi-dev,pat-github
       - name: Check out git-whisks-repo repo  get:git-whisks-repo
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           repository: DigitalInnovation/service-whisks
           path: git-whisks-repo
@@ -384,7 +384,7 @@ jobs:
       - run: ls -lart
 
       - name: Install JAVA 17
-        uses: actions/setup-java@v2
+        uses: actions/setup-java@v4
         with:
           distribution: 'adopt' # See 'Supported distributions' for available options
           java-version: '17'

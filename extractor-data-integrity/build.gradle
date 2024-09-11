@@ -56,6 +56,16 @@ bootJar {
     enabled = false
 }
 
+bootRun {
+    // This line loads all command line arguments into gradle
+    systemProperties = System.properties
+    jvmArgs(
+
+            '--add-opens=java.base/java.net=ALL-UNNAMED',
+            '--add-opens=java.base/java.time=ALL-UNNAMED'
+    )
+}
+
 test {
     onlyIf {
         gradle.startParameter.taskNames.contains('test')
@@ -68,6 +78,11 @@ integrationTest {
     onlyIf {
         gradle.startParameter.taskNames.contains('integrationTest')
     }
+    jvmArgs(
+
+            '--add-opens=java.base/java.net=ALL-UNNAMED',
+            '--add-opens=java.base/java.time=ALL-UNNAMED'
+    )
     systemProperties = System.properties
     useJUnitPlatform()
     checkstyleIntegrationTest.enabled = true
@@ -79,7 +94,11 @@ acceptanceTest {
     onlyIf {
         gradle.startParameter.taskNames.contains('acceptanceTest')
     }
+    jvmArgs(
 
+            '--add-opens=java.base/java.net=ALL-UNNAMED',
+            '--add-opens=java.base/java.time=ALL-UNNAMED'
+    )
     systemProperties = System.properties
     useJUnitPlatform()
     checkstyleAcceptanceTest.enabled = true
