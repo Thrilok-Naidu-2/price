@@ -2,7 +2,7 @@ name: price-service-mongowatcher-deploy-prod
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'mongowatcher/deployed-versions/prod.txt'
 

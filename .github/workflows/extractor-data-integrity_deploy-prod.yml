@@ -2,7 +2,7 @@ name: price-service-extractor-data-integrity-deploy-prod
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'extractor-data-integrity/deployed-versions/prod.txt'
 

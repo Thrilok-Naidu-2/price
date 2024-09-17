@@ -2,7 +2,7 @@ name: price-service-extractor-deploy-stage
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'extractor/deployed-versions/stage.txt'
 

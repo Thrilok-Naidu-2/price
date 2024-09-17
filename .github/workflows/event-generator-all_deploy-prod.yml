@@ -2,7 +2,7 @@ name: price-service-event-generator-all-deploy-prod
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'event-generator-all/deployed-versions/prod.txt'
 

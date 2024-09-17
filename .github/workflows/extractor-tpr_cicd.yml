@@ -2,7 +2,7 @@ name: price-service-extractor-tpr-cicd
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'extractor-tpr/**'
       - '!extractor-tpr/deployed-versions/**'

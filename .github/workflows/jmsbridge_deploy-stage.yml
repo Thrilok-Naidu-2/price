@@ -2,7 +2,7 @@ name: price-service-jmsbridge-deploy-stage
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'jmsbridge/deployed-versions/stage.txt'
 

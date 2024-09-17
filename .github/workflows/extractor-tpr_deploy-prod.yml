@@ -2,7 +2,7 @@ name: price-service-extractor-tpr-deploy-prod
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'extractor-tpr/deployed-versions/prod.txt'
 

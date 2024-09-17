@@ -2,7 +2,7 @@ name: price-service-webservice-deploy-stage
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'webservice/deployed-versions/stage.txt'
 

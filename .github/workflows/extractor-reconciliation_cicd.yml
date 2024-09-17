@@ -2,7 +2,7 @@ name: price-service-extractor-reconciliation-cicd
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'extractor-reconciliation/**'
       - '!extractor-reconciliation/deployed-versions/**'

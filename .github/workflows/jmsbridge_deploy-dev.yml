@@ -2,7 +2,7 @@ name: price-service-jmsbridge-deploy-dev
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'jmsbridge/deployed-versions/dev.txt'
 

@@ -2,7 +2,7 @@ name: price-service-extractor-reconciliation-deploy-prod
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'extractor-reconciliation/deployed-versions/prod.txt'
 
