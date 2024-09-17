@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import org.springframework.web.util.WebUtils;
 
@@ -113,6 +114,16 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
         return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + infoRef), headers, HttpStatus.BAD_REQUEST);
     }
 
+    @Override
+    protected ResponseEntity<Object> handleNoHandlerFoundException(NoHandlerFoundException ex, HttpHeaders headers, HttpStatusCode statusCode, WebRequest request) {
+        HttpHeaders customHeaders = new HttpHeaders();
+        customHeaders.setContentType(MediaType.APPLICATION_JSON);
+
+        String errorRef = logInfo(ex);
+        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), customHeaders, HttpStatus.NOT_FOUND);
+
+    }
+
     private String logError(Exception ex) {
         String errorRef = "Error Reference: " + UUID.randomUUID();
         loggerObj.error(errorRef, ex);
@@ -121,7 +132,10 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
     private String logInfo(Exception ex) {
         String infoRef = "Info Reference: " + UUID.randomUUID();
-        loggerObj.info(infoRef, ex);
+        //purposefully skipping this endpoint exception as its from prometheus which we don't use anymore
+        if (!ex.getMessage().contains("No endpoint GET /metrics")) {
+            loggerObj.info(infoRef, ex);
+        }
         return infoRef;
     }
 
