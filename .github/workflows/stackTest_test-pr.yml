@@ -37,8 +37,7 @@ jobs:
           secret_keys: aks-kubeconfig-dev0001-esi-dev,pat-github
       - name: Stack test prep
         run: |
-          echo "${{env.stacktest-keystore}}" | base64 --decode > /tmp/keystore.jks
-          echo "${{env.stacktest-keystore}}" | base64 --decode > /tmp/truststore.jks
+          echo "${{env.aks-kubeconfig-dev0001-esi-dev}}" > /tmp/devkubeconfig.yaml
           echo "Triggering pr test for ${{env.APP_NAME}} source https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo "======================="
           echo "${{env.stacktest-credentials}}" > /tmp/application-creds.yml
@@ -60,8 +59,7 @@ jobs:
           GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{env.pat-github}}
           GRADLE_OPTS: -Dorg.gradle.native=false
-          JAVAX_NET_SSL_TRUSTSTORE_PATH: /tmp/keystore.jks
-          JAVAX_NET_SSL_KEYSTORE_PATH: /tmp/truststore.jks
+          DEV_KUBE_CONFIG_PATH: /tmp/devkubeconfig.yaml
       #==========================================================================================
 
       - name: get test reports if any of the Stack tests fails
