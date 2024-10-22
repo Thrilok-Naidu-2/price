@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.handler;
 
 
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
+import com.marksandspencer.dataextract.domain.response.MessageResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
@@ -12,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import org.springframework.web.util.WebUtils;
 
@@ -33,10 +35,28 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
         return new ResponseEntity<>(new ErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase() + COLON + errorRef), headers,  HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
+    @Override
+    protected ResponseEntity<Object> handleNoHandlerFoundException(NoHandlerFoundException ex, HttpHeaders headers, HttpStatusCode statusCode, WebRequest request) {
+        HttpHeaders customHeaders = new HttpHeaders();
+        customHeaders.setContentType(MediaType.APPLICATION_JSON);
+        String errorRef = logInfo(ex);
+        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), customHeaders, HttpStatus.NOT_FOUND);
+
+    }
+
     private String logError(Exception ex) {
         String errorRef = "Error Reference: " + UUID.randomUUID();
         loggerObj.error(errorRef, ex);
         return errorRef;
+    }
+
+    private String logInfo(Exception ex) {
+        String infoRef = "Info Reference: " + UUID.randomUUID();
+        //purposefully skipping this endpoint exception as its from prometheus which we don't use anymore
+        if (!ex.getMessage().contains("No endpoint GET /metrics")) {
+            loggerObj.info(infoRef, ex);
+        }
+        return infoRef;
     }
 
     @Override

@@ -11,11 +11,13 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.servlet.config.annotation.PathMatchConfigurer;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 
 @Configuration
 @ComponentScan("com.marksandspencer.utils.middleware")
-public class ApplicationConfig {
+public class ApplicationConfig implements WebMvcConfigurer {
 
     @Value("${spring.data.mongodb.retailCollectionName}")
     private String retailCollectionName;
@@ -87,6 +89,11 @@ public class ApplicationConfig {
 
     public String getCostPriceCollectionName() {
         return CostPriceCollectionName;
+    }
+
+    @Override
+    public void configurePathMatch(PathMatchConfigurer configurer) {
+        configurer.setUseTrailingSlashMatch(true);
     }
 
 }
