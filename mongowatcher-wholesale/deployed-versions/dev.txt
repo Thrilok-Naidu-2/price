@@ -3,6 +3,6 @@
 #
 #
 # Previous tag:
-# 2.4.0
+# 2.4.2
 # Deploy tag:
-2.4.2
+3.3.6
