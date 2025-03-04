@@ -229,51 +229,35 @@ jobs:
   #  #==========================================================================================
 
   run-app-sec-scans:
-    needs: [initialize, build-and-push-image]
-    runs-on: es-selfhosted
+    needs: [ initialize, build-and-push-image ]
+    runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v1
-      - name: Azure Key Vault Secrets For Price service
-        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Scan Vulnerabilities
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/appsec@latest
         with:
-          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
-          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
-          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
-          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
-          keyvault: ets-eun-nprod-keyv-0016
-          secret_keys: gh-registry-url
-      - name: Azure Common Key vault secrets
-        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
-        with:
-          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
-          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
-          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
-          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
-          keyvault: ets-eun-nprod-keyv-0008
-          secret_keys: fod-api-secret,fod-api-key,fod-release-id,snyk-token,prisma-password,prisma-user,gh-registry-pass,gh-registry-user
-      - uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/appsec@latest
-        with:
-          application_name: ${{env.APP_NAME}}
+          application_name: ${{ env.APP_NAME }}
           run_dependency_scan: false
-          dependency_scan_token: ${{ env.snyk-token }}
+          dependency_scan_token: ${{ secrets.SNYK_TOKEN }}
 
           run_sast_scan: false
-          sast_release_id: ${{ env.fod-release-id }}
-          sast_api_key: ${{ env.fod-api-key}}
-
-          sast_api_secret: ${{ env.fod-api-secret}}
+          sast_release_id: ${{ secrets.FOD_RELEASE_ID }}
+          sast_api_key: ${{ secrets.FOD_API_KEY }}
+          sast_api_secret: ${{ secrets.FOD_API_SECRET }}
           download_sast_scan_result: true
 
           run_container_scan: true
           container_scan_url: https://europe-west3.cloud.twistlock.com/eu-2-143543845
-          container_scan_user: ${{env.prisma-user}}
-          container_scan_password: ${{ env.prisma-password }}
-          image_name: ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
-          image_tag: ${{needs.build-and-push-image.outputs.LATEST_VERSION}}
-          registry_server: ${{env.gh-registry-url}}
-          registry_username: ${{env.gh-registry-user}}
-          registry_password: ${{env.gh-registry-pass}}
+          container_scan_user: ${{ secrets.PRISMA_USER }}
+          container_scan_password: ${{ secrets.PRISMA_PASSWORD }}
+          image_name: ${{ env.SERVICE_NAME }}-service-${{ env.APP_NAME }}
+          image_tag: ${{ needs.build-and-push-image.outputs.LATEST_VERSION }}
+          registry_server: ${{ secrets.GH_REGISTRY_URL }}
+          registry_username: ${{ secrets.GH_REGISTRY_USER }}
+          registry_password: ${{ secrets.GH_REGISTRY_PASS }}
 
   #==========================================================================================
 
