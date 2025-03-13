@@ -20,12 +20,8 @@ jar {
 }
 
 dependencies {
-    implementation ("ch.qos.logback.access:tomcat:2.0.3") {
-        /*Excluding these 2 transitive dependencies due to compatibility issue's
-        * Kindly check for removal of this exclusion in the next upgrade*/
-        exclude group: 'org.apache.tomcat', module: 'tomcat-catalina'
-    }
-    // implementation "org.apache.tomcat:tomcat-catalina:10.1.36"
+    implementation "ch.qos.logback.access:tomcat:2.0.3"
+    implementation "org.apache.tomcat:tomcat-catalina:10.1.36"
     implementation "org.apache.tomcat:tomcat-coyote:10.1.36"
 
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
