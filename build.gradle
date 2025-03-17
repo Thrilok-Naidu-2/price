@@ -127,6 +127,10 @@ configure(subprojects.findAll {it.name !in ["stackTest"]}) {
             user = "5128"
             workingDirectory = "/home/mns"
             labels = ["org.opencontainers.image.source" : "https://github.com/digitalinnovation/price-service"]
+            jvmFlags = [
+                    '--add-opens=java.base/java.net=ALL-UNNAMED',
+                    '--add-opens=java.base/java.time=ALL-UNNAMED'
+            ]
         }
     }
 
