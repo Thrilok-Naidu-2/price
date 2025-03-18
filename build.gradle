@@ -1,12 +1,12 @@
 plugins {
     id "com.github.ManifestClasspath"                       version "0.1.0-RELEASE"
-    id "org.springframework.boot"                           version "3.3.3"
-    id "io.spring.dependency-management"                    version "1.1.6"
+    id "org.springframework.boot"                           version "3.3.9"
+    id "io.spring.dependency-management"                    version "1.1.7"
     id "com.marksandspencer.acceptance-test"                version "7.3.3"           apply false
     id "com.marksandspencer.integration-test"               version "7.3.3"           apply false
     id "de.undercouch.download"                             version "5.6.0"           apply false
-    id "com.google.cloud.tools.jib"                         version "3.4.3"           apply false
-    id "org.sonarqube"                                      version "5.1.0.4882"      apply false
+    id "com.google.cloud.tools.jib"                         version "3.4.4"           apply false
+    id "org.sonarqube"                                      version "6.0.1.5171"      apply false
 }
 
 apply from: "gradle/utils.gradle"
@@ -51,22 +51,17 @@ configure(subprojects.findAll {!it.name.isEmpty()}) {
 
     checkstyle {
         configFile = rootProject.file("config/checkstyle/checkstyle.xml")
-        // Change this boolean to see or not see violations in the console
         showViolations true
-        // This fails the checkstyle if there are any warnings
         maxWarnings = 0
-        // Change this to true to ignore warnings and continue the build, default:false
         ignoreFailures false
-        // version of checkstyle to use. Gradle uses older version
         toolVersion "10.12.4"
-        // Use own project checkstyle config, is found at the default checkstyle path config/checkstyle/checkstyle.xml
     }
+
     checkstyleMain.enabled = true
     checkstyleTest.enabled = true
     check.dependsOn checkstyleMain, checkstyleTest
     test.dependsOn checkstyleMain, checkstyleTest
 
-    // same for all java subprojects - needs java plugin applied to work
     sourceSets {
         main {
             resources {
@@ -80,7 +75,6 @@ configure(subprojects.findAll {!it.name.isEmpty()}) {
     }
 
     bootRun {
-        // This line loads all command line arguments into gradle
         systemProperties = System.properties
     }
 
@@ -113,16 +107,6 @@ configure(subprojects.findAll {it.name !in ["stackTest"]}) {
 
     }
 
-    def nrAgentVersion = "8.0.0"
-    def nrAgentFileName = "newrelic-agent-" + nrAgentVersion + ".jar"
-    def newRelicAgentContainerLocation = "/home/mns/agent"
-    def nRAgentTempLocation = buildDir.name + "/agent/"
-
-    task downloadNrAgent(type: Download) {
-        src "https://repo1.maven.org/maven2/com/newrelic/agent/java/newrelic-agent/" + nrAgentVersion + "/" + nrAgentFileName
-        dest nRAgentTempLocation + nrAgentFileName
-    }
-
     project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     def registry =  lookupESRegistryHost
 
@@ -138,27 +122,17 @@ configure(subprojects.findAll {it.name !in ["stackTest"]}) {
                 password = lookupDockerRegistryPassword()
             }
         }
-        extraDirectories {
-            paths {
-                path {
-                    from = file(nRAgentTempLocation)
-                    into = newRelicAgentContainerLocation
-                }
-            }
-        }
+
         container {
             user = "5128"
             workingDirectory = "/home/mns"
             labels = ["org.opencontainers.image.source" : "https://github.com/digitalinnovation/price-service"]
             jvmFlags = [
-                    "-javaagent:" + newRelicAgentContainerLocation + "/" + nrAgentFileName,
                     '--add-opens=java.base/java.net=ALL-UNNAMED',
                     '--add-opens=java.base/java.time=ALL-UNNAMED'
             ]
         }
     }
-
-    tasks.jib.dependsOn tasks.downloadNrAgent
 
     test {
         systemProperties = System.properties
