@@ -102,39 +102,6 @@ jobs:
           KUBECONFIG_SECRET: ${{env.aks-kubeconfig-dev0001-esi-stage}}
           APP_VERSION: ${{steps.get-deploy-version.outputs.current_version}}
 
-  set-nr-deployment-marker:
-    runs-on: es-selfhosted
-    needs: [deploy-to-kube-stage]
-    continue-on-error: true
-    environment: stage
-    steps:
-      - name: Azure Common Key vault secrets
-        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
-        with:
-          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
-          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
-          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
-          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
-          keyvault: ets-eun-nprod-keyv-0008
-          secret_keys: stage-newrelic-api-key,stage-newrelic-account-id
-      - name: Get Application ID
-        id: get_nr_app_id
-        run: |
-          appId=$(curl -s -X GET 'https://api.newrelic.com/v2/applications.json' -H "Api-Key:${{env.stage-newrelic-api-key}}" -d "filter[name]=${{env.NEWRELIC_APP_NAME}}" | jq '.applications[0].id')
-          echo  "App Id:"$appId
-          echo "::set-output name=nr_app_id::$appId"
-
-      - name: New Relic deployment marker
-        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/observability@latest
-        with:
-          set_newRelic_Deployment_marker: true
-          newRelic_key: ${{env.stage-newrelic-api-key}}
-          newRelic_accountId: ${{env.stage-newrelic-account-id}}
-          newRelic_applicationId: ${{steps.get_nr_app_id.outputs.nr_app_id}}
-          newRelic_user: ${{ github.actor }}
-          git_commit_id: ${{ github.sha }}
-          comment: "${{github.job}}-${{ github.run_number}}"
-
 #==============================================END OF WORKFLOW ===================================================================#
 
 
