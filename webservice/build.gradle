@@ -37,7 +37,7 @@ dependencies {
 
     //Synk transitive dependency fix
     implementation "org.mozilla:rhino:1.8.0"
-    implementation "com.nimbusds:nimbus-jose-jwt:10.0.2"
+    implementation "com.nimbusds:nimbus-jose-jwt:10.6"
 }
 
 bootJar {
