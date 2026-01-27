@@ -20,7 +20,7 @@ jar {
 }
 
 dependencies {
-    implementation "ch.qos.logback.access:logback-access-tomcat:2.0.6"
+    implementation "ch.qos.logback.access:logback-access-tomcat:2.0.9"
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "org.springframework.boot:spring-boot-starter-web"
     implementation "com.marksandspencer:common-utils:3.3.602"
